@@ -4,6 +4,7 @@
 
 Controle local das ouvidorias da Saúde de Americana/SP e ponte (copiar e colar) com o OuvidorSUS. Unidades não usam o sistema. UI em pt-BR, datas dd/mm/aaaa, fuso America/Sao_Paulo.
 
+- Para retomar: `docs/CONTEXTO.md` (estado, decisões, aprendizados); atualizar ao fim de cada fase
 - Especificação: `docs/superpowers/specs/2026-12-13-ouvidoria-design.md` (fonte de verdade)
 - Fases: `docs/superpowers/plans/2026-12-13-roadmap.md`
 - Produção: `docs/DEPLOY.md`

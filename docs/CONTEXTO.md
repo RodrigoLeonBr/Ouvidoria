@@ -1,0 +1,47 @@
+# Contexto do projeto
+
+Para retomar o trabalho sem o histórico da conversa. Atualizado em 13/12/2026.
+
+## O problema
+
+O servidor de arquivos da Ouvidoria da Saúde está fora. Os registros viviam em planilha e `.doc`. Este sistema controla localmente os registros e é a ponte (copiar e colar) com o OuvidorSUS. As unidades recebem pelo OuvidorSUS e não usam o sistema.
+
+## Onde estamos
+
+| Fase | Situação |
+|---|---|
+| 1. Base: login, usuários, unidades | concluída e verificada no navegador |
+| 2. Registro, REG, encaminhamento, resposta, cópia, carta | [plano escrito](superpowers/plans/2026-12-13-fase2-registro.md), não executado |
+| 3. Importação da planilha e dos `.doc` | não iniciada |
+| 4. Prazos e painel | não iniciada |
+| 5. Produção | não iniciada; `DEPLOY.md` ainda não testado |
+
+Git na `main`, sem remoto.
+
+Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <login> <nome>`). As contas `demo` e `demo.ouvidor` do banco local estão desativadas.
+
+## Decisões
+
+- Node + React (escolha do dono), como o projeto OSS, com menos camadas: rotas, serviços só onde há regra, modelos.
+- Sem integração por API com o OuvidorSUS, sem Redis, sem IA, sem e-mail.
+- Senha própria por pessoa; sessão em cookie, revalidada no banco a cada requisição (`sessao_versao`).
+- Gravações exigem o cabeçalho `X-Ouvidoria`, porque outros apps da máquina contam como mesmo site.
+
+## Aprendizados
+
+- **Ordem nos testes:** carregar `tests/helpers.js` antes de qualquer `src/`. Ao contrário, o teste roda no banco de desenvolvimento e apaga os usuários. `helpers` agora recusa outro banco.
+- **`npm audit`:** 7 alertas moderados vêm de dependências indiretas do Sequelize e da CLI; a correção automática rebaixa versões. Não aplicar `--force`.
+- **`.doc` antigos:** `antiword -m UTF-8.txt` (no Git Bash) lê com acentos certos.
+- **Arquivos `ok`:** são cópias ou quase cópias do `.doc` de mesmo número.
+- **Navegador:** os erros 401 (antes do login) e 409 (grafia repetida) no console são esperados.
+
+## Dados da planilha (contagens de 13/12/2026)
+
+2.307 linhas com REG, de 43383 a 45685, sem repetição; há sufixos (`43419-B`, `45060-2`, `45263b`). As linhas 45674 a 45685 são pré-numeração: o último preenchido é 45673. Prazo usado: 15 dias. 33 grafias de unidade. 228 REGs têm `.doc`.
+
+## Onde ler
+
+- [Especificação](superpowers/specs/2026-12-13-ouvidoria-design.md), fonte de verdade
+- [Fases](superpowers/plans/2026-12-13-roadmap.md)
+- [Plano da fase 1](superpowers/plans/2026-12-13-fase1-base.md)
+- [Deploy](DEPLOY.md)
