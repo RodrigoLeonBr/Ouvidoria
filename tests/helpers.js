@@ -46,6 +46,8 @@ async function criarUsuario(dados = {}) {
 }
 
 async function limpar() {
+  await sequelize.query('DELETE FROM manifestacao');
+  await sequelize.query("UPDATE contador SET valor = 45673 WHERE nome = 'reg'");
   await Usuario.destroy({ where: {} });
   auth.zerarTentativas();
 }

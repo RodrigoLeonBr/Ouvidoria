@@ -30,4 +30,68 @@ const UnidadeApelido = sequelize.define('unidade_apelido', {
 
 Unidade.hasMany(UnidadeApelido, { as: 'apelidos', foreignKey: 'unidadeId' });
 
-module.exports = { sequelize, Usuario, Unidade, UnidadeApelido };
+const texto = DataTypes.STRING;
+
+const Manifestacao = sequelize.define('manifestacao', {
+  reg: { type: texto(20), unique: true },
+  protocolo: texto(40),
+  status: {
+    type: DataTypes.ENUM('rascunho', 'registrado', 'encaminhado', 'em_analise', 'respondido', 'concluido'),
+    allowNull: false,
+    defaultValue: 'rascunho',
+  },
+  classificacao: texto(20),
+  identificacao: texto(20),
+  sexo: texto(20),
+  meio: texto(30),
+  nome: texto(160),
+  endereco: texto(160),
+  bairro: texto(160),
+  cep: texto(12),
+  email: texto(160),
+  telefone: texto(40),
+  celular: texto(40),
+  assunto: texto(160),
+  relato: DataTypes.TEXT,
+  motivo: texto(160),
+  medicamento: texto(160),
+  unidadeCitada: texto(160),
+  especialidade: texto(160),
+  respostaFinal: DataTypes.TEXT,
+  dataRegistro: DataTypes.DATEONLY,
+  dataConclusao: DataTypes.DATEONLY,
+  versao: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
+  criadoPor: { type: DataTypes.INTEGER, allowNull: false },
+});
+
+const Encaminhamento = sequelize.define('encaminhamento', {
+  manifestacaoId: { type: DataTypes.INTEGER, allowNull: false },
+  unidadeId: { type: DataTypes.INTEGER, allowNull: false },
+  dataEnvio: { type: DataTypes.DATEONLY, allowNull: false },
+  prazo: { type: DataTypes.DATEONLY, allowNull: false },
+  dataResposta: DataTypes.DATEONLY,
+  resposta: DataTypes.TEXT,
+});
+
+const Historico = sequelize.define('historico', {
+  manifestacaoId: { type: DataTypes.INTEGER, allowNull: false },
+  usuarioId: { type: DataTypes.INTEGER, allowNull: false },
+  quando: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+  campo: { type: texto(160), allowNull: false },
+  antes: DataTypes.TEXT,
+  depois: DataTypes.TEXT,
+}, { timestamps: false });
+
+const Contador = sequelize.define('contador', {
+  nome: { type: texto(20), primaryKey: true },
+  valor: { type: DataTypes.INTEGER, allowNull: false },
+}, { timestamps: false });
+
+Manifestacao.hasMany(Encaminhamento, { as: 'encaminhamentos', foreignKey: 'manifestacaoId' });
+Manifestacao.hasMany(Historico, { as: 'historico', foreignKey: 'manifestacaoId' });
+Encaminhamento.belongsTo(Unidade, { as: 'unidade', foreignKey: 'unidadeId' });
+Historico.belongsTo(Usuario, { as: 'usuario', foreignKey: 'usuarioId' });
+
+module.exports = {
+  sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador,
+};
