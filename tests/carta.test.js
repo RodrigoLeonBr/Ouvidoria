@@ -65,3 +65,10 @@ test('copiar tudo identificado traz os campos preenchidos', () => {
 test('ocultar aceita nome com caracteres especiais', () => {
   assert.strictEqual(ocultar('oi A (b) ok', 'A (b)'), 'oi [identificação removida] ok');
 });
+
+test('cópia na tela também oculta o nome em Anônimo e Sigilo', async () => {
+  const { semNome } = await import('../frontend/src/copiar.ts');
+  const texto = 'Sr. fulano  de exemplo ligou.';
+  assert.strictEqual(semNome(texto, 'Sigilo', 'Fulano de Exemplo'), 'Sr. [identificação removida] ligou.');
+  assert.strictEqual(semNome(texto, 'Identificado', 'Fulano de Exemplo'), texto);
+});

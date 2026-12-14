@@ -18,3 +18,42 @@ export async function api<T>(caminho: string, metodo = 'GET', corpo?: unknown): 
   if (!res.ok) throw new Error(dados.erro)
   return dados as T
 }
+
+export const br = (d?: string | null) => (d ? d.split('-').reverse().join('/') : '')
+
+export const STATUS: Record<string, string> = {
+  rascunho: 'Rascunho', registrado: 'Registrado', encaminhado: 'Encaminhado',
+  em_analise: 'Em análise', respondido: 'Respondido', concluido: 'Concluído',
+}
+export const CLASSIFICACOES = ['Solicitação', 'Reclamação', 'Elogio', 'Denúncia', 'Informação', 'Sugestão']
+
+export type Encaminhamento = {
+  id: number
+  unidadeId: number
+  unidade: { nome: string }
+  dataEnvio: string
+  prazo: string
+  dataResposta: string | null
+  resposta: string | null
+}
+
+export type Manifestacao = {
+  id: number
+  versao: number
+  reg: string | null
+  status: string
+  dataConclusao: string | null
+  encaminhamentos: Encaminhamento[]
+  historico: { id: number; quando: string; campo: string; antes: string | null; depois: string | null; usuario: { nome: string } }[]
+} & Record<string, unknown>
+
+export type Resumo = {
+  id: number
+  reg: string | null
+  status: string
+  classificacao: string | null
+  identificacao: string | null
+  nome: string | null
+  dataRegistro: string | null
+  encaminhamentos: { unidade: { nome: string } }[]
+}
