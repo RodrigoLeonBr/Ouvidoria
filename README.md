@@ -2,7 +2,20 @@
 
 Registro, acompanhamento e resposta das manifestações de ouvidoria, com apoio ao lançamento no OuvidorSUS.
 
-Situação: em desenho. Ainda não há código para executar.
+Situação: fase 1 pronta (login, usuários e unidades).
+
+## Rodar
+
+Precisa de Node 22, MariaDB e um `.env` (modelo em `.env.example`).
+
+```bash
+npm ci
+npm --prefix frontend ci
+npm run migrar
+npm run criar-admin -- seu.login Seu Nome
+npm run dev:api   # terminal 1
+npm run dev:web   # terminal 2, http://localhost:8085
+```
 
 - [Especificação](docs/superpowers/specs/2026-12-13-ouvidoria-design.md)
 - [Fases](docs/superpowers/plans/2026-12-13-roadmap.md)

@@ -10,7 +10,11 @@ Controle local das ouvidorias da Saúde de Americana/SP e ponte (copiar e colar)
 
 ## Estado
 
-Desenho e plano da fase 1 (`docs/superpowers/plans/2026-12-13-fase1-base.md`) escritos em 13/12/2026. Sem código ainda. Próximo: executar o plano.
+Fase 1 (login, usuários, unidades) concluída em 13/12/2026. Próximo: planejar a fase 2.
+
+- `npm test` (recria o banco `ouvidoria_test`; testes carregam `tests/helpers.js` antes dos modelos)
+- `npm run migrar`, `npm run dev:api`, `npm run dev:web` (http://localhost:8085)
+- `npm run criar-admin -- <login> <nome completo>`
 
 ## Stack
 
