@@ -11,12 +11,12 @@ O servidor de arquivos da Ouvidoria da Saúde está fora. Os registros viviam em
 | Fase | Situação |
 |---|---|
 | 1. Base: login, usuários, unidades | concluída e verificada no navegador |
-| 2. Registro, REG, encaminhamento, resposta, cópia, carta | concluída e verificada no navegador ([plano](superpowers/plans/2026-12-13-fase2-registro.md)), no branch `fase2` |
+| 2. Registro, REG, encaminhamento, resposta, cópia, carta | concluída e verificada no navegador ([plano](superpowers/plans/2026-12-13-fase2-registro.md)) |
 | 3. Importação da planilha e dos `.doc` | não iniciada |
 | 4. Prazos e painel | não iniciada |
 | 5. Produção | não iniciada; `DEPLOY.md` ainda não testado |
 
-Git na `main`, sem remoto.
+Git na `main`, remoto `origin` em https://github.com/RodrigoLeonBr/Ouvidoria (repositório público: nunca versionar dado de cidadão nem segredo).
 
 Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <login> <nome>`). As contas `demo` e `demo.ouvidor` do banco local estão desativadas.
 
