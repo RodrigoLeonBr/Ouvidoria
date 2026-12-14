@@ -1,8 +1,8 @@
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert');
 const { Op } = require('sequelize');
-const { Unidade } = require('../src/models');
 const { iniciar, criarUsuario, limpar, SENHA } = require('./helpers');
+const { Unidade } = require('../src/models');
 
 let s;
 before(async () => { s = await iniciar(); });

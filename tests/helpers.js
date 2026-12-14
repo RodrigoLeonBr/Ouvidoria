@@ -1,6 +1,11 @@
 process.env.NODE_ENV = 'test';
 const { sequelize, Usuario } = require('../src/models');
 const app = require('../src/app');
+
+// Os testes apagam usuários: nunca rodar fora do banco de teste.
+if (sequelize.config.database !== 'ouvidoria_test') {
+  throw new Error('Testes fora do banco ouvidoria_test: carregue ./helpers antes de ../src/models');
+}
 const auth = require('../src/services/auth');
 
 const SENHA = 'senha-de-teste-1';
