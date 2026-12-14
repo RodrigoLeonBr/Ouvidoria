@@ -1,0 +1,17 @@
+# dados de cidadãos (LGPD)
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+*.sql.gz
+*.dump
+11 - novembro/
+
+# projeto
+node_modules/
+dist/
+logs/
+backups/
+.env
+*.tar
