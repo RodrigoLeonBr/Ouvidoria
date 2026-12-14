@@ -2,6 +2,10 @@ const { Router } = require('express');
 const { z } = require('zod');
 const servico = require('../services/manifestacao');
 const { validar } = require('../http');
+const { Op } = require('sequelize');
+const { Manifestacao, Encaminhamento, Unidade } = require('../models');
+const { montarCarta, textoCompleto } = require('../services/carta');
+const { hoje } = require('../services/datas');
 
 const rotas = Router();
 
@@ -25,6 +29,64 @@ const campos = {
 
 rotas.post('/', async (req, res) => {
   res.status(201).json(await servico.criar(validar(z.object(campos), req.body), req.usuario.id));
+});
+
+const filtros = z.object({
+  q: z.string().trim().max(100).optional(),
+  status: z.string().max(20).optional(),
+  classificacao: z.string().max(20).optional(),
+  unidade: z.coerce.number().int().optional(),
+  de: data,
+  ate: data,
+  pagina: z.coerce.number().int().min(1).default(1),
+});
+
+rotas.get('/', async (req, res) => {
+  const f = validar(filtros, req.query);
+  const where = {};
+  if (f.status) where.status = f.status;
+  if (f.classificacao) where.classificacao = f.classificacao;
+  if (f.de || f.ate) {
+    where.dataRegistro = { ...(f.de && { [Op.gte]: f.de }), ...(f.ate && { [Op.lte]: f.ate }) };
+  }
+  if (f.q) {
+    const parecido = { [Op.like]: `%${f.q}%` };
+    where[Op.or] = [{ reg: parecido }, { protocolo: parecido }, { nome: parecido }];
+  }
+  if (f.unidade) {
+    // ponytail: ids em memória; trocar por subconsulta se passar de dezenas de milhares.
+    const linhas = await Encaminhamento.findAll({ where: { unidadeId: f.unidade }, attributes: ['manifestacaoId'], raw: true });
+    where.id = linhas.map((l) => l.manifestacaoId);
+  }
+  const { rows, count } = await Manifestacao.findAndCountAll({
+    where,
+    attributes: ['id', 'reg', 'protocolo', 'status', 'classificacao', 'identificacao', 'nome', 'dataRegistro'],
+    include: {
+      model: Encaminhamento,
+      as: 'encaminhamentos',
+      attributes: ['prazo', 'dataResposta'],
+      include: { model: Unidade, as: 'unidade', attributes: ['nome'] },
+    },
+    distinct: true,
+    order: [['id', 'DESC']],
+    limit: 50,
+    offset: (f.pagina - 1) * 50,
+  });
+  res.json({ total: count, itens: rows });
+});
+
+rotas.get('/sugestoes', async (req, res) => {
+  const campo = async (nome) => (await Manifestacao.findAll({
+    attributes: [nome], where: { [nome]: { [Op.ne]: null } }, group: [nome], order: [[nome, 'ASC']],
+  })).map((m) => m[nome]);
+  const nomes = ['motivo', 'medicamento', 'especialidade', 'unidadeCitada'];
+  const valores = await Promise.all(nomes.map(campo));
+  res.json(Object.fromEntries(nomes.map((n, i) => [n, valores[i]])));
+});
+
+rotas.get('/:id/textos', async (req, res) => {
+  const m = (await servico.completa(req.params.id)).toJSON();
+  res.json({ completo: textoCompleto(m), carta: montarCarta(m, hoje()) });
 });
 
 rotas.get('/:id', async (req, res) => res.json(await servico.completa(req.params.id)));

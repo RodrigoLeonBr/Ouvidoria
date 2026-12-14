@@ -131,3 +131,33 @@ test('remove encaminhamento sem resposta, nunca o respondido', async () => {
   assert.strictEqual(m.status, 'registrado');
   assert.strictEqual(m.encaminhamentos.length, 0);
 });
+
+test('lista com busca, status e unidade', async () => {
+  const [u1, u2] = await unidades();
+  await criar({ nome: 'Beltrana Inventada' });
+  const m = await registrado();
+  await acao(m, 'encaminhamentos', { unidadeId: u1.id });
+  const total = async (qs) => (await c('GET', `${BASE}?${qs}`)).corpo.total;
+  assert.strictEqual(await total(''), 2);
+  assert.strictEqual(await total('q=Beltrana'), 1);
+  assert.strictEqual(await total(`q=${m.reg}`), 1);
+  assert.strictEqual(await total('status=encaminhado'), 1);
+  assert.strictEqual(await total(`unidade=${u1.id}`), 1);
+  assert.strictEqual(await total(`unidade=${u2.id}`), 0);
+});
+
+test('sugestões e textos', async () => {
+  const [u] = await unidades();
+  await criar({ motivo: 'Demora' });
+  await criar({ motivo: 'Demora' });
+  assert.deepStrictEqual((await c('GET', `${BASE}/sugestoes`)).corpo.motivo, ['Demora']);
+  let m = await criar({ ...MINIMO, identificacao: 'Sigilo', nome: 'Fulano de Exemplo' });
+  m = (await acao(m, 'registrar')).corpo;
+  assert.strictEqual((await c('GET', `${BASE}/${m.id}/textos`)).corpo.carta, null);
+  m = (await acao(m, 'encaminhamentos', { unidadeId: u.id })).corpo;
+  await responder(m, m.encaminhamentos[0], { resposta: 'Atendido Fulano de Exemplo.' });
+  const t = (await c('GET', `${BASE}/${m.id}/textos`)).corpo;
+  assert.ok(t.carta.includes(m.reg));
+  assert.ok(!t.carta.includes('Fulano'));
+  assert.ok(!t.completo.includes('Fulano'));
+});
