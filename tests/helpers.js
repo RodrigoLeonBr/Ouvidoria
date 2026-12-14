@@ -1,0 +1,48 @@
+process.env.NODE_ENV = 'test';
+const { sequelize, Usuario } = require('../src/models');
+const app = require('../src/app');
+const auth = require('../src/services/auth');
+
+const SENHA = 'senha-de-teste-1';
+
+async function iniciar() {
+  const servidor = app.listen(0);
+  await new Promise((r) => servidor.once('listening', r));
+  const base = `http://127.0.0.1:${servidor.address().port}`;
+
+  return {
+    async parar() { servidor.close(); await sequelize.close(); },
+    cliente() {
+      let cookie = '';
+      return async (metodo, caminho, corpo, cabecalhos = { 'X-Ouvidoria': '1' }) => {
+        const res = await fetch(base + caminho, {
+          method: metodo,
+          headers: { 'Content-Type': 'application/json', Cookie: cookie, ...cabecalhos },
+          body: corpo ? JSON.stringify(corpo) : undefined,
+        });
+        const novo = res.headers.getSetCookie()[0];
+        if (novo) cookie = novo.split(';')[0];
+        const texto = await res.text();
+        return { status: res.status, corpo: texto ? JSON.parse(texto) : null };
+      };
+    },
+  };
+}
+
+async function criarUsuario(dados = {}) {
+  return Usuario.create({
+    nome: 'Pessoa Teste',
+    login: 'teste',
+    perfil: 'ouvidor',
+    trocarSenha: false,
+    senhaHash: await auth.hashSenha(SENHA),
+    ...dados,
+  });
+}
+
+async function limpar() {
+  await Usuario.destroy({ where: {} });
+  auth.zerarTentativas();
+}
+
+module.exports = { iniciar, criarUsuario, limpar, SENHA };

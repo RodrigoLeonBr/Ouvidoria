@@ -1,0 +1,74 @@
+const { Usuario } = require('./models');
+const { lerToken, emitirToken } = require('./services/auth');
+
+class Erro extends Error {
+  constructor(status, mensagem) {
+    super(mensagem);
+    this.status = status;
+  }
+}
+
+function validar(schema, dados) {
+  const r = schema.safeParse(dados);
+  if (r.success) return r.data;
+  const [i] = r.error.issues;
+  throw new Erro(400, `${i.path.join('.') || 'corpo'}: ${i.message}`);
+}
+
+const publico = (u) => ({
+  id: u.id, nome: u.nome, login: u.login, perfil: u.perfil, ativo: u.ativo, trocarSenha: u.trocarSenha,
+});
+
+function abrirSessao(res, usuario) {
+  res.cookie('sessao', emitirToken(usuario), {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.COOKIE_SECURE === 'true',
+    maxAge: 8 * 60 * 60 * 1000,
+  });
+}
+
+// Portas diferentes do mesmo host contam como "mesmo site": o cabeçalho próprio
+// obriga preflight e, sem CORS, barra outros apps desta máquina.
+function exigirCabecalho(req, res, next) {
+  if (!['GET', 'HEAD'].includes(req.method) && req.get('X-Ouvidoria') !== '1') {
+    throw new Erro(403, 'Requisição recusada');
+  }
+  next();
+}
+
+async function exigirSessao(req, res, next) {
+  const token = /(?:^|;\s*)sessao=([^;]+)/.exec(req.headers.cookie || '')?.[1];
+  let dados;
+  try {
+    dados = lerToken(token);
+  } catch {
+    throw new Erro(401, 'Entre novamente');
+  }
+  const usuario = await Usuario.findByPk(dados.sub);
+  if (!usuario?.ativo || usuario.sessaoVersao !== dados.v) throw new Erro(401, 'Entre novamente');
+  req.usuario = usuario;
+  next();
+}
+
+function exigirSenhaTrocada(req, res, next) {
+  if (req.usuario.trocarSenha) throw new Erro(403, 'Troque a senha para continuar');
+  next();
+}
+
+function exigirAdmin(req, res, next) {
+  if (req.usuario.perfil !== 'administrador') throw new Erro(403, 'Acesso restrito ao administrador');
+  next();
+}
+
+function tratarErro(erro, req, res, next) {
+  if (erro.name === 'SequelizeUniqueConstraintError') return res.status(409).json({ erro: 'Já existe' });
+  const status = erro.status || 500;
+  // Só o nome e a mensagem: nunca o corpo da requisição (LGPD).
+  if (status === 500) console.error(erro.name, erro.message);
+  return res.status(status).json({ erro: status === 500 ? 'Erro interno' : erro.message });
+}
+
+module.exports = {
+  Erro, validar, publico, abrirSessao, exigirCabecalho, exigirSessao, exigirSenhaTrocada, exigirAdmin, tratarErro,
+};
