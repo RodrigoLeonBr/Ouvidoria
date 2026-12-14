@@ -11,7 +11,7 @@ O servidor de arquivos da Ouvidoria da Saúde está fora. Os registros viviam em
 | Fase | Situação |
 |---|---|
 | 1. Base: login, usuários, unidades | concluída e verificada no navegador |
-| 2. Registro, REG, encaminhamento, resposta, cópia, carta | [plano escrito](superpowers/plans/2026-12-13-fase2-registro.md), não executado |
+| 2. Registro, REG, encaminhamento, resposta, cópia, carta | concluída e verificada no navegador ([plano](superpowers/plans/2026-12-13-fase2-registro.md)), no branch `fase2` |
 | 3. Importação da planilha e dos `.doc` | não iniciada |
 | 4. Prazos e painel | não iniciada |
 | 5. Produção | não iniciada; `DEPLOY.md` ainda não testado |
@@ -29,6 +29,8 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 
 ## Aprendizados
 
+- **Cópia na tela:** botão novo que copie texto livre passa por `semNome` (`frontend/src/copiar.ts`), mesma regra de `src/services/carta.js`.
+- **Alteração de registro:** sempre por `alterar()` em `src/services/manifestacao.js` (trava, `versao`, histórico).
 - **Ordem nos testes:** carregar `tests/helpers.js` antes de qualquer `src/`. Ao contrário, o teste roda no banco de desenvolvimento e apaga os usuários. `helpers` agora recusa outro banco.
 - **`npm audit`:** 7 alertas moderados vêm de dependências indiretas do Sequelize e da CLI; a correção automática rebaixa versões. Não aplicar `--force`.
 - **`.doc` antigos:** `antiword -m UTF-8.txt` (no Git Bash) lê com acentos certos.

@@ -36,7 +36,7 @@ Cada pessoa tem login e senha próprios (bcrypt, mínimo 10 caracteres, troca ob
 
 Registro pode ser atualizado em qualquer estado; toda alteração vai para o histórico (quem, quando, campo, valor anterior).
 
-Encaminhamento é uma linha por unidade: data, prazo (padrão data + 15 dias corridos, editável), data e texto da resposta. Reencaminhar cria nova linha; a anterior permanece.
+Encaminhamento é uma linha por unidade: data, prazo (padrão data + 15 dias corridos, editável), data e texto da resposta. Reencaminhar cria nova linha; a anterior permanece. Encaminhamento **sem resposta** pode ser removido (engano), com registro no histórico. Registrar (gerar REG) exige classificação, identificação e meio.
 
 ## Dados
 
@@ -45,9 +45,10 @@ Encaminhamento é uma linha por unidade: data, prazo (padrão data + 15 dias cor
 | `usuario` | nome, login, senha_hash, perfil, ativo, trocar_senha, sessao_versao |
 | `unidade` | nome, ativa |
 | `unidade_apelido` | grafia da planilha → unidade_id |
-| `manifestacao` | reg (texto, único, nulo no rascunho), protocolo, status, classificacao, identificacao, sexo, meio, nome, endereco, bairro, cep, email, telefone, celular, assunto, relato, motivo, medicamento, unidade_citada, especialidade, resposta_final, data_registro, data_conclusao, criado_por |
+| `manifestacao` | reg (texto, único, nulo no rascunho), protocolo, status, classificacao, identificacao, sexo, meio, nome, endereco, bairro, cep, email, telefone, celular, assunto, relato, motivo, medicamento, unidade_citada, especialidade, resposta_final, data_registro, data_conclusao, criado_por, versao |
 | `encaminhamento` | manifestacao_id, unidade_id, data_envio, prazo, data_resposta, resposta |
 | `historico` | manifestacao_id, usuario_id, quando, campo, antes, depois |
+| `contador` | numeração do REG (início 45673; a fase 3 ajusta após importar) |
 
 - `reg` é texto porque há sufixos (`43419-B`, `45060-2`, `45263b`).
 - Classificação: Solicitação, Reclamação, Elogio, Denúncia, Informação, Sugestão.
@@ -67,13 +68,13 @@ Americana, {data por extenso}.
 Cidadão: {nome}   REG - {reg}  {protocolo}
 
 Conforme a manifestação registrada na Ouvidoria no dia {data_registro} e
-encaminhada à {unidade}, que providenciou a seguinte resposta:
+encaminhada à unidade {unidade}, que providenciou a seguinte resposta:
 
 {resposta}
 ```
 
-  Com várias unidades, um parágrafo "encaminhada à X…" para cada. Limpeza automática: espaços repetidos, linhas em branco em excesso, assinatura de e-mail não é removida (o ouvidor revisa).
-- **Anônimo ou Sigilo**: carta, "copiar tudo" e texto de encaminhamento saem sem nome, endereço, e-mail e telefone.
+  Com várias unidades, um parágrafo "encaminhada à unidade X…" para cada. Limpeza automática: espaços repetidos, linhas em branco em excesso, assinatura de e-mail não é removida (o ouvidor revisa).
+- **Anônimo ou Sigilo**: carta, "copiar tudo" e texto de encaminhamento saem sem nome, endereço, e-mail e telefone; os botões de copiar da tela também retiram o nome. O nome digitado em relato e respostas é substituído; partes do nome e outros dados no texto não são detectados: o ouvidor revisa.
 - Imprimir a carta pelo navegador (CSS de impressão).
 
 ## Telas
@@ -97,7 +98,7 @@ Script de linha de comando, repetível sem duplicar (chave = `reg`).
 ## Erros e segurança
 
 - Validação na entrada da API (zod); consultas sempre parametrizadas pelo ORM.
-- Edição simultânea: a API recusa gravação sobre versão antiga (`atualizado_em`) e a tela avisa.
+- Edição simultânea: a API recusa gravação sobre versão antiga (coluna `versao`; `atualizado_em` só tem precisão de segundo) e a tela avisa.
 - Dados de saúde (LGPD): planilha, `.doc`, `.env` e dumps fora do git; nada é enviado a serviço externo; logs sem relato nem dados do cidadão.
 - Backup diário do banco (`mariadb-dump`), descrito em `docs/DEPLOY.md`.
 

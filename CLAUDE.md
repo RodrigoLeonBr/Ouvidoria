@@ -11,7 +11,7 @@ Controle local das ouvidorias da Saúde de Americana/SP e ponte (copiar e colar)
 
 ## Estado
 
-Fase 1 (login, usuários, unidades) concluída em 13/12/2026. Próximo: planejar a fase 2.
+Fases 1 (login, usuários, unidades) e 2 (registro, REG, encaminhamento, resposta, cópia, carta) concluídas em 13/12/2026. Próximo: planejar a fase 3 (importação).
 
 - `npm test` (recria o banco `ouvidoria_test`; testes carregam `tests/helpers.js` antes dos modelos)
 - `npm run migrar`, `npm run dev:api`, `npm run dev:web` (http://localhost:8085)

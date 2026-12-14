@@ -2,7 +2,7 @@
 
 Registro, acompanhamento e resposta das manifestações de ouvidoria, com apoio ao lançamento no OuvidorSUS.
 
-Situação: fase 1 pronta (login, usuários e unidades).
+Situação: fases 1 e 2 prontas (login, usuários, unidades, registros, encaminhamentos, respostas e carta).
 
 ## Rodar
 
