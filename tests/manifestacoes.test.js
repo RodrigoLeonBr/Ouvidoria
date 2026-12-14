@@ -91,3 +91,43 @@ test('conclui e reabre', async () => {
   assert.strictEqual(m.dataConclusao, null);
   assert.ok(m.historico.some((h) => h.campo === 'status' && h.depois === 'concluido'));
 });
+
+const registrado = async () => (await acao(await criar(MINIMO), 'registrar')).corpo;
+const unidades = async () => (await c('GET', '/api/unidades')).corpo;
+const responder = (m, e, dados) => c('PATCH', `${BASE}/${m.id}/encaminhamentos/${e.id}`, { versao: m.versao, ...dados });
+
+test('encaminha a duas unidades e só fica respondido com as duas respostas', async () => {
+  const [u1, u2] = await unidades();
+  let m = await registrado();
+  m = (await acao(m, 'encaminhamentos', { unidadeId: u1.id, dataEnvio: '2026-12-01' })).corpo;
+  assert.strictEqual(m.status, 'encaminhado');
+  assert.strictEqual(m.encaminhamentos[0].prazo, '2026-12-16');
+  m = (await acao(m, 'encaminhamentos', { unidadeId: u2.id })).corpo;
+  m = (await acao(m, 'analise')).corpo;
+  assert.strictEqual(m.status, 'em_analise');
+  m = (await responder(m, m.encaminhamentos[0], { resposta: 'Resposta um' })).corpo;
+  assert.strictEqual(m.status, 'em_analise');
+  assert.ok(m.encaminhamentos[0].dataResposta);
+  m = (await responder(m, m.encaminhamentos[1], { resposta: 'Resposta dois' })).corpo;
+  assert.strictEqual(m.status, 'respondido');
+  assert.ok(m.historico.some((h) => h.campo === `resposta (${u1.nome})`));
+});
+
+test('não encaminha rascunho nem unidade inexistente', async () => {
+  const [u] = await unidades();
+  assert.strictEqual((await acao(await criar(MINIMO), 'encaminhamentos', { unidadeId: u.id })).status, 400);
+  assert.strictEqual((await acao(await registrado(), 'encaminhamentos', { unidadeId: 999999 })).status, 400);
+});
+
+test('remove encaminhamento sem resposta, nunca o respondido', async () => {
+  const [u] = await unidades();
+  let m = (await acao(await registrado(), 'encaminhamentos', { unidadeId: u.id })).corpo;
+  const url = () => `${BASE}/${m.id}/encaminhamentos/${m.encaminhamentos[0].id}?versao=${m.versao}`;
+  const respondida = (await responder(m, m.encaminhamentos[0], { resposta: 'ok' })).corpo;
+  m = respondida;
+  assert.strictEqual((await c('DELETE', url())).status, 400);
+  m = (await responder(m, m.encaminhamentos[0], { resposta: '' })).corpo;
+  m = (await c('DELETE', url())).corpo;
+  assert.strictEqual(m.status, 'registrado');
+  assert.strictEqual(m.encaminhamentos.length, 0);
+});

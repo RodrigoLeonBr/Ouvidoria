@@ -40,11 +40,26 @@ rotas.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 
-for (const acao of ['registrar', 'concluir', 'reabrir']) {
+for (const acao of ['registrar', 'concluir', 'reabrir', 'analise']) {
   rotas.post(`/:id/${acao}`, async (req, res) => {
     const dados = validar(z.object({ versao }), req.body);
     res.json(await servico[acao](req.params.id, dados.versao, req.usuario.id));
   });
 }
+
+rotas.post('/:id/encaminhamentos', async (req, res) => {
+  const dados = validar(z.object({ versao, unidadeId: z.coerce.number().int(), dataEnvio: data, prazo: data }), req.body);
+  res.json(await servico.encaminhar(req.params.id, dados.versao, dados, req.usuario.id));
+});
+
+rotas.patch('/:id/encaminhamentos/:encId', async (req, res) => {
+  const dados = validar(z.object({ versao, prazo: data, dataResposta: data, resposta: longo }), req.body);
+  res.json(await servico.responder(req.params.id, dados.versao, req.params.encId, dados, req.usuario.id));
+});
+
+rotas.delete('/:id/encaminhamentos/:encId', async (req, res) => {
+  const q = validar(z.object({ versao }), req.query);
+  res.json(await servico.desfazer(req.params.id, q.versao, req.params.encId, req.usuario.id));
+});
 
 module.exports = rotas;

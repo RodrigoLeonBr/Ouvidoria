@@ -2,7 +2,7 @@ const { Transaction } = require('sequelize');
 const { sequelize, Manifestacao, Encaminhamento, Historico, Unidade, Usuario, Contador } = require('../models');
 const { Erro } = require('../http');
 const { sigiloso, ocultar } = require('./carta');
-const { hoje } = require('./datas');
+const { hoje, somarDias } = require('./datas');
 
 const CAMPOS = [
   'protocolo', 'classificacao', 'identificacao', 'sexo', 'meio', 'nome', 'endereco', 'bairro', 'cep',
@@ -119,4 +119,55 @@ const reabrir = (id, versao, usuarioId) => alterar(id, versao, usuarioId, async 
   m.dataConclusao = null;
 });
 
-module.exports = { alterar, anotar, completa, criar, editar, excluir, exigirObrigatorios, registrar, concluir, reabrir, calcularStatus, encaminhamentosDe };
+function exigirAberto(m) {
+  if (['rascunho', 'concluido'].includes(m.status)) throw new Erro(400, 'Registre ou reabra antes de encaminhar');
+}
+
+async function umEncaminhamento(t, m, id) {
+  const e = await Encaminhamento.findOne({
+    where: { id, manifestacaoId: m.id },
+    include: { model: Unidade, as: 'unidade' },
+    transaction: t,
+  });
+  if (!e) throw new Erro(404, 'Encaminhamento não encontrado');
+  return e;
+}
+
+const encaminhar = (id, versao, dados, usuarioId) => alterar(id, versao, usuarioId, async (m, t) => {
+  exigirAberto(m);
+  const u = await Unidade.findByPk(dados.unidadeId, { transaction: t });
+  if (!u?.ativa) throw new Erro(400, 'Unidade inválida ou desativada');
+  const dataEnvio = dados.dataEnvio || hoje();
+  const prazo = dados.prazo || somarDias(dataEnvio, 15);
+  await Encaminhamento.create({ manifestacaoId: m.id, unidadeId: u.id, dataEnvio, prazo }, { transaction: t });
+  await anotar(t, m, usuarioId, 'encaminhamento', null, `${u.nome} até ${prazo}`);
+  m.status = 'encaminhado';
+});
+
+const responder = (id, versao, encId, dados, usuarioId) => alterar(id, versao, usuarioId, async (m, t) => {
+  exigirAberto(m);
+  const e = await umEncaminhamento(t, m, encId);
+  const resposta = dados.resposta || null;
+  const prazo = dados.prazo || e.prazo;
+  const dataResposta = resposta ? dados.dataResposta || e.dataResposta || hoje() : null;
+  await anotar(t, m, usuarioId, `resposta (${e.unidade.nome})`, e.resposta, resposta);
+  await anotar(t, m, usuarioId, `prazo (${e.unidade.nome})`, e.prazo, prazo);
+  await e.update({ resposta, prazo, dataResposta }, { transaction: t });
+  m.status = calcularStatus(m.status, await encaminhamentosDe(t, m));
+});
+
+const desfazer = (id, versao, encId, usuarioId) => alterar(id, versao, usuarioId, async (m, t) => {
+  exigirAberto(m);
+  const e = await umEncaminhamento(t, m, encId);
+  if (e.dataResposta) throw new Erro(400, 'Encaminhamento respondido não pode ser removido');
+  await e.destroy({ transaction: t });
+  await anotar(t, m, usuarioId, 'encaminhamento', e.unidade.nome, null);
+  m.status = calcularStatus(m.status, await encaminhamentosDe(t, m));
+});
+
+const analise = (id, versao, usuarioId) => alterar(id, versao, usuarioId, async (m) => {
+  if (m.status !== 'encaminhado') throw new Erro(400, 'Só registro encaminhado entra em análise');
+  m.status = 'em_analise';
+});
+
+module.exports = { alterar, anotar, completa, criar, editar, excluir, exigirObrigatorios, registrar, concluir, reabrir, calcularStatus, encaminhamentosDe, encaminhar, responder, desfazer, analise };
