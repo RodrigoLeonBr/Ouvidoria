@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { api, type Usuario } from './api'
+import Registro from './pages/Registro'
 import Registros from './pages/Registros'
 import Entrar from './pages/Entrar'
 import TrocarSenha from './pages/TrocarSenha'
@@ -37,6 +38,8 @@ export default function App() {
           {usuario.perfil === 'administrador' && <Route path="/usuarios" element={<Usuarios eu={usuario} />} />}
           {usuario.perfil === 'administrador' && <Route path="/unidades" element={<Unidades />} />}
           <Route path="/registros" element={<Registros />} />
+          <Route path="/registros/novo" element={<Registro />} />
+          <Route path="/registros/:id" element={<Registro />} />
           <Route path="*" element={<Navigate to="/registros" replace />} />
         </Routes>
       </main>
