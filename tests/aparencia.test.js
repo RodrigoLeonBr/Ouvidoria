@@ -5,7 +5,12 @@ const { iniciar, criarUsuario, limpar, SENHA } = require('./helpers');
 const { Aparencia } = require('../src/models');
 
 let s;
-before(async () => { s = await iniciar(); });
+let padrao;
+before(async () => {
+  s = await iniciar();
+  // antes da limpeza de cada teste: o que as migrações deixaram
+  padrao = await Aparencia.findAll({ order: [['id', 'ASC']] });
+});
 after(() => s.parar());
 beforeEach(async () => {
   await limpar();
@@ -19,6 +24,14 @@ async function logado(perfil) {
   await c('POST', '/api/auth/entrar', { login: perfil, senha: SENHA });
   return c;
 }
+
+test('migrações criam os três perfis do modelo, com o azul claro em uso', () => {
+  assert.deepStrictEqual(padrao.map((p) => [p.nome, p.paleta, p.fundo, p.emUso]), [
+    ['Azul Ouvidoria', 'azul', 'claro', true],
+    ['Verde Saúde', 'verde', 'claro', false],
+    ['Azul noturno', 'azul', 'escuro', false],
+  ]);
+});
 
 test('perfil em uso é público: a tela de entrar precisa dele', async () => {
   const r = await s.cliente()('GET', '/api/aparencia/atual');

@@ -2,13 +2,16 @@
    <html data-paleta="azul|verde|roxo|grafite" data-fundo="claro|escuro">
    Sem atributos = azul claro. Nenhuma tela usa cor fixa: só os nomes abaixo. */
 
-:root {
+/* Os seletores por atributo também valem num trecho da tela (prévia em Aparência). */
+:root, [data-paleta='azul'] {
   --p-pri: #123a6b;
   --p-forte: #0a2444;
   --p-suave: #e3ecfa;
   --p-pri-escuro: #9cc2ff;
   --p-suave-escuro: #1b2c4a;
+}
 
+:root, [data-fundo] {
   --bg: #fbfaf6;
   --papel: #ffffff;
   --texto: #14181f;
@@ -39,7 +42,7 @@
 [data-paleta='roxo'] { --p-pri: #3f1f6b; --p-forte: #26104a; --p-suave: #ede6f8; --p-pri-escuro: #cdb4ff; --p-suave-escuro: #2d2147; }
 [data-paleta='grafite'] { --p-pri: #2b3240; --p-forte: #161b26; --p-suave: #e8eaef; --p-pri-escuro: #d5dbe6; --p-suave-escuro: #2a303c; }
 
-/* Os atributos ficam no <html>, junto do :root, para os --p-* resolverem aqui. */
+/* Depois do bloco claro. Num trecho da tela, usar data-paleta e data-fundo juntos. */
 [data-fundo='escuro'] {
   --bg: #0f131a;
   --papel: #181e28;
