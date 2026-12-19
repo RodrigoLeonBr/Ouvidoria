@@ -4,6 +4,7 @@ import { api, type Usuario } from './api'
 import Registro from './pages/Registro'
 import Registros from './pages/Registros'
 import { telaComAlteracao } from './naoSalvo'
+import Aparencia from './pages/Aparencia'
 import Entrar from './pages/Entrar'
 import TrocarSenha from './pages/TrocarSenha'
 import Unidades from './pages/Unidades'
@@ -41,6 +42,7 @@ export default function App() {
         <Routes>
           {usuario.perfil === 'administrador' && <Route path="/usuarios" element={<Usuarios eu={usuario} />} />}
           {usuario.perfil === 'administrador' && <Route path="/unidades" element={<Unidades />} />}
+          {usuario.perfil === 'administrador' && <Route path="/aparencia" element={<Aparencia />} />}
           <Route path="/registros" element={<Registros />} />
           <Route path="/registros/novo" element={<Registro />} />
           <Route path="/registros/:id" element={<Registro />} />
