@@ -6,6 +6,8 @@ import Registros from './pages/Registros'
 import { telaComAlteracao } from './naoSalvo'
 import Aparencia from './pages/Aparencia'
 import Entrar from './pages/Entrar'
+import Inicio from './pages/Inicio'
+import Painel from './pages/Painel'
 import TamanhoLetra from './components/TamanhoLetra'
 import TrocarSenha from './pages/TrocarSenha'
 import Unidades from './pages/Unidades'
@@ -37,10 +39,13 @@ export default function App() {
     <div className="flex min-h-screen flex-wrap">
       <nav aria-label="Menu principal" className="flex flex-[1_0_250px] flex-col gap-2 bg-menu p-4 text-menu-txt max-[860px]:basis-full max-[860px]:flex-row max-[860px]:flex-wrap max-[860px]:items-center max-[860px]:p-3 print:hidden">
         <strong className="px-3 pb-4 text-2xl max-[860px]:basis-full max-[860px]:pb-1">Ouvidoria SUS</strong>
+        <NavLink to="/inicio" className={item}>Início</NavLink>
         <NavLink to="/registros" className={item}>Registros</NavLink>
+        <NavLink to="/painel" className={item}>Painel</NavLink>
         {usuario.perfil === 'administrador' && <NavLink to="/usuarios" className={item}>Usuários</NavLink>}
         {usuario.perfil === 'administrador' && <NavLink to="/unidades" className={item}>Unidades</NavLink>}
         {usuario.perfil === 'administrador' && <NavLink to="/aparencia" className={item}>Aparência</NavLink>}
+        <NavLink to="/trocar-senha" className={item}>Trocar senha</NavLink>
         <span className="mt-8 border-t border-borda px-3 pt-4 max-[860px]:hidden">{usuario.nome}</span>
         <TamanhoLetra usuario={usuario} aoMudar={setUsuario} />
         <button className="min-h-[55px] cursor-pointer rounded-[10px] border-2 border-menu-txt max-[860px]:flex-auto" onClick={sair}>Sair</button>
@@ -50,10 +55,13 @@ export default function App() {
           {usuario.perfil === 'administrador' && <Route path="/usuarios" element={<Usuarios eu={usuario} />} />}
           {usuario.perfil === 'administrador' && <Route path="/unidades" element={<Unidades />} />}
           {usuario.perfil === 'administrador' && <Route path="/aparencia" element={<Aparencia />} />}
+          <Route path="/inicio" element={<Inicio usuario={usuario} />} />
+          <Route path="/painel" element={<Painel />} />
+          <Route path="/trocar-senha" element={<TrocarSenha aoTrocar={setUsuario} voluntaria />} />
           <Route path="/registros" element={<Registros />} />
           <Route path="/registros/novo" element={<Registro />} />
           <Route path="/registros/:id" element={<Registro />} />
-          <Route path="*" element={<Navigate to="/registros" replace />} />
+          <Route path="*" element={<Navigate to="/inicio" replace />} />
         </Routes>
       </main>
     </div>

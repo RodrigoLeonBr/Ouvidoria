@@ -8,3 +8,7 @@ function somarDias(data, dias) {
 }
 
 module.exports = { hoje, somarDias };
+
+// Dias corridos de a até b (negativo se b vem antes).
+const diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+module.exports.diasEntre = diasEntre;

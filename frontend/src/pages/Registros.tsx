@@ -1,13 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { api, br, CLASSIFICACOES, STATUS, type Resumo } from '../api'
+import { api, CLASSIFICACOES, STATUS, type Resumo } from '../api'
+import CartaoRegistro from '../components/CartaoRegistro'
 
 const POR_PAGINA = 50
-// A cor só reforça: a situação vem escrita.
-const SELO: Record<string, string> = {
-  rascunho: 'bg-neutro text-texto', concluido: 'bg-neutro text-texto',
-}
-
 export default function Registros() {
   // Filtros ficam só na memória: nome de cidadão não vai para o endereço nem para o histórico do navegador.
   const [filtro, setFiltro] = useState<Record<string, string>>({})
@@ -90,25 +86,7 @@ export default function Registros() {
               : `${dados.total} ${dados.total === 1 ? 'registro' : 'registros'}`}
           </p>
           <ul className="flex flex-col gap-3">
-            {dados.itens.map((m) => {
-              const oculto = m.identificacao === 'Anônimo' || m.identificacao === 'Sigilo'
-              const pessoa = (oculto ? m.identificacao : m.nome) || 'Sem nome'
-              const detalhes = [m.classificacao, m.encaminhamentos.map((e) => e.unidade.nome).join(', ')].filter(Boolean).join(' · ')
-              return (
-                <li key={m.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[14px] border-2 border-borda bg-papel px-5 py-4">
-                  <div className="w-32 shrink-0">
-                    <strong className="block text-2xl tabular-nums">{m.reg ?? '—'}</strong>
-                    <span className="text-fraco tabular-nums">{br(m.dataRegistro) || 'sem data'}</span>
-                  </div>
-                  <div className="min-w-0 flex-[1_1_14rem] break-words">
-                    <strong className="block">{pessoa}</strong>
-                    <span className="text-fraco">{detalhes || 'Sem classificação'}</span>
-                  </div>
-                  <span className={`rounded-full px-4 py-1 font-bold ${SELO[m.status] ?? 'bg-suave text-suave-txt'}`}>{STATUS[m.status]}</span>
-                  <Link className="botao ml-auto" to={`/registros/${m.id}`} aria-label={m.reg ? `Abrir REG ${m.reg}` : `Abrir rascunho de ${pessoa}`}>Abrir</Link>
-                </li>
-              )
-            })}
+            {dados.itens.map((m) => <CartaoRegistro key={m.id} m={m} />)}
           </ul>
         </div>
       )}

@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const { z } = require('zod');
 const servico = require('../services/manifestacao');
+const situacao = require('../services/situacao');
 const { validar } = require('../http');
 const { Op } = require('sequelize');
 const { Manifestacao, Encaminhamento, Unidade } = require('../models');
@@ -38,6 +39,7 @@ const filtros = z.object({
   unidade: z.coerce.number().int().optional(),
   de: data,
   ate: data,
+  situacao: z.enum([...situacao.SITUACOES, 'pendente']).optional(),
   pagina: z.coerce.number().int().min(1).default(1),
 });
 
@@ -49,6 +51,7 @@ rotas.get('/', async (req, res) => {
   if (f.de || f.ate) {
     where.dataRegistro = { ...(f.de && { [Op.gte]: f.de }), ...(f.ate && { [Op.lte]: f.ate }) };
   }
+  if (f.situacao) where[Op.and] = [await situacao.filtro(f.situacao)];
   if (f.q) {
     const parecido = { [Op.like]: `%${f.q}%` };
     where[Op.or] = [{ reg: parecido }, { protocolo: parecido }, { nome: parecido }];
@@ -73,6 +76,11 @@ rotas.get('/', async (req, res) => {
     offset: (f.pagina - 1) * 50,
   });
   res.json({ total: count, itens: rows });
+});
+
+rotas.get('/contadores', async (req, res) => {
+  const totais = await Promise.all(situacao.SITUACOES.map(async (s) => [s, await Manifestacao.count({ where: await situacao.filtro(s) })]));
+  res.json(Object.fromEntries(totais));
 });
 
 rotas.get('/sugestoes', async (req, res) => {

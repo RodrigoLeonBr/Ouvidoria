@@ -59,5 +59,5 @@ export type Resumo = {
   identificacao: string | null
   nome: string | null
   dataRegistro: string | null
-  encaminhamentos: { unidade: { nome: string } }[]
+  encaminhamentos: { unidade: { nome: string }; prazo: string; dataResposta: string | null }[]
 }
