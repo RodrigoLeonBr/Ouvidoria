@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Início — Exemplo</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside>
+  <strong>Ouvidoria</strong>
+  <a href="1-inicio.html" aria-current="page">🏠 Início</a>
+  <a href="2-novo-registro.html">➕ Novo registro</a>
+  <a href="1-inicio.html#procurar">🔍 Procurar</a>
+  <a href="#ajuda" onclick="alert('Aqui vai a ajuda passo a passo, com o telefone de quem pode socorrer.'); return false">❓ Ajuda</a>
+  <a href="4-como-esta-hoje.html">🕘 Como está hoje</a>
+  <span class="quem">Você entrou como<br><b>Pessoa Exemplo</b><br><a href="#sair">Sair</a></span>
+</aside>
+<main id="conteudo">
+<p class="exemplo">Tela de exemplo, com dados inventados. Nada é gravado.</p>
+<div class="topo">
+  <a class="botao" href="1-inicio.html">← Voltar ao início</a>
+  <span class="letra">Tamanho da letra: <button type="button" data-letra="-2" aria-label="Diminuir letra">A−</button><button type="button" data-letra="2" aria-label="Aumentar letra">A+</button></span>
+</div>
+
+<div class="linha"><h1>O que precisa ser feito</h1><a class="botao principal" href="2-novo-registro.html">➕ Novo registro</a></div>
+<div class="fila">
+  <button type="button" aria-pressed="true" data-aviso="Mostrando os atrasados."><b>⚠ 1</b>Atrasados</button>
+  <button type="button" aria-pressed="false" data-aviso="Mostrando os que esperam resposta da unidade."><b>3</b>Esperando resposta</button>
+  <button type="button" aria-pressed="false" data-aviso="Mostrando os que já têm resposta."><b>2</b>Prontos para responder</button>
+</div>
+<p role="status"></p>
+<h2>Atrasados</h2>
+
+<div class="cartao linha aviso">
+  <div><b>REG 45671 — Maria Exemplo</b><br>Demora para marcar consulta — PA Exemplo<br><b>⚠ Atrasado há 8 dias</b></div>
+  <a class="botao" href="3-acompanhar.html">Abrir REG 45671</a>
+</div>
+<h2>Os mais recentes</h2>
+
+<div class="cartao linha">
+  <div><b>REG 45674 — João Fictício</b><br>Falta de medicamento — Farmácia Exemplo<br>Esperando resposta. Prazo: 28/12/2026 (faltam 15 dias)</div>
+  <a class="botao" href="3-acompanhar.html">Abrir REG 45674</a>
+</div>
+
+<div class="cartao linha">
+  <div><b>REG 45673 — Sigilo</b><br>Atendimento na recepção — UBS Exemplo<br>✔ Resposta chegou. Falta responder no OuvidorSUS</div>
+  <a class="botao" href="3-acompanhar.html">Abrir REG 45673</a>
+</div>
+<h2 id="procurar">Procurar um registro</h2>
+<form class="cartao" onsubmit="event.preventDefault(); avisar('Procura feita. 1 registro encontrado.')">
+  <label for="q">Digite o número REG, o protocolo ou o nome</label>
+  <div class="linha" style="flex-wrap:nowrap; margin-top:.4rem"><input id="q" type="text" autocomplete="off"><button class="principal">Procurar</button></div>
+</form>
+</main>
+<script src="comum.js"></script>
+
+</body></html>

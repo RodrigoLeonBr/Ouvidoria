@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro 90001 — opção A</title>
+<style>
+body{margin:0}
+input,select,textarea{background:var(--papel);color:var(--texto)}
+a{color:var(--pri)}a:hover{color:var(--forte)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+@media (max-width:860px){
+.menu{flex:1 0 100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:12px!important;border-right:0!important}
+.menu>div{flex:1 0 100%;margin:0!important;padding:0 4px!important;border:0!important}
+.menu>div+div{display:none}
+.menu>a,.menu>button{flex:1 1 auto;justify-content:center;padding:0 12px!important}
+.conteudo{padding:16px!important}
+}
+</style>
+</head>
+<body>
+<script type="text/template" id="modelo">
+
+<div style="{{ vars }};display:flex;flex-wrap:wrap;background:var(--bg);color:var(--texto);font-family:'Segoe UI',system-ui,sans-serif;font-size:19px;line-height:1.45">
+  <nav class="menu" aria-label="Menu principal" style="flex:1 0 250px;background:var(--menu);color:var(--menu-txt);padding:28px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+    <div style="font-size:26px;font-weight:700;padding:0 12px 18px">Ouvidoria SUS</div>
+    <a href="{{ lInicio }}" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;color:var(--menu-txt);text-decoration:none">Início</a>
+    <a href="{{ lRegistro }}" aria-current="page" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;background:var(--ativo);color:var(--ativo-txt);font-weight:700;text-decoration:none">Registros</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;color:var(--menu-txt);text-decoration:none">Painel</a>
+  </nav>
+  <main class="conteudo" style="flex:999 1 560px;min-width:0;padding:28px 40px 40px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+    <a href="{{ lInicio }}" style="min-height:44px;display:flex;align-items:center;font-weight:700">&larr; Voltar ao início</a>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <h1 style="margin:0;font-size:36px">REG 90001</h1>
+      <span style="background:var(--suave);border:2px solid var(--pri);border-radius:999px;padding:6px 18px;font-weight:700">Encaminhado</span>
+      <button type="button" onClick="{{ copiarTudo }}" style="margin-left:auto;min-height:60px;padding:0 32px;border:0;border-radius:12px;background:var(--pri);color:var(--pri-txt);font:inherit;font-weight:700;font-size:22px;cursor:pointer">{{ rotuloCopiar }}</button>
+    </div>
+
+    <section style="background:var(--aviso);color:var(--aviso-txt);border-radius:14px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <div style="flex:1 1 320px">
+        <h2 style="margin:0 0 4px;font-size:24px">O que fazer agora</h2>
+        <div><strong>Atrasado há 3 dias.</strong> Cobre a UPA São José. Quando a resposta chegar, escreva no quadro da unidade, logo abaixo.</div>
+      </div>
+      <a href="#unidade" style="min-height:55px;display:flex;align-items:center;padding:0 26px;border-radius:10px;background:var(--aviso-txt);color:var(--aviso);font-weight:700;text-decoration:none">Escrever a resposta</a>
+    </section>
+
+    <section style="background:var(--papel);border:2px solid var(--borda);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:26px">Cidadão</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Nome<input value="Maria Exemplo" style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Telefone<input value="(19) 90000-0000" style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Identificação<select style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 10px;font:inherit;background:var(--papel)"><option>Identificado</option><option>Anônimo</option><option>Sigilo</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Bairro<input value="Bairro Inventado" style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit"></label>
+      </div>
+      <button type="button" style="align-self:flex-start;min-height:48px;padding:0 20px;border:2px solid var(--pri);background:var(--papel);color:var(--forte);border-radius:10px;font:inherit;font-weight:700">Ver mais dados (endereço, e-mail, CEP)</button>
+    </section>
+
+    <section style="background:var(--papel);border:2px solid var(--borda);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:26px">Assunto</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Classificação<select style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 10px;font:inherit;background:var(--papel)"><option>Reclamação</option><option>Solicitação</option><option>Elogio</option><option>Denúncia</option><option>Informação</option><option>Sugestão</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Como chegou<select style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 10px;font:inherit;background:var(--papel)"><option>Telefônico</option><option>Presencial</option><option>E-mail</option><option>0800</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Unidade citada<input value="UPA São José" style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Motivo<input value="Demora no atendimento" style="min-height:55px;border:2px solid var(--borda);border-radius:8px;padding:0 14px;font:inherit"></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Relato<textarea rows="4" style="border:2px solid var(--borda);border-radius:8px;padding:14px;font:inherit;font-weight:400">Texto inventado: a cidadã informa que aguardou muitas horas pelo atendimento e pede providências.</textarea></label>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <button type="button" onClick="{{ salvar }}" style="min-height:55px;padding:0 30px;border:0;border-radius:10px;background:var(--pri);color:var(--pri-txt);font:inherit;font-weight:700;cursor:pointer">Salvar alterações</button>
+        <span role="status" style="font-weight:700;color:var(--forte)">{{ salvo }}</span>
+      </div>
+    </section>
+
+    <section id="unidade" style="background:var(--papel);border:3px solid var(--aviso-txt);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+        <h2 style="margin:0;font-size:26px">Enviado à UPA São José</h2>
+        <span style="background:var(--aviso);color:var(--aviso-txt);border-radius:10px;padding:8px 16px;font-weight:700">Atrasado há 3 dias</span>
+      </div>
+      <div style="color:var(--fraco)">Enviado em 01/12/2026 · Prazo 16/12/2026</div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Resposta da unidade<textarea rows="4" placeholder="Escreva aqui o que a unidade respondeu" style="border:2px solid var(--borda);border-radius:8px;padding:14px;font:inherit;font-weight:400"></textarea></label>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <button type="button" style="min-height:55px;padding:0 30px;border:0;border-radius:10px;background:var(--pri);color:var(--pri-txt);font:inherit;font-weight:700">Guardar resposta</button>
+        <button type="button" style="min-height:55px;padding:0 24px;border:2px solid var(--pri);border-radius:10px;background:var(--papel);color:var(--forte);font:inherit;font-weight:700">Enviar também a outra unidade</button>
+      </div>
+    </section>
+
+    <section style="background:var(--papel);border:2px solid var(--borda);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:26px">Resposta para o OuvidorSUS</h2>
+      <div style="color:var(--fraco)">A carta fica disponível quando pelo menos uma unidade responder.</div>
+    </section>
+    <button type="button" style="align-self:flex-start;min-height:48px;padding:0 20px;border:2px solid var(--borda);background:var(--papel);color:var(--texto);border-radius:10px;font:inherit">Ver histórico de mudanças</button>
+  </main>
+</div>
+</script>
+<script>
+// Mostra os exemplos sem o canvas: preenche {{ }}, repete <sc-for> e liga os cliques.
+// Só para consulta de design; o sistema de verdade é React.
+class DCLogic {
+  props = {};
+  state = {};
+  setState(parte) { Object.assign(this.state, parte); this.pintar(); }
+}
+
+function mostrar(Componente, props) {
+  const modelo = document.getElementById('modelo').textContent;
+  const tela = Object.assign(new Componente(), { props });
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const achar = (ctx, caminho) => caminho.split('.').reduce((o, k) => o?.[k], ctx);
+
+  tela.pintar = () => {
+    const acoes = [];
+    const preencher = (s, ctx) => s.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => {
+      const v = achar(ctx, c);
+      return typeof v === 'function' ? acoes.push(v) - 1 : esc(v ?? '');
+    });
+    const expandir = (tpl, ctx) => {
+      let abre, fecha, nivel = 0;
+      for (const m of tpl.matchAll(/<sc-for[^>]*>|<\/sc-for>/g)) {
+        if (m[0][1] === '/') nivel--; else { nivel++; abre ??= m; }
+        if (!nivel) { fecha = m; break; }
+      }
+      if (!abre) return preencher(tpl, ctx);
+      const lista = achar(ctx, abre[0].match(/list="\{\{\s*([\w$.]+)/)[1]);
+      const como = abre[0].match(/as="(\w+)"/)[1];
+      const corpo = tpl.slice(abre.index + abre[0].length, fecha.index);
+      return preencher(tpl.slice(0, abre.index), ctx)
+        + lista.map((item) => expandir(corpo, { ...ctx, [como]: item })).join('')
+        + expandir(tpl.slice(fecha.index + fecha[0].length), ctx);
+    };
+    const html = expandir(modelo, tela.renderVals ? tela.renderVals() : {})
+      .replace(/ on(Click|Change)=/g, (_, e) => ` data-${e.toLowerCase()}=`);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...doc.body.childNodes);
+    for (const ev of ['click', 'change']) {
+      document.querySelectorAll(`[data-${ev}]`).forEach((el) => el.addEventListener(ev, acoes[el.dataset[ev]]));
+    }
+  };
+  tela.pintar();
+}
+
+
+
+
+class Component extends DCLogic {
+  state = { copiado: false, salvo: false };
+  renderVals() {
+    const escuro = this.props.tema === 'escuro';
+    const P = {
+      azul: ['#123a6b', '#0a2444', '#e3ecfa', '#9cc2ff', '#1b2c4a'],
+      verde: ['#0b4a38', '#06311f', '#e3f1ea', '#8fdcbc', '#163629'],
+      roxo: ['#3f1f6b', '#26104a', '#ede6f8', '#cdb4ff', '#2d2147'],
+      grafite: ['#2b3240', '#161b26', '#e8eaef', '#d5dbe6', '#2a303c']
+    }[this.props.paleta ?? 'azul'];
+    const t = escuro
+      ? { bg: '#0f131a', papel: '#181e28', texto: '#f2f4f8', fraco: '#c5ccd8', borda: '#8b94a5', pri: P[3], 'pri-txt': '#0a0d12', forte: P[3], menu: '#080a0f', 'menu-txt': '#ffffff', ativo: P[3], 'ativo-txt': '#0a0d12', suave: P[4], 'suave-txt': '#f2f4f8', aviso: '#4a3700', 'aviso-txt': '#ffe39a', aviso2: '#352c0f', neutro: '#2a303c', foco: '#ffb066' }
+      : { bg: '#fbfaf6', papel: '#ffffff', texto: '#14181f', fraco: '#3d444f', borda: '#6b7280', pri: P[0], 'pri-txt': '#ffffff', forte: P[1], menu: P[1], 'menu-txt': '#ffffff', ativo: '#ffffff', 'ativo-txt': P[1], suave: P[2], 'suave-txt': P[1], aviso: '#ffedb0', 'aviso-txt': '#3d2600', aviso2: '#fff6d6', neutro: '#eceef2', foco: '#c25400' };
+    const vars = Object.entries(t).map(([k, v]) => '--' + k + ':' + v).join(';') + ';color-scheme:' + (escuro ? 'dark' : 'light');
+    const lInicio = escuro ? 'ouvidora-inicio-escuro.html' : 'ouvidora-inicio-claro.html';
+    const lRegistro = escuro ? 'ouvidora-registro-escuro.html' : 'ouvidora-registro-claro.html';
+    return {
+      vars, lInicio, lRegistro,
+      rotuloCopiar: this.state.copiado ? '✔ Copiado' : 'Copiar tudo',
+      salvo: this.state.salvo ? '✔ Salvo' : '',
+      copiarTudo: () => this.setState({ copiado: true }),
+      salvar: () => this.setState({ salvo: true })
+    };
+  }
+}
+
+mostrar(Component, {});
+</script>
+</body>
+</html>

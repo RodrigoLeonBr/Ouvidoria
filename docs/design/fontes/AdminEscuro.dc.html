@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel — admin 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--acento)}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+@media (max-width:860px){
+.menu{flex:1 0 100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:12px!important;border-right:0!important}
+.menu>div{flex:1 0 100%;margin:0!important;padding:0 4px!important;border:0!important}
+.menu>div+div{display:none}
+.menu>a,.menu>button{flex:1 1 auto;justify-content:center;padding:0 12px!important}
+.conteudo{padding:16px!important}
+}
+</style>
+</helmet>
+<div style="{{ vars }};display:flex;flex-wrap:wrap;min-height:1100px;background:var(--bg);color:var(--texto);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45">
+  <nav class="menu" aria-label="Menu principal" style="flex:1 0 220px;padding:24px 16px;border-right:1px solid var(--linha);display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+    <div style="font:700 20px 'Space Grotesk',sans-serif;padding:0 12px 24px"><span style="color:var(--acento)">●</span> Ouvidoria</div>
+    <a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--fraco);text-decoration:none">Início</a>
+    <a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--fraco);text-decoration:none">Registros</a>
+    <a href="{{ lPainel }}" aria-current="page" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--acento);color:var(--sobre);font-weight:700;text-decoration:none">Painel</a>
+    <a href="AdminClaro.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--fraco);text-decoration:none">Usuários</a>
+    <a href="AdminClaro.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--fraco);text-decoration:none">Unidades</a>
+    <a href="Aparencia.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--fraco);text-decoration:none">Aparência</a>
+  </nav>
+  <main class="conteudo" style="flex:999 1 640px;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+      <div style="margin-right:auto">
+        <h1 style="margin:0;font:700 38px 'Space Grotesk',sans-serif;letter-spacing:-0.02em">Painel 2026</h1>
+        <div style="color:var(--fraco)">128 manifestações · 82% fechadas · tempo médio 17 dias · 23 em aberto · 5 fora do prazo <strong>(dados de exemplo)</strong></div>
+      </div>
+      <select aria-label="Unidade" style="min-height:44px;background:var(--papel);color:var(--texto);border:1px solid var(--borda);border-radius:8px;padding:0 12px;font:inherit"><option>Todas as unidades</option></select>
+      <select aria-label="Período" style="min-height:44px;background:var(--papel);color:var(--texto);border:1px solid var(--borda);border-radius:8px;padding:0 12px;font:inherit"><option>Janeiro a dezembro</option></select>
+      <button type="button" style="min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--acento);color:var(--sobre);font:inherit;font-weight:700">Imprimir</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+      <div style="background:var(--acento);color:var(--sobre);border-radius:14px;padding:20px"><div style="font-weight:600">% fechadas · meta 90%</div><div style="font:700 60px 'Space Grotesk',sans-serif;line-height:1.1">82%</div><div>Faltam 11 para bater a meta</div></div>
+      <div style="background:var(--papel);border-radius:14px;padding:20px"><div style="color:var(--fraco)">Fechadas no prazo de 15 dias</div><div style="font:700 48px 'Space Grotesk',sans-serif">64%</div><div style="color:var(--fraco)">67 de 105</div></div>
+      <div style="background:var(--papel);border-radius:14px;padding:20px"><div style="color:var(--fraco)">Dentro de 30 dias (Lei 13.460)</div><div style="font:700 48px 'Space Grotesk',sans-serif">91%</div><div style="color:var(--fraco)">96 de 105</div></div>
+      <div style="background:var(--papel);border-radius:14px;padding:20px"><div style="color:var(--fraco)">Tempo médio · mediana</div><div style="font:700 48px 'Space Grotesk',sans-serif">17 · 12</div><div style="color:var(--fraco)">dias corridos</div></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <section style="flex:3 1 520px;min-width:0;background:var(--papel);border-radius:14px;padding:20px">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:16px">
+          <h2 style="margin:0 auto 0 0;font:700 20px 'Space Grotesk',sans-serif">Por mês e situação</h2>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--s1)"></span>Fechadas</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--s2)"></span>Em aberto</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:230px;border-bottom:1px solid var(--borda)">
+          <sc-for list="{{ meses }}" as="m" hint-placeholder-count="12">
+            <div title="{{ m.dica }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span style="font-size:12px">{{ m.total }}</span>
+              <span style="width:100%;max-width:30px;height:{{ m.ha }};background:var(--s2);border-radius:4px 4px 0 0"></span>
+              <span style="width:100%;max-width:30px;height:{{ m.hf }};background:var(--s1)"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;color:var(--fraco);font-size:12px;margin-top:6px">
+          <sc-for list="{{ meses }}" as="m" hint-placeholder-count="12"><span style="flex:1;text-align:center">{{ m.nome }}</span></sc-for>
+        </div>
+      </section>
+      <section style="flex:2 1 320px;background:var(--papel);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Em aberto por espera</h2>
+        <sc-for list="{{ faixas }}" as="f" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:10px"><span style="flex:0 0 100px;color:var(--fraco)">{{ f.nome }}</span><span style="flex:1"><span style="display:block;width:{{ f.w }};height:18px;background:var(--s1);border-radius:0 4px 4px 0"></span></span><strong style="flex:0 0 24px;text-align:right">{{ f.n }}</strong></div>
+        </sc-for>
+        <div style="color:var(--fraco);margin-top:auto">Elogios por reclamação: <strong style="color:var(--texto)">0,4</strong></div>
+      </section>
+    </div>
+
+    <section style="background:var(--papel);border-radius:14px;padding:20px;overflow-x:auto">
+      <h2 style="margin:0 0 12px;font:700 20px 'Space Grotesk',sans-serif">Por unidade · clique para filtrar</h2>
+      <table style="width:100%;min-width:560px;border-collapse:collapse;text-align:right">
+        <thead style="color:var(--fraco)"><tr><th style="text-align:left;padding:8px">Unidade</th><th>Total</th><th>% fechadas</th><th>Tempo médio</th><th>% no prazo</th><th>Reclamações</th><th style="padding-right:8px">Elogios</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ unidades }}" as="u" hint-placeholder-count="5">
+            <tr style="border-top:1px solid var(--linha)"><td style="text-align:left;padding:4px 8px"><a href="#" style="display:inline-flex;min-height:40px;align-items:center">{{ u.nome }}</a></td><td>{{ u.total }}</td><td>{{ u.fech }}</td><td>{{ u.tempo }}</td><td>{{ u.prazo }}</td><td>{{ u.rec }}</td><td style="padding-right:8px">{{ u.elo }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"escuro"},"paleta":{"editor":"enum","options":["azul","verde","roxo","grafite"],"default":"azul"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const claro = this.props.tema === 'claro';
+    const A = { azul: ['#8ab4ff', '#1d4ed8'], verde: ['#7ee0b8', '#0b6b4f'], roxo: ['#c9adff', '#5b2bb5'], grafite: ['#d5dbe6', '#2b3240'] }[this.props.paleta ?? 'azul'];
+    const t = claro
+      ? { bg: '#eef0f4', papel: '#ffffff', texto: '#10131c', fraco: '#474d5c', linha: '#d5d9e2', borda: '#6b7280', acento: A[1], sobre: '#ffffff', s1: '#2a78d6', s2: '#c94f1e' }
+      : { bg: '#101216', papel: '#1a1d24', texto: '#f2f3f5', fraco: '#b9bfca', linha: '#2a2f39', borda: '#6b7280', acento: A[0], sobre: '#101216', s1: '#3987e5', s2: '#d95926' };
+    const vars = Object.entries(t).map(([k, v]) => '--' + k + ':' + v).join(';') + ';color-scheme:' + (claro ? 'light' : 'dark');
+    const lPainel = claro ? 'PainelClaro.dc.html' : 'AdminEscuro.dc.html';
+    const nomes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const fech = [8,7,11,9,10,8,9,12,11,10,7,3];
+    const abe = [0,0,0,0,1,1,1,2,2,3,5,8];
+    const meses = nomes.map((n, i) => ({ nome: n, total: fech[i] + abe[i], hf: fech[i] * 13 + 'px', ha: abe[i] * 13 + 'px', dica: n + ': ' + fech[i] + ' fechadas, ' + abe[i] + ' em aberto' }));
+    const faixas = [['Até 15',12],['16 a 30',6],['31 a 60',3],['61 a 90',1],['Mais de 90',1]].map(([nome, n]) => ({ nome, n, w: (n / 12 * 100) + '%' }));
+    const unidades = [
+      ['UPA São José',31,'77%','21 d','55%',19,3],
+      ['Central de Regulação',28,'75%','24 d','48%',11,1],
+      ['Hospital Municipal',22,'91%','13 d','72%',8,6],
+      ['Coordenação UBS',19,'84%','15 d','66%',7,3],
+      ['Assistência Farmacêutica',12,'92%','9 d','83%',3,1]
+    ].map(([nome,total,fech,tempo,prazo,rec,elo]) => ({ nome,total,fech,tempo,prazo,rec,elo }));
+    return { vars, lPainel, meses, faixas, unidades };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,10 +1,9 @@
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App'
 import './index.css'
 
-createRoot(document.getElementById('root')!).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>,
-)
+// Roteador de dados: necessário para avisar antes de sair com texto não salvo.
+const roteador = createBrowserRouter([{ path: '*', element: <App /> }])
+
+createRoot(document.getElementById('root')!).render(<RouterProvider router={roteador} />)

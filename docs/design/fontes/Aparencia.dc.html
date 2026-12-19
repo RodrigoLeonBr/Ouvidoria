@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aparência — administrador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c25400;outline-offset:2px}
+@media (max-width:860px){
+.topo{padding-left:16px!important;padding-right:16px!important}
+.topo h1{font-size:40px!important}
+.conteudo{padding:16px!important}
+input,select{min-width:0;max-width:100%}
+}
+</style>
+</helmet>
+<div style="min-height:1100px;background:#eef0f4;color:#10131c;font-family:'Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.45">
+  <header class="topo" style="background:{{ atual.menu }};color:#fff;padding:16px 40px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <strong style="font-size:22px;margin-right:auto">Ouvidoria SUS · Administração</strong>
+    <a href="AdminEscuro.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none">Painel</a>
+    <a href="AdminClaro.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none">Usuários e unidades</a>
+    <a href="Aparencia.dc.html" aria-current="page" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff;color:#10131c;font-weight:700;text-decoration:none">Aparência</a>
+  </header>
+  <main class="conteudo" style="padding:28px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div>
+        <h1 style="margin:0;font-size:40px">Aparência do sistema</h1>
+        <div style="color:#474d5c">O perfil aplicado vale para todas as pessoas, em todas as telas.</div>
+      </div>
+
+      <section style="background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:24px">Perfis salvos</h2>
+        <sc-for list="{{ perfis }}" as="p" hint-placeholder-count="3">
+          <button type="button" onClick="{{ p.escolher }}" aria-pressed="{{ p.ativo }}" style="min-height:60px;display:flex;align-items:center;gap:14px;text-align:left;padding:8px 16px;border:{{ p.borda }};border-radius:12px;background:#fff;color:#10131c;font:inherit;cursor:pointer">
+            <span aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:{{ p.cor }};border:2px solid #6b7280"></span>
+            <span style="flex:1"><strong>{{ p.nome }}</strong><br><span style="color:#474d5c">{{ p.descricao }}</span></span>
+            <span style="font-weight:700">{{ p.marca }}</span>
+          </button>
+        </sc-for>
+      </section>
+
+      <section style="background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-size:24px">Editar perfil</h2>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Nome do perfil<input value="{{ nome }}" onChange="{{ mudarNome }}" style="min-height:52px;border:2px solid #6b7280;border-radius:10px;padding:0 14px;font:inherit"></label>
+        <div style="font-weight:700">Cor principal</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ cores }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.escolher }}" aria-pressed="{{ c.ativo }}" style="min-height:55px;display:flex;align-items:center;gap:10px;padding:0 18px;border:{{ c.borda }};border-radius:12px;background:#fff;color:#10131c;font:inherit;font-weight:700;cursor:pointer"><span aria-hidden="true" style="width:28px;height:28px;border-radius:8px;background:{{ c.cor }}"></span>{{ c.nome }}</button>
+          </sc-for>
+        </div>
+        <div style="font-weight:700">Fundo</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" onClick="{{ claro }}" aria-pressed="{{ ehClaro }}" style="min-height:55px;padding:0 28px;border:{{ bordaClaro }};border-radius:12px;background:#fbfaf6;color:#14181f;font:inherit;font-weight:700;cursor:pointer">Claro</button>
+          <button type="button" onClick="{{ escuro }}" aria-pressed="{{ ehEscuro }}" style="min-height:55px;padding:0 28px;border:{{ bordaEscuro }};border-radius:12px;background:#0f131a;color:#f2f4f8;font:inherit;font-weight:700;cursor:pointer">Escuro</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid #d5d9e2;padding-top:16px">
+          <button type="button" onClick="{{ aplicar }}" style="min-height:58px;padding:0 30px;border:0;border-radius:12px;background:{{ atual.pri }};color:#fff;font:inherit;font-weight:700;cursor:pointer">Aplicar para todos</button>
+          <button type="button" onClick="{{ novo }}" style="min-height:58px;padding:0 24px;border:2px solid #6b7280;border-radius:12px;background:#fff;color:#10131c;font:inherit;font-weight:700;cursor:pointer">Salvar como novo perfil</button>
+          <span role="status" style="font-weight:700">{{ aviso }}</span>
+        </div>
+      </section>
+    </div>
+
+    <section aria-label="Prévia" style="flex:1 1 560px;min-width:0;background:{{ v.bg }};color:{{ v.texto }};border:2px solid #6b7280;border-radius:16px;overflow:hidden">
+      <div style="padding:10px 18px;font-weight:700">Prévia: como as ouvidoras vão ver</div>
+      <div style="display:flex;flex-wrap:wrap">
+        <div style="flex:1 0 150px;background:{{ v.menu }};color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:8px">
+          <strong>Ouvidoria SUS</strong>
+          <span style="background:{{ v.ativo }};color:{{ v.ativoTxt }};border-radius:8px;padding:10px;font-weight:700">Início</span>
+          <span style="padding:10px">Registros</span>
+          <span style="padding:10px">Painel</span>
+        </div>
+        <div style="flex:999 1 340px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:28px;font-weight:700">Bom dia, Rosa</div>
+          <span style="align-self:flex-start;background:{{ v.pri }};color:{{ v.priTxt }};border-radius:10px;padding:14px 22px;font-weight:700">Novo registro</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <div style="flex:1;min-width:130px;background:{{ v.aviso }};color:{{ v.avisoTxt }};border-radius:12px;padding:12px"><div style="font-size:36px;font-weight:800">1</div>Atrasado</div>
+            <div style="flex:1;min-width:130px;background:{{ v.suave }};color:{{ v.texto }};border-radius:12px;padding:12px"><div style="font-size:36px;font-weight:800">1</div>Para devolver</div>
+          </div>
+          <div style="background:{{ v.papel }};border:2px solid #8b94a5;border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><strong style="font-size:22px">90001</strong><span style="flex:1">Maria Exemplo</span><span style="background:{{ v.pri }};color:{{ v.priTxt }};border-radius:8px;padding:8px 18px;font-weight:700">Abrir</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+const CORES = {
+  azul: { rotulo: 'Azul', pri: '#123a6b', menu: '#0a2444', suave: '#e3ecfa', claroNoEscuro: '#9cc2ff', suaveEscuro: '#1b2c4a' },
+  verde: { rotulo: 'Verde', pri: '#0b4a38', menu: '#06311f', suave: '#e3f1ea', claroNoEscuro: '#8fdcbc', suaveEscuro: '#163629' },
+  roxo: { rotulo: 'Roxo', pri: '#3f1f6b', menu: '#26104a', suave: '#ede6f8', claroNoEscuro: '#cdb4ff', suaveEscuro: '#2d2147' },
+  grafite: { rotulo: 'Grafite', pri: '#2b3240', menu: '#161b26', suave: '#e8eaef', claroNoEscuro: '#d5dbe6', suaveEscuro: '#2a303c' }
+};
+class Component extends DCLogic {
+  state = {
+    perfis: [
+      { nome: 'Azul Ouvidoria', cor: 'azul', tema: 'claro' },
+      { nome: 'Verde Saúde', cor: 'verde', tema: 'claro' },
+      { nome: 'Azul noturno', cor: 'azul', tema: 'escuro' }
+    ],
+    sel: 0, emUso: 0, aviso: ''
+  };
+  renderVals() {
+    const { perfis, sel, emUso, aviso } = this.state;
+    const p = perfis[sel];
+    const c = CORES[p.cor];
+    const esc = p.tema === 'escuro';
+    const borda = (on) => (on ? '4px solid #10131c' : '2px solid #6b7280');
+    const mudar = (dados) => () => this.setState({ perfis: perfis.map((x, i) => (i === sel ? { ...x, ...dados } : x)), aviso: '' });
+    const v = esc
+      ? { bg: '#0f131a', papel: '#181e28', texto: '#f2f4f8', menu: '#080a0f', pri: c.claroNoEscuro, priTxt: '#0a0d12', ativo: c.claroNoEscuro, ativoTxt: '#0a0d12', suave: c.suaveEscuro, aviso: '#4a3700', avisoTxt: '#ffe39a' }
+      : { bg: '#fbfaf6', papel: '#ffffff', texto: '#14181f', menu: c.menu, pri: c.pri, priTxt: '#ffffff', ativo: '#ffffff', ativoTxt: c.menu, suave: c.suave, aviso: '#ffedb0', avisoTxt: '#3d2600' };
+    return {
+      v, atual: CORES[perfis[emUso].cor], nome: p.nome, aviso,
+      perfis: perfis.map((x, i) => ({
+        nome: x.nome, cor: CORES[x.cor].pri, ativo: i === sel, borda: borda(i === sel),
+        descricao: CORES[x.cor].rotulo + ', fundo ' + x.tema, marca: i === emUso ? '✔ Em uso' : '',
+        escolher: () => this.setState({ sel: i, aviso: '' })
+      })),
+      cores: Object.keys(CORES).map((k) => ({ nome: CORES[k].rotulo, cor: CORES[k].pri, ativo: p.cor === k, borda: borda(p.cor === k), escolher: mudar({ cor: k }) })),
+      claro: mudar({ tema: 'claro' }), escuro: mudar({ tema: 'escuro' }),
+      ehClaro: !esc, ehEscuro: esc, bordaClaro: borda(!esc), bordaEscuro: borda(esc),
+      mudarNome: (e) => mudar({ nome: e.target.value })(),
+      aplicar: () => this.setState({ emUso: sel, aviso: '✔ Aplicado para todos' }),
+      novo: () => this.setState({ perfis: [...perfis, { ...p, nome: p.nome + ' (cópia)' }], sel: perfis.length, aviso: '✔ Perfil salvo' })
+    };
+  }
+}
+</script>
+</body>
+</html>

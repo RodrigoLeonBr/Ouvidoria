@@ -8,6 +8,7 @@ Controle local das ouvidorias da Saúde de Americana/SP e ponte (copiar e colar)
 - Especificação: `docs/superpowers/specs/2026-12-13-ouvidoria-design.md` (fonte de verdade)
 - Fases: `docs/superpowers/plans/2026-12-13-roadmap.md`
 - Produção: `docs/DEPLOY.md`
+- **Telas:** antes de criar ou mudar qualquer tela, seguir `docs/design/README.md` (cores só de `docs/design/tema.css`, exemplos em `docs/design/exemplos/`)
 
 ## Estado
 

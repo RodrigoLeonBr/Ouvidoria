@@ -18,7 +18,7 @@ As unidades **não** usam este sistema: recebem a manifestação pelo OuvidorSUS
 
 ## Perfis
 
-- **administrador**: usuários, unidades, listas, importação.
+- **administrador**: usuários, unidades, importação. Classificação e Meio são listas fixas no código.
 - **ouvidor**: registros, encaminhamentos, respostas, painel.
 
 Cada pessoa tem login e senha próprios (bcrypt, mínimo 10 caracteres, troca obrigatória no primeiro acesso). O administrador cria usuários e redefine senhas. Sessão por JWT em cookie `httpOnly`, `SameSite=Strict`. Login com limite de tentativas.
@@ -33,6 +33,7 @@ Cada pessoa tem login e senha próprios (bcrypt, mínimo 10 caracteres, troca ob
 - **em_analise**: a unidade avisou que está tratando.
 - **respondido**: todos os encaminhamentos têm resposta.
 - **concluido**: resposta devolvida ao OuvidorSUS; guarda `data_conclusao`. Pode ser reaberto, com registro no histórico.
+- **cancelado**: registro com REG criado por engano ou duplicado. Qualquer ouvidor cancela, com motivo obrigatório; mantém o REG, fica fora dos indicadores e pode ser reativado (volta à situação anterior). Tudo no histórico.
 
 Registro pode ser atualizado em qualquer estado; toda alteração vai para o histórico (quem, quando, campo, valor anterior).
 
@@ -80,7 +81,7 @@ encaminhada à unidade {unidade}, que providenciou a seguinte resposta:
 ## Telas
 
 1. Entrar / trocar senha.
-2. Lista: busca por REG, protocolo, nome; filtros por status, unidade, classificação, período; destaque de prazo vencido e a vencer.
+2. Lista: busca por REG, protocolo, nome, assunto, relato; filtros por status, unidade, classificação, período; destaque de prazo vencido e a vencer.
 3. Registro: formulário (rascunho), encaminhamentos, respostas, resposta final, histórico.
 4. Painel: indicadores do artefato "Ouvidoria do SUS de Americana, 2026" (a ler no plano da fase 4).
 5. Administração: usuários, unidades e apelidos.
@@ -109,3 +110,31 @@ Script de linha de comando, repetível sem duplicar (chave = `reg`).
 ## Fora do escopo
 
 Integração por API com OuvidorSUS, login de unidades, anexos, envio de e-mail, app de celular.
+
+## Decisões de 19/12/2026 (revisão de funções e telas)
+
+Ainda não implementadas.
+
+- **Cancelar registro**: ver Fluxo do registro.
+- **Carta da Ouvidoria**, para resposta sem encaminhamento: mesma abertura da carta normal e "Conforme a manifestação registrada na Ouvidoria no dia {data_registro}, informamos:" seguido de texto livre.
+- **Carta impressa**: cabeçalho "Prefeitura Municipal de Americana / Secretaria de Saúde / Ouvidoria do SUS", sem brasão; assinatura com nome e cargo de quem imprime. `usuario` ganha o campo **cargo**.
+- **Concluir com pendência** continua permitido, com confirmação que diz o que falta.
+- **Trocar a própria senha** pelo menu, a qualquer momento.
+- **Protocolo repetido**: avisa, com link para o registro existente, sem bloquear.
+- **Exportar CSV** do resultado filtrado: REG, protocolo, data, status, classificação, meio, unidades, prazo, data de conclusão, assunto, motivo. Sem nome, contato nem relato.
+- **Prazos**: "a vencer" = faltam 3 dias ou menos. Aviso no registro quando passa de 30 dias da data do registro sem conclusão (Lei 13.460/2017).
+- **Início** (primeira tela): contadores Atrasados, A vencer, Para devolver (respondidos não concluídos) e Sem encaminhamento, cada um abrindo a lista filtrada. Atrasados conta só registros de 2026; os anteriores continuam pesquisáveis.
+- **Registro**: uma página em blocos (Cidadão, Assunto, Relato), sem passos. Salvar manual com aviso ao sair; sem salvamento automático.
+- Sem controle A− / A+, sem tela Ajuda, sem tela Listas. Letra base 19 px e zoom do navegador.
+- **Painel**: os dois perfis, imprimível pelo navegador. Tempo de atendimento e prazos de 15/30 dias contam da data do registro até a conclusão, em dias corridos (conferir com o painel atual na fase 4). Registro com várias unidades conta uma vez no total e uma vez em cada unidade.
+- **Importação**: rodar de novo não sobrescreve registro existente; traz os novos e lista as diferenças no relatório.
+
+## Decisões de 19/12/2026 (visual e aparência)
+
+Ainda não implementadas. Protótipo: [Ouvidoria SUS — opções de design](https://claude.ai/artifact/7DXRANxPtz4kP1sjRMHJPk) (privado, só o dono abre; dados inventados).
+
+- **Telas das ouvidoras**: opção A (menu lateral; Início com os quatro contadores filtrando a lista; Registro em blocos com o quadro "O que fazer agora" e "Copiar tudo"). Letra base 19 px, alvos de 55 px (mínimo 44). A opção B (Início por tarefas) foi descartada.
+- **Painel**: desenho "Admin 1", em versão clara e escura.
+- **Paleta padrão**: azul (principal `#123a6b`, principal escuro `#0a2444`, destaque claro `#e3ecfa`; no fundo escuro, principal `#9cc2ff`). Substitui o verde sugerido no descritivo de telas.
+- **Perfis de aparência**: nome, cor principal (azul, verde, roxo ou grafite) e fundo (claro ou escuro). Só o administrador cria, edita e aplica, numa tela "Aparência" com prévia. Um perfil fica em uso e vale para todas as pessoas e telas; não há escolha individual.
+- **Implementação**: tabela de perfis de aparência por migração nova (um em uso); todos leem o perfil em uso, só o administrador grava; cores como variáveis CSS consumidas pelo Tailwind, sem cor fixa nas telas. Aviso, atraso e foco não mudam com a paleta (só com o fundo claro/escuro).

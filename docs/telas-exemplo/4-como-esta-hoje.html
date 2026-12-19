@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Como está hoje — Exemplo</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside>
+  <strong>Ouvidoria</strong>
+  <a href="1-inicio.html">🏠 Início</a>
+  <a href="2-novo-registro.html">➕ Novo registro</a>
+  <a href="1-inicio.html#procurar">🔍 Procurar</a>
+  <a href="#ajuda" onclick="alert('Aqui vai a ajuda passo a passo, com o telefone de quem pode socorrer.'); return false">❓ Ajuda</a>
+  <a href="4-como-esta-hoje.html" aria-current="page">🕘 Como está hoje</a>
+  <span class="quem">Você entrou como<br><b>Pessoa Exemplo</b><br><a href="#sair">Sair</a></span>
+</aside>
+<main id="conteudo">
+<p class="exemplo">Fotos do sistema atual, com dados inventados. Clique na imagem para ver em tamanho real.</p>
+<div class="topo">
+  <a class="botao" href="1-inicio.html">← Ver a proposta</a>
+  <span class="letra">Tamanho da letra: <button type="button" data-letra="-2" aria-label="Diminuir letra">A−</button><button type="button" data-letra="2" aria-label="Aumentar letra">A+</button></span>
+</div>
+<h1>Como está hoje</h1>
+<p role="status"></p>
+
+<h2>Lista de registros</h2>
+<div class="cartao aviso"><ul><li>Seis filtros antes de chegar aos registros</li><li>Para abrir, é preciso clicar no número, que é pequeno</li><li>Atraso não aparece</li></ul></div>
+<a href="hoje-lista.png"><img class="foto" src="hoje-lista.png" alt="Tela atual com a lista de registros e seus filtros"></a>
+
+<h2>Novo registro</h2>
+<div class="cartao aviso"><ul><li>Todos os campos de uma vez, sem passos</li><li>Um botão “Copiar” ao lado de quase todos</li></ul></div>
+<a href="hoje-novo.png"><img class="foto" src="hoje-novo.png" alt="Tela atual de novo registro, formulário longo"></a>
+
+<h2>Acompanhar um registro</h2>
+<div class="cartao aviso"><ul><li>Não diz o que fazer agora</li><li>Página com mais de duas telas de altura</li><li>Letra e botões pequenos</li></ul></div>
+<a href="hoje-registro.png"><img class="foto" src="hoje-registro.png" alt="Tela atual de um registro, com formulário e encaminhamentos"></a>
+<script src="comum.js"></script>
+
+</body></html>

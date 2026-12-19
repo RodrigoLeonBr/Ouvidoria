@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { api, type Usuario } from './api'
 import Registro from './pages/Registro'
 import Registros from './pages/Registros'
+import { telaComAlteracao } from './naoSalvo'
 import Entrar from './pages/Entrar'
 import TrocarSenha from './pages/TrocarSenha'
 import Unidades from './pages/Unidades'
@@ -19,7 +20,10 @@ export default function App() {
   if (!usuario) return <Entrar aoEntrar={setUsuario} />
   if (usuario.trocarSenha) return <TrocarSenha aoTrocar={setUsuario} />
 
-  const sair = () => api('/auth/sair', 'POST').then(() => setUsuario(null))
+  const sair = () => {
+    if (telaComAlteracao() && !window.confirm('Você ainda não salvou. Sair e perder o que digitou?')) return
+    api('/auth/sair', 'POST').then(() => setUsuario(null))
+  }
 
   return (
     <>

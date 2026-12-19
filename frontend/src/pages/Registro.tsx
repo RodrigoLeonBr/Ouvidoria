@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, br, CLASSIFICACOES, STATUS, type Manifestacao } from '../api'
+import AvisoSair from '../components/AvisoSair'
 import BotaoCopiar from '../components/BotaoCopiar'
 import Encaminhamentos from '../components/Encaminhamentos'
 import { semNome } from '../copiar'
@@ -34,6 +35,7 @@ export default function Registro() {
   const { id } = useParams()
   const irPara = useNavigate()
   const form = useRef<HTMLFormElement>(null)
+  const liberado = useRef(false)
   const [m, setM] = useState<Manifestacao | null>(null)
   const [textos, setTextos] = useState<{ completo: string; carta: string | null }>({ completo: '', carta: null })
   const [sugestoes, setSugestoes] = useState<Record<string, string[]>>({})
@@ -42,6 +44,7 @@ export default function Registro() {
   const [erro, setErro] = useState('')
 
   function receber(novo: Manifestacao | null) {
+    liberado.current = false
     setM(novo)
     setIdentificacao(String(novo?.identificacao ?? ''))
     setSujo(false)
@@ -71,6 +74,7 @@ export default function Registro() {
     executar(async () => {
       if (m) return api<Manifestacao>(`/manifestacoes/${m.id}`, 'PUT', { ...dados, versao: m.versao })
       const novo = await api<Manifestacao>('/manifestacoes', 'POST', dados)
+      liberado.current = true
       irPara(`/registros/${novo.id}`, { replace: true })
       return novo
     })
@@ -82,6 +86,7 @@ export default function Registro() {
     if (!m || !window.confirm('Excluir este rascunho? Não há como desfazer.')) return
     try {
       await api(`/manifestacoes/${m.id}?versao=${m.versao}`, 'DELETE')
+      liberado.current = true
       irPara('/registros')
     } catch (x) {
       setErro((x as Error).message)
@@ -106,7 +111,8 @@ export default function Registro() {
   const registrado = !!m && m.status !== 'rascunho'
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-4" data-guardar>
+      <AvisoSair liberado={liberado} />
       <div className="flex flex-wrap items-center gap-2 print:hidden">
         <Link to="/registros" className="text-sm underline">← Lista</Link>
         <h1 className="text-xl font-bold">{m?.reg ? `REG ${m.reg}` : 'Rascunho'}</h1>

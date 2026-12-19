@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuários e unidades — admin 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2338d6}a:hover{color:#14209a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2338d6;outline-offset:2px}
+@media (max-width:860px){
+.topo{padding-left:16px!important;padding-right:16px!important}
+.topo h1{font-size:40px!important}
+.conteudo{padding:16px!important}
+input,select{min-width:0;max-width:100%}
+}
+</style>
+</head>
+<body>
+<script type="text/template" id="modelo">
+
+<div style="min-height:1100px;background:#eef0f4;color:#10131c;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45">
+  <header class="topo" style="background:#2338d6;color:#fff;padding:20px 40px 0">
+    <nav aria-label="Menu principal" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <strong style="font:800 22px 'Bricolage Grotesque',sans-serif;margin-right:auto">ouvidoria/sus</strong>
+      <a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none">Registros</a>
+      <a href="admin-painel-escuro.html" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none">Painel</a>
+      <a href="admin-usuarios-unidades.html" aria-current="page" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff;color:#2338d6;font-weight:700;text-decoration:none">Administração</a>
+      <a href="admin-aparencia.html" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none">Aparência</a>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;padding:40px 0 32px">
+      <h1 style="margin:0 auto 0 0;font:800 72px 'Bricolage Grotesque',sans-serif;line-height:0.95;letter-spacing:-0.03em">Pessoas e<br>unidades</h1>
+      <div><div style="font:800 56px 'Bricolage Grotesque',sans-serif;line-height:1">4</div>usuários ativos</div>
+      <div><div style="font:800 56px 'Bricolage Grotesque',sans-serif;line-height:1">26</div>unidades</div>
+      <div><div style="font:800 56px 'Bricolage Grotesque',sans-serif;line-height:1">9</div>grafias unificadas</div>
+    </div>
+  </header>
+  <main class="conteudo" style="padding:28px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <section style="flex:1 1 560px;min-width:0;background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:800 28px 'Bricolage Grotesque',sans-serif">Usuários</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        <label style="flex:2 1 160px;display:flex;flex-direction:column;gap:4px;font-weight:600">Nome<input style="min-height:44px;border:1px solid #6b7280;border-radius:10px;padding:0 12px;font:inherit;min-width:0"></label>
+        <label style="flex:1 1 110px;display:flex;flex-direction:column;gap:4px;font-weight:600">Login<input style="min-height:44px;border:1px solid #6b7280;border-radius:10px;padding:0 12px;font:inherit;min-width:0"></label>
+        <label style="flex:1 1 110px;display:flex;flex-direction:column;gap:4px;font-weight:600">Cargo<input style="min-height:44px;border:1px solid #6b7280;border-radius:10px;padding:0 12px;font:inherit;min-width:0"></label>
+        <label style="flex:1 1 130px;display:flex;flex-direction:column;gap:4px;font-weight:600">Perfil<select style="min-height:44px;border:1px solid #6b7280;border-radius:10px;padding:0 8px;font:inherit;background:#fff"><option>Ouvidor</option><option>Administrador</option></select></label>
+        <button type="button" style="min-height:44px;padding:0 22px;border:0;border-radius:10px;background:#2338d6;color:#fff;font:inherit;font-weight:700">Criar</button>
+      </div>
+      <div style="background:#10131c;color:#fff;border-radius:12px;padding:14px 18px">Senha temporária de <strong>lucia.teste</strong>: <strong style="font-size:18px">[SENHA TEMPORÁRIA]</strong>. Aparece só agora.</div>
+      <sc-for list="{{ usuarios }}" as="u" hint-placeholder-count="4">
+        <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border-top:1px solid #d5d9e2;padding-top:14px">
+          <span aria-hidden="true" style="width:44px;height:44px;border-radius:999px;background:#dfe3ff;color:#14209a;display:flex;align-items:center;justify-content:center;font-weight:700">{{ u.ini }}</span>
+          <div style="flex:1 1 180px"><strong>{{ u.nome }}</strong><div style="color:#474d5c">{{ u.info }}</div></div>
+          <span style="border-radius:999px;padding:4px 12px;font-weight:700;background:{{ u.fundo }};color:{{ u.cor }}">{{ u.status }}</span>
+          <button type="button" style="min-height:44px;padding:0 14px;border:1px solid #6b7280;background:#fff;border-radius:10px;font:inherit">Redefinir senha</button>
+          <button type="button" style="min-height:44px;padding:0 14px;border:1px solid #6b7280;background:#fff;border-radius:10px;font:inherit">{{ u.acao }}</button>
+        </div>
+      </sc-for>
+    </section>
+    <section style="flex:1 1 560px;min-width:0;background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <h2 style="margin:0 auto 0 0;font:800 28px 'Bricolage Grotesque',sans-serif">Unidades</h2>
+        <input aria-label="Nova unidade" placeholder="Nova unidade" style="min-height:44px;border:1px solid #6b7280;border-radius:10px;padding:0 12px;font:inherit">
+        <button type="button" style="min-height:44px;padding:0 22px;border:0;border-radius:10px;background:#2338d6;color:#fff;font:inherit;font-weight:700">Adicionar</button>
+      </div>
+      <sc-for list="{{ unidades }}" as="u" hint-placeholder-count="6">
+        <div style="border-top:1px solid #d5d9e2;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <strong style="flex:1 1 200px">{{ u.nome }}</strong>
+          <sc-for list="{{ u.grafias }}" as="g" hint-placeholder-count="1">
+            <button type="button" aria-label="Remover grafia {{ g }}" style="min-height:44px;padding:0 12px;border:0;border-radius:999px;background:#eef0f4;color:#10131c;font:inherit">{{ g }} &times;</button>
+          </sc-for>
+          <button type="button" style="min-height:44px;padding:0 12px;border:1px dashed #6b7280;background:#fff;border-radius:999px;font:inherit">+ Grafia</button>
+          <button type="button" style="min-height:44px;padding:0 12px;border:1px solid #6b7280;background:#fff;border-radius:10px;font:inherit">Renomear</button>
+          <button type="button" style="min-height:44px;padding:0 12px;border:1px solid #6b7280;background:#fff;border-radius:10px;font:inherit">Desativar</button>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</script>
+<script>
+// Mostra os exemplos sem o canvas: preenche {{ }}, repete <sc-for> e liga os cliques.
+// Só para consulta de design; o sistema de verdade é React.
+class DCLogic {
+  props = {};
+  state = {};
+  setState(parte) { Object.assign(this.state, parte); this.pintar(); }
+}
+
+function mostrar(Componente, props) {
+  const modelo = document.getElementById('modelo').textContent;
+  const tela = Object.assign(new Componente(), { props });
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const achar = (ctx, caminho) => caminho.split('.').reduce((o, k) => o?.[k], ctx);
+
+  tela.pintar = () => {
+    const acoes = [];
+    const preencher = (s, ctx) => s.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => {
+      const v = achar(ctx, c);
+      return typeof v === 'function' ? acoes.push(v) - 1 : esc(v ?? '');
+    });
+    const expandir = (tpl, ctx) => {
+      let abre, fecha, nivel = 0;
+      for (const m of tpl.matchAll(/<sc-for[^>]*>|<\/sc-for>/g)) {
+        if (m[0][1] === '/') nivel--; else { nivel++; abre ??= m; }
+        if (!nivel) { fecha = m; break; }
+      }
+      if (!abre) return preencher(tpl, ctx);
+      const lista = achar(ctx, abre[0].match(/list="\{\{\s*([\w$.]+)/)[1]);
+      const como = abre[0].match(/as="(\w+)"/)[1];
+      const corpo = tpl.slice(abre.index + abre[0].length, fecha.index);
+      return preencher(tpl.slice(0, abre.index), ctx)
+        + lista.map((item) => expandir(corpo, { ...ctx, [como]: item })).join('')
+        + expandir(tpl.slice(fecha.index + fecha[0].length), ctx);
+    };
+    const html = expandir(modelo, tela.renderVals ? tela.renderVals() : {})
+      .replace(/ on(Click|Change)=/g, (_, e) => ` data-${e.toLowerCase()}=`);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...doc.body.childNodes);
+    for (const ev of ['click', 'change']) {
+      document.querySelectorAll(`[data-${ev}]`).forEach((el) => el.addEventListener(ev, acoes[el.dataset[ev]]));
+    }
+  };
+  tela.pintar();
+}
+
+
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const sim = { status: 'Ativo', fundo: '#d8f3e3', cor: '#0b4a2a', acao: 'Desativar' };
+    return {
+      usuarios: [
+        { ini: 'RE', nome: 'Rosa Exemplo', info: 'rosa.exemplo · Ouvidora', ...sim },
+        { ini: 'LT', nome: 'Lúcia Teste', info: 'lucia.teste · Ouvidora', ...sim },
+        { ini: 'CF', nome: 'Carlos Fictício', info: 'carlos.ficticio · Administrador', ...sim },
+        { ini: 'NI', nome: 'Neusa Inventada', info: 'neusa.inventada · Ouvidora', status: 'Inativo', fundo: '#e6e8ee', cor: '#333947', acao: 'Ativar' }
+      ],
+      unidades: [
+        { nome: 'Central de Regulação', grafias: ['Regulação'] },
+        { nome: 'Hospital Municipal', grafias: ['HM'] },
+        { nome: 'UPA São José', grafias: ['UPA S. José'] },
+        { nome: 'Núcleo de Especialidades', grafias: ['NE'] },
+        { nome: 'Assistência Farmacêutica', grafias: [] },
+        { nome: 'CAPS AD', grafias: [] },
+        { nome: 'Transporte Social', grafias: [] }
+      ]
+    };
+  }
+}
+
+mostrar(Component, {});
+</script>
+</body>
+</html>

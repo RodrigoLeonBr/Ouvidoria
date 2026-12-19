@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início por tarefas — opção B</title>
+<style>
+body{margin:0}
+a{color:#123a6b}a:hover{color:#0a2444}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #c25400;outline-offset:2px}
+</style>
+</head>
+<body>
+<script type="text/template" id="modelo">
+
+<div style="background:#f4f1ea;color:#14181f;font-family:'Segoe UI',system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:1100px">
+  <header style="background:#123a6b;color:#fff;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+    <div style="font-size:26px;font-weight:700;margin-right:auto">Ouvidoria SUS Americana</div>
+    <a href="descartada-inicio-por-tarefas.html" aria-current="page" style="min-height:55px;display:flex;align-items:center;padding:0 22px;border-radius:10px;background:#fff;color:#123a6b;font-weight:700;text-decoration:none">Início</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 22px;border-radius:10px;color:#fff;text-decoration:none">Todos os registros</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 22px;border-radius:10px;color:#fff;text-decoration:none">Painel</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 22px;border-radius:10px;color:#fff;text-decoration:none">Sair</a>
+  </header>
+  <main style="max-width:960px;margin:0 auto;padding:36px 24px;display:flex;flex-direction:column;gap:24px">
+    <h1 style="margin:0;font-size:38px">O que você quer fazer?</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+      <a href="ouvidora-registro-claro.html" style="min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px 28px;border-radius:18px;background:#123a6b;color:#fff;text-decoration:none"><span style="font-size:30px;font-weight:800">Anotar nova manifestação</span><span>Alguém ligou, veio ou escreveu</span></a>
+      <div style="min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 28px;border-radius:18px;background:#fff;border:2px solid #6b7280">
+        <label for="busca" style="font-size:24px;font-weight:800">Procurar um registro</label>
+        <div style="display:flex;gap:10px"><input id="busca" placeholder="Número REG ou nome" style="flex:1;min-width:0;min-height:55px;border:2px solid #6b7280;border-radius:10px;padding:0 14px;font:inherit"><button type="button" style="min-height:55px;padding:0 24px;border:0;border-radius:10px;background:#123a6b;color:#fff;font:inherit;font-weight:700">Procurar</button></div>
+      </div>
+    </div>
+
+    <h2 style="margin:12px 0 0;font-size:28px">Suas pendências, da mais urgente para a menos</h2>
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+      <li style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#ffedb0;color:#3d2600;border-radius:16px;padding:20px 24px">
+        <div style="flex:1 1 380px"><div style="font-size:24px;font-weight:800">Cobrar resposta: atrasado há 3 dias</div><div>Maria Exemplo · REG 90001 · UPA São José</div></div>
+        <a href="ouvidora-registro-claro.html" style="min-height:60px;display:flex;align-items:center;padding:0 30px;border-radius:12px;background:#3d2600;color:#fff;font-weight:700;text-decoration:none">Cobrar</a>
+      </li>
+      <li style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#fff;border:2px solid #6b7280;border-radius:16px;padding:20px 24px">
+        <div style="flex:1 1 380px"><div style="font-size:24px;font-weight:800">Vence em 3 dias</div><div>Sigilo · REG 90002 · Central de Regulação</div></div>
+        <a href="ouvidora-registro-claro.html" style="min-height:60px;display:flex;align-items:center;padding:0 30px;border-radius:12px;background:#123a6b;color:#fff;font-weight:700;text-decoration:none">Ver</a>
+      </li>
+      <li style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#fff;border:2px solid #6b7280;border-radius:16px;padding:20px 24px">
+        <div style="flex:1 1 380px"><div style="font-size:24px;font-weight:800">Resposta chegou: devolver ao OuvidorSUS</div><div>João Fictício · REG 90003 · Hospital Municipal</div></div>
+        <a href="ouvidora-registro-claro.html" style="min-height:60px;display:flex;align-items:center;padding:0 30px;border-radius:12px;background:#123a6b;color:#fff;font-weight:700;text-decoration:none">Devolver</a>
+      </li>
+      <li style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#fff;border:2px solid #6b7280;border-radius:16px;padding:20px 24px">
+        <div style="flex:1 1 380px"><div style="font-size:24px;font-weight:800">Falta enviar a uma unidade</div><div>Ana Inventada · REG 90004</div></div>
+        <a href="ouvidora-registro-claro.html" style="min-height:60px;display:flex;align-items:center;padding:0 30px;border-radius:12px;background:#123a6b;color:#fff;font-weight:700;text-decoration:none">Encaminhar</a>
+      </li>
+    </ol>
+    <p style="margin:0;color:#3d444f"><strong>REG</strong> é o número do registro. <strong>Rascunho</strong> é o que ainda não ganhou número.</p>
+  </main>
+</div>
+</script>
+<script>
+// Mostra os exemplos sem o canvas: preenche {{ }}, repete <sc-for> e liga os cliques.
+// Só para consulta de design; o sistema de verdade é React.
+class DCLogic {
+  props = {};
+  state = {};
+  setState(parte) { Object.assign(this.state, parte); this.pintar(); }
+}
+
+function mostrar(Componente, props) {
+  const modelo = document.getElementById('modelo').textContent;
+  const tela = Object.assign(new Componente(), { props });
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const achar = (ctx, caminho) => caminho.split('.').reduce((o, k) => o?.[k], ctx);
+
+  tela.pintar = () => {
+    const acoes = [];
+    const preencher = (s, ctx) => s.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => {
+      const v = achar(ctx, c);
+      return typeof v === 'function' ? acoes.push(v) - 1 : esc(v ?? '');
+    });
+    const expandir = (tpl, ctx) => {
+      let abre, fecha, nivel = 0;
+      for (const m of tpl.matchAll(/<sc-for[^>]*>|<\/sc-for>/g)) {
+        if (m[0][1] === '/') nivel--; else { nivel++; abre ??= m; }
+        if (!nivel) { fecha = m; break; }
+      }
+      if (!abre) return preencher(tpl, ctx);
+      const lista = achar(ctx, abre[0].match(/list="\{\{\s*([\w$.]+)/)[1]);
+      const como = abre[0].match(/as="(\w+)"/)[1];
+      const corpo = tpl.slice(abre.index + abre[0].length, fecha.index);
+      return preencher(tpl.slice(0, abre.index), ctx)
+        + lista.map((item) => expandir(corpo, { ...ctx, [como]: item })).join('')
+        + expandir(tpl.slice(fecha.index + fecha[0].length), ctx);
+    };
+    const html = expandir(modelo, tela.renderVals ? tela.renderVals() : {})
+      .replace(/ on(Click|Change)=/g, (_, e) => ` data-${e.toLowerCase()}=`);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...doc.body.childNodes);
+    for (const ev of ['click', 'change']) {
+      document.querySelectorAll(`[data-${ev}]`).forEach((el) => el.addEventListener(ev, acoes[el.dataset[ev]]));
+    }
+  };
+  tela.pintar();
+}
+
+
+
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+mostrar(Component, {});
+</script>
+</body>
+</html>

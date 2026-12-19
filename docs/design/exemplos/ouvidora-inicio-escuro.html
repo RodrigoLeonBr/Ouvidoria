@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início — opção A escura</title>
+<style>
+body{margin:0}
+input,select,textarea{background:var(--papel);color:var(--texto)}
+a{color:var(--pri)}a:hover{color:var(--forte)}
+a:focus-visible,button:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+@media (max-width:860px){
+.menu{flex:1 0 100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:12px!important;border-right:0!important}
+.menu>div{flex:1 0 100%;margin:0!important;padding:0 4px!important;border:0!important}
+.menu>div+div{display:none}
+.menu>a,.menu>button{flex:1 1 auto;justify-content:center;padding:0 12px!important}
+.conteudo{padding:16px!important}
+}
+</style>
+</head>
+<body>
+<script type="text/template" id="modelo">
+
+<div style="{{ vars }};display:flex;flex-wrap:wrap;background:var(--bg);color:var(--texto);font-family:'Segoe UI',system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:940px">
+  <nav class="menu" aria-label="Menu principal" style="flex:1 0 250px;background:var(--menu);color:var(--menu-txt);padding:28px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+    <div style="font-size:26px;font-weight:700;padding:0 12px">Ouvidoria SUS</div>
+    <div style="padding:0 12px 18px">Americana</div>
+    <a href="{{ lInicio }}" aria-current="page" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;background:var(--ativo);color:var(--ativo-txt);font-weight:700;text-decoration:none">Início</a>
+    <a href="{{ lRegistro }}" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;color:var(--menu-txt);text-decoration:none">Registros</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;color:var(--menu-txt);text-decoration:none">Painel</a>
+    <a href="#" style="min-height:55px;display:flex;align-items:center;padding:0 16px;border-radius:10px;color:var(--menu-txt);text-decoration:none">Trocar senha</a>
+    <div style="margin-top:32px;padding:16px 12px 0;border-top:1px solid var(--borda)">Rosa Exemplo<br>Ouvidora</div>
+    <button type="button" style="min-height:55px;border:2px solid var(--menu-txt);background:transparent;color:var(--menu-txt);border-radius:10px;font:inherit">Sair</button>
+  </nav>
+  <main class="conteudo" style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div>
+        <h1 style="margin:0;font-size:36px">Bom dia, Rosa</h1>
+        <div style="color:var(--fraco)">Sábado, 19/12/2026</div>
+      </div>
+      <a href="{{ lRegistro }}" style="min-height:64px;display:flex;align-items:center;gap:12px;padding:0 32px;border-radius:12px;background:var(--pri);color:var(--pri-txt);font-size:23px;font-weight:700;text-decoration:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none"><path d="M12 4v16M4 12h16"></path></svg>Novo registro</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px">
+      <button type="button" onClick="{{ fAtr }}" aria-pressed="{{ pAtr }}" style="text-align:left;font:inherit;cursor:pointer;background:var(--aviso);color:var(--aviso-txt);border:{{ bAtr }};border-radius:14px;padding:18px 20px"><div style="font-size:52px;font-weight:800;line-height:1">1</div><div style="font-weight:700">Atrasado</div><div>Passou do prazo</div></button>
+      <button type="button" onClick="{{ fVen }}" aria-pressed="{{ pVen }}" style="text-align:left;font:inherit;cursor:pointer;background:var(--papel);color:var(--texto);border:{{ bVen }};border-radius:14px;padding:18px 20px"><div style="font-size:52px;font-weight:800;line-height:1">1</div><div style="font-weight:700">A vencer</div><div>Em 3 dias ou menos</div></button>
+      <button type="button" onClick="{{ fDev }}" aria-pressed="{{ pDev }}" style="text-align:left;font:inherit;cursor:pointer;background:var(--suave);color:var(--suave-txt);border:{{ bDev }};border-radius:14px;padding:18px 20px"><div style="font-size:52px;font-weight:800;line-height:1">1</div><div style="font-weight:700">Para devolver</div><div>Já responderam</div></button>
+      <button type="button" onClick="{{ fSem }}" aria-pressed="{{ pSem }}" style="text-align:left;font:inherit;cursor:pointer;background:var(--papel);color:var(--texto);border:{{ bSem }};border-radius:14px;padding:18px 20px"><div style="font-size:52px;font-weight:800;line-height:1">1</div><div style="font-weight:700">Sem encaminhamento</div><div>Falta enviar</div></button>
+    </div>
+
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <h2 style="margin:0;font-size:26px">{{ titulo }}</h2>
+        <button type="button" onClick="{{ fTodos }}" style="min-height:48px;padding:0 20px;border:2px solid var(--pri);background:var(--papel);color:var(--forte);border-radius:10px;font:inherit;font-weight:700;cursor:pointer">Mostrar todos</button>
+      </div>
+      <sc-for list="{{ linhas }}" as="r" hint-placeholder-count="4">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:var(--papel);border:2px solid var(--borda);border-radius:14px;padding:16px 22px">
+          <div style="flex:0 0 130px"><div style="font-size:24px;font-weight:800">{{ r.reg }}</div><div style="color:var(--fraco)">{{ r.data }}</div></div>
+          <div style="flex:1 1 260px"><div style="font-weight:700;font-size:21px">{{ r.nome }}</div><div style="color:var(--fraco)">{{ r.tipo }} · {{ r.unidade }}</div></div>
+          <div style="flex:0 1 250px;font-weight:700;background:{{ r.fundo }};color:{{ r.cor }};border-radius:10px;padding:10px 14px">{{ r.aviso }}</div>
+          <a href="{{ lRegistro }}" style="min-height:55px;display:flex;align-items:center;justify-content:center;padding:0 28px;border-radius:10px;background:var(--pri);color:var(--pri-txt);font-weight:700;text-decoration:none">Abrir</a>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</script>
+<script>
+// Mostra os exemplos sem o canvas: preenche {{ }}, repete <sc-for> e liga os cliques.
+// Só para consulta de design; o sistema de verdade é React.
+class DCLogic {
+  props = {};
+  state = {};
+  setState(parte) { Object.assign(this.state, parte); this.pintar(); }
+}
+
+function mostrar(Componente, props) {
+  const modelo = document.getElementById('modelo').textContent;
+  const tela = Object.assign(new Componente(), { props });
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const achar = (ctx, caminho) => caminho.split('.').reduce((o, k) => o?.[k], ctx);
+
+  tela.pintar = () => {
+    const acoes = [];
+    const preencher = (s, ctx) => s.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => {
+      const v = achar(ctx, c);
+      return typeof v === 'function' ? acoes.push(v) - 1 : esc(v ?? '');
+    });
+    const expandir = (tpl, ctx) => {
+      let abre, fecha, nivel = 0;
+      for (const m of tpl.matchAll(/<sc-for[^>]*>|<\/sc-for>/g)) {
+        if (m[0][1] === '/') nivel--; else { nivel++; abre ??= m; }
+        if (!nivel) { fecha = m; break; }
+      }
+      if (!abre) return preencher(tpl, ctx);
+      const lista = achar(ctx, abre[0].match(/list="\{\{\s*([\w$.]+)/)[1]);
+      const como = abre[0].match(/as="(\w+)"/)[1];
+      const corpo = tpl.slice(abre.index + abre[0].length, fecha.index);
+      return preencher(tpl.slice(0, abre.index), ctx)
+        + lista.map((item) => expandir(corpo, { ...ctx, [como]: item })).join('')
+        + expandir(tpl.slice(fecha.index + fecha[0].length), ctx);
+    };
+    const html = expandir(modelo, tela.renderVals ? tela.renderVals() : {})
+      .replace(/ on(Click|Change)=/g, (_, e) => ` data-${e.toLowerCase()}=`);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...doc.body.childNodes);
+    for (const ev of ['click', 'change']) {
+      document.querySelectorAll(`[data-${ev}]`).forEach((el) => el.addEventListener(ev, acoes[el.dataset[ev]]));
+    }
+  };
+  tela.pintar();
+}
+
+
+
+
+class Component extends DCLogic {
+  state = { f: '' };
+  renderVals() {
+    const escuro = this.props.tema === 'escuro';
+    const P = {
+      azul: ['#123a6b', '#0a2444', '#e3ecfa', '#9cc2ff', '#1b2c4a'],
+      verde: ['#0b4a38', '#06311f', '#e3f1ea', '#8fdcbc', '#163629'],
+      roxo: ['#3f1f6b', '#26104a', '#ede6f8', '#cdb4ff', '#2d2147'],
+      grafite: ['#2b3240', '#161b26', '#e8eaef', '#d5dbe6', '#2a303c']
+    }[this.props.paleta ?? 'azul'];
+    const t = escuro
+      ? { bg: '#0f131a', papel: '#181e28', texto: '#f2f4f8', fraco: '#c5ccd8', borda: '#8b94a5', pri: P[3], 'pri-txt': '#0a0d12', forte: P[3], menu: '#080a0f', 'menu-txt': '#ffffff', ativo: P[3], 'ativo-txt': '#0a0d12', suave: P[4], 'suave-txt': '#f2f4f8', aviso: '#4a3700', 'aviso-txt': '#ffe39a', aviso2: '#352c0f', neutro: '#2a303c', foco: '#ffb066' }
+      : { bg: '#fbfaf6', papel: '#ffffff', texto: '#14181f', fraco: '#3d444f', borda: '#6b7280', pri: P[0], 'pri-txt': '#ffffff', forte: P[1], menu: P[1], 'menu-txt': '#ffffff', ativo: '#ffffff', 'ativo-txt': P[1], suave: P[2], 'suave-txt': P[1], aviso: '#ffedb0', 'aviso-txt': '#3d2600', aviso2: '#fff6d6', neutro: '#eceef2', foco: '#c25400' };
+    const vars = Object.entries(t).map(([k, v]) => '--' + k + ':' + v).join(';') + ';color-scheme:' + (escuro ? 'dark' : 'light');
+    const lInicio = escuro ? 'ouvidora-inicio-escuro.html' : 'ouvidora-inicio-claro.html';
+    const lRegistro = escuro ? 'ouvidora-registro-escuro.html' : 'ouvidora-registro-claro.html';
+    const f = this.state.f;
+    const todos = [
+      { k: 'atr', reg: '90001', data: '01/12/2026', nome: 'Maria Exemplo', tipo: 'Reclamação', unidade: 'UPA São José', aviso: 'Atrasado há 3 dias', fundo: 'var(--aviso)', cor: 'var(--aviso-txt)' },
+      { k: 'ven', reg: '90002', data: '08/12/2026', nome: 'Sigilo', tipo: 'Solicitação', unidade: 'Central de Regulação', aviso: 'Vence em 3 dias', fundo: 'var(--aviso2)', cor: 'var(--aviso-txt)' },
+      { k: 'dev', reg: '90003', data: '10/12/2026', nome: 'João Fictício', tipo: 'Elogio', unidade: 'Hospital Municipal', aviso: 'Respondido: devolver', fundo: 'var(--suave)', cor: 'var(--suave-txt)' },
+      { k: 'sem', reg: '90004', data: '18/12/2026', nome: 'Ana Inventada', tipo: 'Informação', unidade: 'Sem unidade', aviso: 'Falta encaminhar', fundo: 'var(--neutro)', cor: 'var(--texto)' }
+    ];
+    const titulos = { '': 'O que precisa de você', atr: 'Atrasados', ven: 'A vencer', dev: 'Para devolver', sem: 'Sem encaminhamento' };
+    const pick = (k) => () => this.setState({ f: k });
+    const borda = (k) => (f === k ? '5px solid var(--pri)' : '2px solid var(--borda)');
+    return {
+      vars, lInicio, lRegistro,
+      linhas: f ? todos.filter((r) => r.k === f) : todos, titulo: titulos[f],
+      fAtr: pick('atr'), fVen: pick('ven'), fDev: pick('dev'), fSem: pick('sem'), fTodos: pick(''),
+      pAtr: f === 'atr', pVen: f === 'ven', pDev: f === 'dev', pSem: f === 'sem',
+      bAtr: borda('atr'), bVen: borda('ven'), bDev: borda('dev'), bSem: borda('sem')
+    };
+  }
+}
+
+mostrar(Component, {"tema":"escuro"});
+</script>
+</body>
+</html>

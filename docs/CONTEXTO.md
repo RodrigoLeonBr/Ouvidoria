@@ -27,6 +27,8 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 - Senha própria por pessoa; sessão em cookie, revalidada no banco a cada requisição (`sessao_versao`).
 - Gravações exigem o cabeçalho `X-Ouvidoria`, porque outros apps da máquina contam como mesmo site.
 
+- Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Ainda não implementado; ver "visual e aparência" na especificação.
+
 ## Aprendizados
 
 - **Cópia na tela:** botão novo que copie texto livre passa por `semNome` (`frontend/src/copiar.ts`), mesma regra de `src/services/carta.js`.
@@ -46,4 +48,5 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 - [Especificação](superpowers/specs/2026-12-13-ouvidoria-design.md), fonte de verdade
 - [Fases](superpowers/plans/2026-12-13-roadmap.md)
 - [Plano da fase 1](superpowers/plans/2026-12-13-fase1-base.md)
+- [Guia de design](design/README.md) e [plano para aplicá-lo](superpowers/plans/2026-12-19-aplicar-design.md)
 - [Deploy](DEPLOY.md)

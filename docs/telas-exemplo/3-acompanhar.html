@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>REG 45671 — Exemplo</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside>
+  <strong>Ouvidoria</strong>
+  <a href="1-inicio.html" aria-current="page">🏠 Início</a>
+  <a href="2-novo-registro.html">➕ Novo registro</a>
+  <a href="1-inicio.html#procurar">🔍 Procurar</a>
+  <a href="#ajuda" onclick="alert('Aqui vai a ajuda passo a passo, com o telefone de quem pode socorrer.'); return false">❓ Ajuda</a>
+  <a href="4-como-esta-hoje.html">🕘 Como está hoje</a>
+  <span class="quem">Você entrou como<br><b>Pessoa Exemplo</b><br><a href="#sair">Sair</a></span>
+</aside>
+<main id="conteudo">
+<p class="exemplo">Tela de exemplo, com dados inventados. Nada é gravado.</p>
+<div class="topo">
+  <a class="botao" href="1-inicio.html">← Voltar ao início</a>
+  <span class="letra">Tamanho da letra: <button type="button" data-letra="-2" aria-label="Diminuir letra">A−</button><button type="button" data-letra="2" aria-label="Aumentar letra">A+</button></span>
+</div>
+
+<h1>REG 45671 — Maria Exemplo</h1>
+<p>Reclamação · Demora para marcar consulta · registrada em 20/11/2026</p>
+<ol class="passos">
+  <li class="feito">✔ Registrado</li><li class="feito">✔ Enviado à unidade</li><li aria-current="step">● Esperando resposta</li><li>Responder no OuvidorSUS</li><li>Concluído</li>
+</ol>
+<div class="cartao aviso">
+  <h2 style="margin-top:0">O que fazer agora</h2>
+  <p><b>⚠ O PA Exemplo está atrasado há 8 dias.</b> Cobre a unidade. Quando a resposta chegar, cole aqui embaixo.</p>
+  <label for="resp">Resposta do PA Exemplo</label>
+  <textarea id="resp" rows="5"></textarea>
+  <p><button type="button" class="principal" id="salvar">Salvar a resposta</button></p>
+</div>
+<p role="status"></p>
+<h2>Copiar para o OuvidorSUS</h2>
+<div class="cartao linha">
+  <span>Copia todos os dados de uma vez.</span>
+  <button type="button" data-aviso="✔ Copiado. Agora vá ao OuvidorSUS e cole (Ctrl + V).">📋 Copiar tudo</button>
+</div>
+<details class="cartao"><summary>Ver os dados do registro</summary>
+  <dl><dt>Nome</dt><dd>Maria Exemplo</dd><dt>Telefone</dt><dd>(19) 0000-0000</dd><dt>Como chegou</dt><dd>Telefônico</dd><dt>O que aconteceu</dt><dd>Relato inventado sobre demora para marcar consulta.</dd></dl>
+  <p><button type="button" data-aviso="Abre a tela para corrigir os dados.">✏ Corrigir os dados</button></p>
+</details>
+<details class="cartao"><summary>Enviar para outra unidade também</summary>
+  <p><label for="un">Unidade</label><select id="un"><option>Escolha a unidade</option><option>UBS Exemplo</option></select></p>
+  <button type="button" data-aviso="✔ Enviado para a unidade. Prazo de 15 dias.">Enviar para a unidade</button>
+</details>
+<details class="cartao"><summary>Ver o que já foi feito</summary>
+  <ul><li>20/11/2026 — Registrado por Pessoa Exemplo</li><li>20/11/2026 — Enviado ao PA Exemplo</li></ul>
+</details>
+</main>
+<script src="comum.js"></script>
+<script>
+salvar.onclick = () => {
+  if (!resp.value.trim()) { avisar('⚠ Escreva ou cole a resposta antes de salvar.'); resp.setAttribute('aria-invalid', 'true'); resp.focus(); return; }
+  resp.removeAttribute('aria-invalid');
+  avisar('✔ Resposta salva. Próximo passo: responder no OuvidorSUS.');
+};
+</script>
+</body></html>
