@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { copiar } from '../copiar'
 
-export default function BotaoCopiar({ obter, rotulo = 'Copiar', de }: { obter: () => string; rotulo?: string; de?: string }) {
+type Props = { obter: () => string; rotulo?: string; de?: string; className?: string }
+
+export default function BotaoCopiar({ obter, rotulo = 'Copiar', de, className = 'botao-leve' }: Props) {
   const [estado, setEstado] = useState('')
 
   async function clicar() {
@@ -17,7 +19,7 @@ export default function BotaoCopiar({ obter, rotulo = 'Copiar', de }: { obter: (
   }
 
   return (
-    <button type="button" className="botao-leve" onClick={clicar} aria-label={de ? `${rotulo} ${de}` : undefined}>
+    <button type="button" className={className} onClick={clicar} aria-label={de ? `${rotulo} ${de}` : undefined}>
       <span aria-live="polite">{estado || rotulo}</span>
     </button>
   )

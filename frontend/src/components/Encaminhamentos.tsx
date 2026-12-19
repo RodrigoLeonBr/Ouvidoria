@@ -29,8 +29,8 @@ export default function Encaminhamentos({ m, bloqueado, limpar, executar }: Prop
   }
 
   return (
-    <section className="flex flex-col gap-3 print:hidden">
-      <h2 className="text-2xl font-bold">Encaminhamentos</h2>
+    <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 print:hidden">
+      <h2 className="text-[26px] font-bold">Encaminhamentos</h2>
       {m.encaminhamentos.map((e) => (
         <form
           // chave pelos dados salvos: gravar uma linha não apaga o que se digita em outra
@@ -59,7 +59,7 @@ export default function Encaminhamentos({ m, bloqueado, limpar, executar }: Prop
         <form
           key={m.encaminhamentos.length}
           onSubmit={(ev) => enviar(ev, (d) => api<Manifestacao>(url, 'POST', d))}
-          className="grid items-end gap-2 sm:grid-cols-4"
+          className="grid items-end gap-4 rounded-[14px] border-2 border-borda bg-papel p-6 sm:grid-cols-4"
         >
           <label className="sm:col-span-2">Unidade
             <select name="unidadeId" required defaultValue="">
