@@ -92,6 +92,13 @@ Manifestacao.hasMany(Historico, { as: 'historico', foreignKey: 'manifestacaoId' 
 Encaminhamento.belongsTo(Unidade, { as: 'unidade', foreignKey: 'unidadeId' });
 Historico.belongsTo(Usuario, { as: 'usuario', foreignKey: 'usuarioId' });
 
+const Aparencia = sequelize.define('aparencia', {
+  nome: { type: DataTypes.STRING(60), allowNull: false, unique: true },
+  paleta: { type: DataTypes.STRING(20), allowNull: false },
+  fundo: { type: DataTypes.STRING(10), allowNull: false },
+  emUso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+});
+
 module.exports = {
-  sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador,
+  sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador, Aparencia,
 };
