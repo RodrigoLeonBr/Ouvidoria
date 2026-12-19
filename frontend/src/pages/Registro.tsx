@@ -36,7 +36,7 @@ const BLOCOS: { titulo: string; campos: Campo[] }[] = [
       { nome: 'dataRegistro', rotulo: 'Data do registro', tipo: 'date', largura: TERCO },
       { nome: 'assunto', rotulo: 'Assunto', largura: 'col-span-6 @3xl:col-span-4' },
       { nome: 'protocolo', rotulo: 'Protocolo', largura: TERCO },
-      { nome: 'unidadeCitada', rotulo: 'Unidade citada', tipo: 'sugestao', largura: MEIA },
+      { nome: 'unidadeCitada', rotulo: 'Unidade citada', tipo: 'escolha', largura: MEIA },
       { nome: 'especialidade', rotulo: 'Especialidade', tipo: 'sugestao', largura: MEIA },
       { nome: 'motivo', rotulo: 'Motivo', tipo: 'sugestao', largura: MEIA },
       { nome: 'medicamento', rotulo: 'Medicamento', tipo: 'sugestao', largura: MEIA },
@@ -56,6 +56,7 @@ export default function Registro() {
   const [textos, setTextos] = useState<{ completo: string; carta: string | null }>({ completo: '', carta: null })
   const [sugestoes, setSugestoes] = useState<Record<string, string[]>>({})
   const [identificacao, setIdentificacao] = useState('')
+  const [unidades, setUnidades] = useState<string[]>([])
   const [sujo, setSujo] = useState(false)
   const [erro, setErro] = useState('')
 
@@ -68,6 +69,11 @@ export default function Registro() {
   }
 
   useEffect(() => { api<Record<string, string[]>>('/manifestacoes/sugestoes').then(setSugestoes).catch(() => {}) }, [])
+  useEffect(() => {
+    api<{ nome: string; ativa: boolean }[]>('/unidades')
+      .then((l) => setUnidades(l.filter((u) => u.ativa).map((u) => u.nome)))
+      .catch(() => {})
+  }, [])
   useEffect(() => {
     receber(null)
     if (id) api<Manifestacao>(`/manifestacoes/${id}`).then(receber).catch((x) => setErro(x.message))
@@ -130,14 +136,17 @@ export default function Registro() {
     const valor = String(m?.[c.nome] ?? '')
     const copiavel = !(semIdentificacao && OCULTOS.includes(c.nome))
     const idCampo = `campo-${c.nome}`
+    // as unidades vêm do cadastro; grafia antiga já gravada continua como opção
+    const opcoes = c.nome === 'unidadeCitada' ? unidades : c.opcoes ?? []
     return (
       <div key={c.nome} className={`flex min-w-0 flex-col gap-1 ${c.largura}`}>
         <label htmlFor={idCampo}>{c.rotulo}</label>
         <div className="flex [&>:is(input,select)]:min-w-0 [&>:is(input,select):not(:last-child)]:rounded-r-none">
+          {/* a chave refaz a lista quando as unidades chegam depois do registro */}
           {c.tipo === 'escolha' ? (
-            <select id={idCampo} name={c.nome} defaultValue={valor}>
+            <select key={opcoes.length} id={idCampo} name={c.nome} defaultValue={valor}>
               <option value="" />
-              {[...new Set([...(c.opcoes ?? []), ...(valor ? [valor] : [])])].map((o) => <option key={o}>{o}</option>)}
+              {[...new Set([...opcoes, ...(valor ? [valor] : [])])].map((o) => <option key={o}>{o}</option>)}
             </select>
           ) : (
             <input id={idCampo} name={c.nome} type={c.tipo === 'date' ? 'date' : 'text'} defaultValue={valor} list={c.tipo === 'sugestao' ? `lista-${c.nome}` : undefined} autoComplete="off" />
