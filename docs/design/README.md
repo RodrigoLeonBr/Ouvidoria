@@ -44,7 +44,7 @@ Paleta e fundo vêm do perfil de aparência que o administrador aplica: `data-pa
 | Item | Valor |
 |---|---|
 | Fonte | `'Segoe UI', system-ui, sans-serif` (sem fonte da internet: rede local) |
-| Texto | 19 px; nada abaixo de 16 px (painel: mínimo 14 px). Cada pessoa ajusta com A− / A+ no menu (90% a 150%, gravado no usuário): usar `rem`, não `px`, em letra |
+| Texto | 19 px; no tamanho padrão nada abaixo de 16 px (painel: mínimo 14 px). Cada pessoa ajusta com A− / A+ no menu (70% a 150%, gravado no usuário): usar `rem`, não `px`, em letra |
 | Título da tela | 36 px, negrito |
 | Título de bloco | 26 px |
 | Botão e campo | altura 55 px (mínimo absoluto 44) |
