@@ -17,6 +17,7 @@ function validar(schema, dados) {
 
 const publico = (u) => ({
   id: u.id, nome: u.nome, login: u.login, perfil: u.perfil, ativo: u.ativo, trocarSenha: u.trocarSenha,
+  tamanhoLetra: u.tamanhoLetra,
 });
 
 function abrirSessao(res, usuario) {

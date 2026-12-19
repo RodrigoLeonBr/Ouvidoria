@@ -14,6 +14,7 @@ const Usuario = sequelize.define('usuario', {
   ativo: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
   trocarSenha: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
   sessaoVersao: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
+  tamanhoLetra: { type: DataTypes.SMALLINT, allowNull: false, defaultValue: 100 },
 });
 
 const Unidade = sequelize.define('unidade', {

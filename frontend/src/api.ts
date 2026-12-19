@@ -5,7 +5,11 @@ export type Usuario = {
   perfil: 'administrador' | 'ouvidor'
   ativo: boolean
   trocarSenha: boolean
+  tamanhoLetra: number
 }
+
+// Em % do padrão (19 px). A mesma lista vale em src/routes/auth.js.
+export const TAMANHOS = [90, 100, 115, 130, 150]
 
 export async function api<T>(caminho: string, metodo = 'GET', corpo?: unknown): Promise<T> {
   const res = await fetch(`/api${caminho}`, {

@@ -35,6 +35,13 @@ rotas.post('/senha', exigirSessao, async (req, res) => {
   res.json(publico(u));
 });
 
+// Preferências da própria pessoa; a lista de tamanhos é a mesma de frontend/src/api.ts.
+rotas.patch('/preferencias', exigirSessao, async (req, res) => {
+  const dados = validar(z.object({ tamanhoLetra: z.literal([90, 100, 115, 130, 150]) }), req.body);
+  await req.usuario.update(dados);
+  res.json(publico(req.usuario));
+});
+
 rotas.post('/sair', (req, res) => {
   res.clearCookie('sessao');
   res.status(204).end();

@@ -125,7 +125,7 @@ Ainda não implementadas.
 - **Prazos**: "a vencer" = faltam 3 dias ou menos. Aviso no registro quando passa de 30 dias da data do registro sem conclusão (Lei 13.460/2017).
 - **Início** (primeira tela): contadores Atrasados, A vencer, Para devolver (respondidos não concluídos) e Sem encaminhamento, cada um abrindo a lista filtrada. Atrasados conta só registros de 2026; os anteriores continuam pesquisáveis.
 - **Registro**: uma página em blocos (Cidadão, Assunto, Relato), sem passos. Salvar manual com aviso ao sair; sem salvamento automático.
-- Sem controle A− / A+, sem tela Ajuda, sem tela Listas. Letra base 19 px e zoom do navegador.
+- Sem tela Ajuda, sem tela Listas. Letra base 19 px; A− / A+ no menu, gravado como preferência de cada usuário (decisão de 19/12/2026, substitui "sem A− / A+").
 - **Painel**: os dois perfis, imprimível pelo navegador. Tempo de atendimento e prazos de 15/30 dias contam da data do registro até a conclusão, em dias corridos (conferir com o painel atual na fase 4). Registro com várias unidades conta uma vez no total e uma vez em cada unidade.
 - **Importação**: rodar de novo não sobrescreve registro existente; traz os novos e lista as diferenças no relatório.
 

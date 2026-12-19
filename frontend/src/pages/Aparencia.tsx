@@ -138,14 +138,14 @@ export default function Aparencia() {
             <span className="p-2">Painel</span>
           </div>
           <div className="flex min-w-0 flex-[999_1_240px] flex-col gap-3 p-5">
-            <div className="text-[28px] font-bold">Bom dia, Rosa</div>
+            <div className="text-[1.75rem] font-bold">Bom dia, Rosa</div>
             <span className="self-start rounded-[10px] bg-pri px-5 py-3 font-bold text-pri-txt">Novo registro</span>
             <div className="flex flex-wrap gap-2">
               <div className="min-w-[130px] flex-1 rounded-xl bg-aviso p-3 text-aviso-txt"><div className="text-4xl font-extrabold">1</div>Atrasado</div>
               <div className="min-w-[130px] flex-1 rounded-xl bg-suave p-3 text-suave-txt"><div className="text-4xl font-extrabold">1</div>Para devolver</div>
             </div>
             <div className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-borda bg-papel p-3">
-              <strong className="text-[22px]">90001</strong>
+              <strong className="text-[1.375rem]">90001</strong>
               <span className="flex-1">Maria Exemplo</span>
               <span className="rounded-lg bg-pri px-4 py-2 font-bold text-pri-txt">Abrir</span>
             </div>

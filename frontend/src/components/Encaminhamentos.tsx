@@ -30,7 +30,7 @@ export default function Encaminhamentos({ m, bloqueado, limpar, executar }: Prop
 
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 print:hidden">
-      <h2 className="text-[26px] font-bold">Encaminhamentos</h2>
+      <h2 className="text-[1.625rem] font-bold">Encaminhamentos</h2>
       {m.encaminhamentos.map((e) => (
         <form
           // chave pelos dados salvos: gravar uma linha não apaga o que se digita em outra

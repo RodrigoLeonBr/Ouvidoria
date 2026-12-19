@@ -6,6 +6,7 @@ import Registros from './pages/Registros'
 import { telaComAlteracao } from './naoSalvo'
 import Aparencia from './pages/Aparencia'
 import Entrar from './pages/Entrar'
+import TamanhoLetra from './components/TamanhoLetra'
 import TrocarSenha from './pages/TrocarSenha'
 import Unidades from './pages/Unidades'
 import Usuarios from './pages/Usuarios'
@@ -16,6 +17,9 @@ export default function App() {
   useEffect(() => {
     api<Usuario>('/auth/eu').then(setUsuario).catch(() => setUsuario(null))
   }, [])
+
+  // Letra, campos e espaços são em rem: mudar a raiz aumenta a tela toda por igual.
+  useEffect(() => { document.documentElement.style.fontSize = `${usuario?.tamanhoLetra ?? 100}%` }, [usuario?.tamanhoLetra])
 
   if (usuario === undefined) return <p className="p-6">Carregando…</p>
   if (!usuario) return <Entrar aoEntrar={setUsuario} />
@@ -38,6 +42,7 @@ export default function App() {
         {usuario.perfil === 'administrador' && <NavLink to="/unidades" className={item}>Unidades</NavLink>}
         {usuario.perfil === 'administrador' && <NavLink to="/aparencia" className={item}>Aparência</NavLink>}
         <span className="mt-8 border-t border-borda px-3 pt-4 max-[860px]:hidden">{usuario.nome}</span>
+        <TamanhoLetra usuario={usuario} aoMudar={setUsuario} />
         <button className="min-h-[55px] cursor-pointer rounded-[10px] border-2 border-menu-txt max-[860px]:flex-auto" onClick={sair}>Sair</button>
       </nav>
       <main className="min-w-0 flex-[999_1_560px] p-10 max-[860px]:p-4">

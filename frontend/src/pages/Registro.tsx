@@ -133,7 +133,7 @@ export default function Registro() {
     return (
       <div key={c.nome} className={`flex min-w-0 flex-col gap-1 ${c.largura}`}>
         <label htmlFor={idCampo}>{c.rotulo}</label>
-        <div className="flex [&>:is(input,select):not(:last-child)]:rounded-r-none">
+        <div className="flex [&>:is(input,select)]:min-w-0 [&>:is(input,select):not(:last-child)]:rounded-r-none">
           {c.tipo === 'escolha' ? (
             <select id={idCampo} name={c.nome} defaultValue={valor}>
               <option value="" />
@@ -188,19 +188,19 @@ export default function Registro() {
       >
         {BLOCOS.map((b) => (
           <div key={b.titulo} className="cartao @container">
-            <h2 className="text-[26px] font-bold">{b.titulo}</h2>
+            <h2 className="text-[1.625rem] font-bold">{b.titulo}</h2>
             {b.titulo === 'Cidadão' && semIdentificacao && (
               <p className="rounded-[10px] bg-aviso p-3 text-aviso-txt">
                 {identificacao}: não envie dados de identificação. Revise relato e respostas antes de copiar.
               </p>
             )}
-            <div className="grid grid-cols-6 items-end gap-4">{b.campos.map(campo)}</div>
+            <div className="grid grid-cols-6 items-end gap-y-4 @lg:gap-x-4">{b.campos.map(campo)}</div>
           </div>
         ))}
 
         <div className="cartao">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-[26px] font-bold"><label htmlFor="campo-relato">Relato</label></h2>
+            <h2 className="text-[1.625rem] font-bold"><label htmlFor="campo-relato">Relato</label></h2>
             <BotaoCopiar de="Relato" obter={() => limpar(digitado('relato'))} />
           </div>
           <textarea id="campo-relato" name="relato" rows={8} defaultValue={String(m?.relato ?? '')} />
@@ -209,7 +209,7 @@ export default function Registro() {
 
         {/* fechada no cadastro: a resposta vem depois; os campos continuam no formulário */}
         <details className="rounded-[14px] border-2 border-borda bg-papel p-6" open={registrado || !!m?.respostaFinal}>
-          <summary className="cursor-pointer text-[26px] font-bold">Resposta para o OuvidorSUS</summary>
+          <summary className="cursor-pointer text-[1.625rem] font-bold">Resposta para o OuvidorSUS</summary>
           <div className="mt-4 flex flex-col gap-3">
             <textarea aria-label="Resposta para o OuvidorSUS" name="respostaFinal" rows={10} defaultValue={String(m?.respostaFinal ?? '')} />
             <div className="flex flex-wrap gap-3">
@@ -228,7 +228,7 @@ export default function Registro() {
 
       {m && m.historico.length > 0 && (
         <details className="rounded-[14px] border-2 border-borda bg-papel p-6 print:hidden">
-          <summary className="cursor-pointer text-[26px] font-bold">Histórico</summary>
+          <summary className="cursor-pointer text-[1.625rem] font-bold">Histórico</summary>
           <ul className="mt-2 flex flex-col gap-1">
             {m.historico.map((h) => (
               <li key={h.id} className="break-words">
