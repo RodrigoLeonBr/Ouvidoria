@@ -1,6 +1,6 @@
 # Contexto do projeto
 
-Para retomar o trabalho sem o histórico da conversa. Atualizado em 13/12/2026.
+Para retomar o trabalho sem o histórico da conversa. Atualizado em 19/12/2026.
 
 ## O problema
 
@@ -27,10 +27,11 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 - Senha própria por pessoa; sessão em cookie, revalidada no banco a cada requisição (`sessao_versao`).
 - Gravações exigem o cabeçalho `X-Ouvidoria`, porque outros apps da máquina contam como mesmo site.
 
-- Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Ainda não implementado; ver "visual e aparência" na especificação.
+- Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Implementado em 19/12/2026 (branch `design`): tema, menu lateral, tela Aparência. Ficam para as fases 3b/4: registro em blocos, "O que fazer agora", cartões na lista, Início, painel.
 
 ## Aprendizados
 
+- **Cores:** `frontend/src/tema.css` é cópia de `docs/design/tema.css`; mudar os dois.
 - **Cópia na tela:** botão novo que copie texto livre passa por `semNome` (`frontend/src/copiar.ts`), mesma regra de `src/services/carta.js`.
 - **Alteração de registro:** sempre por `alterar()` em `src/services/manifestacao.js` (trava, `versao`, histórico).
 - **Ordem nos testes:** carregar `tests/helpers.js` antes de qualquer `src/`. Ao contrário, o teste roda no banco de desenvolvimento e apaga os usuários. `helpers` agora recusa outro banco.

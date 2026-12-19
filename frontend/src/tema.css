@@ -90,3 +90,6 @@
   --color-s1: var(--s1);
   --color-s2: var(--s2);
 }
+
+/* Impressão (carta): sempre preto no branco. */
+@media print { :root, [data-fundo='escuro'] { --bg: #fff; --papel: #fff; --texto: #000; color-scheme: light; } }

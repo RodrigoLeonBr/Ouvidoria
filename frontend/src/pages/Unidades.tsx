@@ -41,18 +41,18 @@ export default function Unidades() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-xl font-bold">Unidades</h1>
+      <h1 className="text-4xl font-bold">Unidades</h1>
       <form onSubmit={criar} className="flex items-end gap-2">
         <label className="flex-1">Nome<input name="nome" required minLength={2} /></label>
         <button className="botao">Adicionar</button>
       </form>
-      {erro && <p role="alert" className="text-sm text-red-700">{erro}</p>}
+      {erro && <p role="alert" className="font-bold">{erro}</p>}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full">
           <thead><tr><th>Unidade</th><th>Outras grafias</th><th>Ações</th></tr></thead>
           <tbody>
             {lista.map((u) => (
-              <tr key={u.id} className={u.ativa ? '' : 'text-slate-400'}>
+              <tr key={u.id} className={u.ativa ? '' : 'text-fraco'}>
                 <td>{u.nome}</td>
                 <td>
                   <div className="flex flex-wrap gap-1">

@@ -36,7 +36,7 @@ export default function Usuarios({ eu }: { eu: Usuario }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-xl font-bold">Usuários</h1>
+      <h1 className="text-4xl font-bold">Usuários</h1>
       <form onSubmit={criar} className="grid items-end gap-2 sm:grid-cols-4">
         <label>Nome<input name="nome" required minLength={3} /></label>
         <label>Login<input name="login" required minLength={3} autoComplete="off" /></label>
@@ -48,14 +48,14 @@ export default function Usuarios({ eu }: { eu: Usuario }) {
         </label>
         <button className="botao">Criar</button>
       </form>
-      {aviso && <p role="status" className="rounded bg-amber-100 p-3 text-sm select-all">{aviso}</p>}
-      {erro && <p role="alert" className="text-sm text-red-700">{erro}</p>}
+      {aviso && <p role="status" className="rounded-[10px] bg-aviso p-3 text-aviso-txt select-all">{aviso}</p>}
+      {erro && <p role="alert" className="font-bold">{erro}</p>}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full">
           <thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Ações</th></tr></thead>
           <tbody>
             {lista.map((u) => (
-              <tr key={u.id} className={u.ativo ? '' : 'text-slate-400'}>
+              <tr key={u.id} className={u.ativo ? '' : 'text-fraco'}>
                 <td>{u.nome}</td>
                 <td>{u.login}</td>
                 <td>{u.perfil}</td>

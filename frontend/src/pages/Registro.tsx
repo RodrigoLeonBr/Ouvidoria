@@ -114,9 +114,9 @@ export default function Registro() {
     <section className="flex flex-col gap-4" data-guardar>
       <AvisoSair liberado={liberado} />
       <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Link to="/registros" className="text-sm underline">← Lista</Link>
-        <h1 className="text-xl font-bold">{m?.reg ? `REG ${m.reg}` : 'Rascunho'}</h1>
-        {m && <span className="rounded bg-slate-200 px-2 py-1 text-xs">{STATUS[m.status]}</span>}
+        <Link to="/registros" className="underline">← Lista</Link>
+        <h1 className="text-4xl font-bold">{m?.reg ? `REG ${m.reg}` : 'Rascunho'}</h1>
+        {m && <span className="rounded-full bg-suave px-3 py-1 font-bold text-suave-txt">{STATUS[m.status]}</span>}
         <span className="ml-auto flex flex-wrap gap-2">
           {m && <BotaoCopiar rotulo="Copiar tudo" obter={() => textos.completo} />}
           {m?.status === 'rascunho' && <button type="button" className="botao" disabled={sujo} onClick={() => acao('registrar')}>Registrar (gerar REG)</button>}
@@ -126,10 +126,10 @@ export default function Registro() {
           {m?.status === 'concluido' && <button type="button" className="botao-leve" disabled={sujo} onClick={() => acao('reabrir')}>Reabrir</button>}
         </span>
       </div>
-      {erro && <p role="alert" className="text-sm text-red-700 print:hidden">{erro}</p>}
-      {sujo && <p role="status" className="text-sm text-amber-700 print:hidden">Há alterações não salvas. Salve antes das outras ações.</p>}
+      {erro && <p role="alert" className="font-bold print:hidden">{erro}</p>}
+      {sujo && <p role="status" className="rounded-[10px] bg-aviso p-3 font-bold text-aviso-txt print:hidden">Há alterações não salvas. Salve antes das outras ações.</p>}
       {semIdentificacao && (
-        <p className="rounded bg-amber-100 p-3 text-sm print:hidden">
+        <p className="rounded-[10px] bg-aviso p-3 text-aviso-txt print:hidden">
           {identificacao}: não envie dados de identificação. Revise relato e respostas antes de copiar.
         </p>
       )}
@@ -188,8 +188,8 @@ export default function Registro() {
 
       {m && m.historico.length > 0 && (
         <details className="print:hidden">
-          <summary className="cursor-pointer text-lg font-bold">Histórico</summary>
-          <ul className="mt-2 flex flex-col gap-1 text-sm">
+          <summary className="cursor-pointer font-bold">Histórico</summary>
+          <ul className="mt-2 flex flex-col gap-1">
             {m.historico.map((h) => (
               <li key={h.id} className="break-words">
                 {new Date(h.quando).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · {h.usuario.nome} · <strong>{h.campo}</strong>: {h.antes ?? '(vazio)'} → {h.depois ?? '(vazio)'}

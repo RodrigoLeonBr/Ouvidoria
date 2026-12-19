@@ -30,15 +30,15 @@ export default function Encaminhamentos({ m, bloqueado, limpar, executar }: Prop
 
   return (
     <section className="flex flex-col gap-3 print:hidden">
-      <h2 className="text-lg font-bold">Encaminhamentos</h2>
+      <h2 className="text-2xl font-bold">Encaminhamentos</h2>
       {m.encaminhamentos.map((e) => (
         <form
           // chave pelos dados salvos: gravar uma linha não apaga o que se digita em outra
           key={`${e.id}|${e.prazo}|${e.dataResposta}|${e.resposta}`}
           onSubmit={(ev) => enviar(ev, (d) => api<Manifestacao>(`${url}/${e.id}`, 'PATCH', d))}
-          className="flex flex-col gap-2 rounded border border-slate-200 bg-white p-3"
+          className="cartao"
         >
-          <p className="text-sm"><strong>{e.unidade.nome}</strong> · enviado em {br(e.dataEnvio)}</p>
+          <p><strong>{e.unidade.nome}</strong> · enviado em {br(e.dataEnvio)}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <label>Prazo<input name="prazo" type="date" defaultValue={e.prazo} /></label>
             <label>Respondido em<input name="dataResposta" type="date" defaultValue={e.dataResposta ?? ''} /></label>

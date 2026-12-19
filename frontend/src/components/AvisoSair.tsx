@@ -27,13 +27,13 @@ export default function AvisoSair({ liberado }: { liberado: RefObject<boolean> }
       aria-labelledby="aviso-sair"
       // `open`: o close de um aviso anterior chega atrasado e não pode cancelar o atual.
       onClose={(e) => !e.currentTarget.open && bloqueio.state === 'blocked' && bloqueio.reset()}
-      className="m-auto max-w-md rounded-lg border-2 border-slate-700 p-6 text-lg backdrop:bg-black/50 print:hidden"
+      className="m-auto max-w-md rounded-[14px] border-2 border-borda bg-papel p-6 text-texto backdrop:bg-black/50 print:hidden"
     >
-      <h2 id="aviso-sair" className="text-xl font-bold">Você ainda não salvou</h2>
+      <h2 id="aviso-sair" className="text-2xl font-bold">Você ainda não salvou</h2>
       <p className="my-3">Se sair agora, o que você digitou será perdido.</p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" className="botao text-lg" onClick={() => bloqueio.reset?.()}>Continuar editando</button>
-        <button type="button" className="botao-leve text-lg" onClick={() => bloqueio.proceed?.()}>Sair sem salvar</button>
+        <button type="button" className="botao" onClick={() => bloqueio.reset?.()}>Continuar editando</button>
+        <button type="button" className="botao-leve" onClick={() => bloqueio.proceed?.()}>Sair sem salvar</button>
       </div>
     </dialog>
   )

@@ -28,7 +28,7 @@ export default function Registros() {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <h1 className="text-xl font-bold">Registros</h1>
+        <h1 className="text-4xl font-bold">Registros</h1>
         <Link className="botao ml-auto" to="/registros/novo">Novo registro</Link>
       </div>
       <form onSubmit={filtrar} className="grid items-end gap-2 sm:grid-cols-4">
@@ -55,15 +55,15 @@ export default function Registros() {
         <label>Até<input name="ate" type="date" /></label>
         <button className="botao">Filtrar</button>
       </form>
-      {erro && <p role="alert" className="text-sm text-red-700">{erro}</p>}
-      <p className="text-sm">{dados.total} registro(s)</p>
+      {erro && <p role="alert" className="font-bold">{erro}</p>}
+      <p>{dados.total} registro(s)</p>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full">
           <thead><tr><th>REG</th><th>Data</th><th>Status</th><th>Classificação</th><th>Cidadão</th><th>Unidades</th></tr></thead>
           <tbody>
             {dados.itens.map((m) => (
               <tr key={m.id}>
-                <td><Link className="font-semibold text-blue-700 underline" to={`/registros/${m.id}`}>{m.reg ?? 'rascunho'}</Link></td>
+                <td><Link className="font-semibold text-forte underline" to={`/registros/${m.id}`}>{m.reg ?? 'rascunho'}</Link></td>
                 <td>{br(m.dataRegistro)}</td>
                 <td>{STATUS[m.status]}</td>
                 <td>{m.classificacao}</td>

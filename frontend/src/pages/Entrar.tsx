@@ -16,11 +16,11 @@ export default function Entrar({ aoEntrar }: { aoEntrar: (u: Usuario) => void })
   }
 
   return (
-    <form onSubmit={enviar} className="mx-auto mt-24 flex max-w-xs flex-col gap-3 p-4">
-      <h1 className="text-xl font-bold">Ouvidoria SUS Americana</h1>
+    <form onSubmit={enviar} className="mx-auto mt-24 flex max-w-sm flex-col gap-3 p-4">
+      <h1 className="text-4xl font-bold">Ouvidoria SUS Americana</h1>
       <label>Login<input name="login" autoComplete="username" required autoFocus /></label>
       <label>Senha<input name="senha" type="password" autoComplete="current-password" required /></label>
-      {erro && <p role="alert" className="text-sm text-red-700">{erro}</p>}
+      {erro && <p role="alert" className="font-bold">{erro}</p>}
       <button className="botao">Entrar</button>
     </form>
   )
