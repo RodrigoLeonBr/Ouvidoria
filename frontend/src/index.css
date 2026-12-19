@@ -3,7 +3,7 @@
 
 @layer base {
   body { @apply bg-bg text-texto; font: 1.1875rem/1.45 'Segoe UI', system-ui, sans-serif; }
-  input, select, textarea { @apply w-full rounded-[10px] border-2 border-borda bg-papel px-3 text-texto; min-height: 55px; font-weight: 400; }
+  input, select, textarea { @apply w-full rounded-[10px] border-2 border-borda bg-papel px-3 text-texto; min-height: 3.4375rem; font-weight: 400; }
   textarea { @apply py-3; }
   input[type='checkbox'], input[type='radio'] { @apply w-auto; min-height: 0; }
   label { @apply flex flex-col gap-1 font-bold; }
@@ -16,11 +16,11 @@
 @media print { html { font-size: 100% !important; } }
 
 @utility botao {
-  @apply inline-flex min-h-[55px] cursor-pointer items-center justify-center rounded-[10px] bg-pri px-6 font-bold text-pri-txt no-underline hover:brightness-110 disabled:opacity-50;
+  @apply inline-flex min-h-[3.4375rem] cursor-pointer items-center justify-center rounded-[10px] bg-pri px-6 font-bold text-pri-txt no-underline hover:brightness-110 disabled:opacity-50;
 }
 
 @utility botao-leve {
-  @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[10px] border-2 border-borda bg-papel px-4 font-bold text-forte disabled:opacity-50;
+  @apply inline-flex min-h-[2.75rem] cursor-pointer items-center justify-center rounded-[10px] border-2 border-borda bg-papel px-4 font-bold text-forte disabled:opacity-50;
 }
 
 @utility cartao {

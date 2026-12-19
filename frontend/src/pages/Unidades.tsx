@@ -85,14 +85,14 @@ export default function Unidades() {
               {u.apelidos.map((a) => (
                 <button
                   key={a.id}
-                  className="min-h-[44px] max-w-full cursor-pointer rounded-full bg-neutro px-4 break-words"
+                  className="min-h-[2.75rem] max-w-full cursor-pointer rounded-full bg-neutro px-4 break-words"
                   aria-label={`Remover grafia ${a.grafia}`}
                   onClick={() => executar(() => api(`/unidades/${u.id}/apelidos/${a.id}`, 'DELETE'))}
                 >
                   {a.grafia} ×
                 </button>
               ))}
-              <button className="min-h-[44px] cursor-pointer rounded-full border-2 border-dashed border-borda px-4 font-bold text-forte" aria-label={`Acrescentar grafia a ${u.nome}`} onClick={() => setEdicao({ id: u.id, campo: 'grafia' })}>+ Grafia</button>
+              <button className="min-h-[2.75rem] cursor-pointer rounded-full border-2 border-dashed border-borda px-4 font-bold text-forte" aria-label={`Acrescentar grafia a ${u.nome}`} onClick={() => setEdicao({ id: u.id, campo: 'grafia' })}>+ Grafia</button>
             </div>
             {edicao?.id === u.id && (
               <form key={edicao.campo} onSubmit={(e) => gravar(e, u, edicao.campo)} className="flex flex-wrap items-end gap-3 border-t border-linha pt-3">
@@ -101,7 +101,7 @@ export default function Unidades() {
                   <input name="texto" required minLength={2} autoFocus autoComplete="off" defaultValue={edicao.campo === 'nome' ? u.nome : ''} />
                 </label>
                 <button className="botao">Salvar</button>
-                <button type="button" className="botao-leve min-h-[55px]" onClick={() => { setEdicao(undefined); setErro('') }}>Cancelar</button>
+                <button type="button" className="botao-leve min-h-[3.4375rem]" onClick={() => { setEdicao(undefined); setErro('') }}>Cancelar</button>
               </form>
             )}
           </li>

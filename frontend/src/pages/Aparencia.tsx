@@ -8,7 +8,7 @@ type Perfil = Dados & { id: number; emUso: boolean }
 const PALETAS: Record<string, string> = { azul: 'Azul', verde: 'Verde', roxo: 'Roxo', grafite: 'Grafite' }
 const FUNDOS: Record<string, string> = { claro: 'Claro', escuro: 'Escuro' }
 const borda = (ligado: boolean) => (ligado ? 'border-4 border-texto' : 'border-2 border-borda')
-const escolha = 'flex min-h-[55px] cursor-pointer items-center gap-2 rounded-[10px] px-5 font-bold'
+const escolha = 'flex min-h-[3.4375rem] cursor-pointer items-center gap-2 rounded-[10px] px-5 font-bold'
 
 export default function Aparencia() {
   const [perfis, setPerfis] = useState<Perfil[]>([])
@@ -81,7 +81,7 @@ export default function Aparencia() {
               type="button"
               aria-pressed={p.id === id}
               onClick={() => escolher(p)}
-              className={`flex min-h-[60px] cursor-pointer items-center gap-3 rounded-[10px] bg-papel px-4 py-2 text-left ${borda(p.id === id)}`}
+              className={`flex min-h-[3.75rem] cursor-pointer items-center gap-3 rounded-[10px] bg-papel px-4 py-2 text-left ${borda(p.id === id)}`}
             >
               <span aria-hidden="true" data-paleta={p.paleta} data-fundo="claro" className="size-9 shrink-0 rounded-full border-2 border-borda bg-pri" />
               <span className="min-w-0 flex-1">
@@ -120,7 +120,7 @@ export default function Aparencia() {
           </fieldset>
           <div className="flex flex-wrap items-center gap-3 border-t border-linha pt-4">
             <button className="botao" disabled={!id}>Aplicar para todos</button>
-            <button type="button" className="botao-leve min-h-[55px]" onClick={salvarNovo}>Salvar como novo perfil</button>
+            <button type="button" className="botao-leve min-h-[3.4375rem]" onClick={salvarNovo}>Salvar como novo perfil</button>
             <span role="status" className="font-bold">{aviso}</span>
           </div>
           {erro && <p role="alert" className="font-bold">{erro}</p>}

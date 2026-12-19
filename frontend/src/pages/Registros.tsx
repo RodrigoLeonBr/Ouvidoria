@@ -46,10 +46,10 @@ export default function Registros() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="min-w-0 flex-[1_1_16rem]">REG, protocolo ou nome<input name="q" type="search" /></label>
           <button className="botao">Procurar</button>
-          {filtrado && <button type="reset" className="botao-leve min-h-[55px]">Limpar</button>}
+          {filtrado && <button type="reset" className="botao-leve min-h-[3.4375rem]">Limpar</button>}
         </div>
         <details>
-          <summary className="min-h-[44px] cursor-pointer content-center font-bold text-forte">
+          <summary className="min-h-[2.75rem] cursor-pointer content-center font-bold text-forte">
             Mais filtros{extras > 0 && ` (${extras} em uso)`}
           </summary>
           <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">

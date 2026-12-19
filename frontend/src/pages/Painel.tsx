@@ -51,7 +51,7 @@ function Tabela({ titulo, linhas, aoEscolher }: { titulo: string; linhas: Grupo[
         <tbody>
           {linhas.map((g) => (
             <tr key={g.id ?? g.nome}>
-              <td>{aoEscolher ? <button type="button" className="min-h-[44px] cursor-pointer text-left font-bold text-forte underline" onClick={() => aoEscolher(g)}>{g.nome}</button> : g.nome}</td>
+              <td>{aoEscolher ? <button type="button" className="min-h-[2.75rem] cursor-pointer text-left font-bold text-forte underline" onClick={() => aoEscolher(g)}>{g.nome}</button> : g.nome}</td>
               <td>{g.total}</td><td>{g.fechadas}</td><td>{g.abertas}</td><td>{val(g.pctFechadas, '%')}</td>
               <td>{val(g.tempoMedio, ' d')}</td><td>{val(g.mediana, ' d')}</td><td>{pct(g.no15, g.comTempo)}</td>
               <td>{g.reclamacoes}</td><td>{g.elogios}</td>
@@ -157,7 +157,7 @@ export default function Painel() {
         {campo('de', 'De', meses)}
         {campo('ate', 'Até', meses)}
         {campo('unidade', 'Unidade', [['', 'Todas'], ...unidades.map((u): [string, string] => [String(u.id), u.nome])])}
-        <button type="button" className="botao-leve min-h-[55px]" onClick={() => setF(inicial)}>Limpar</button>
+        <button type="button" className="botao-leve min-h-[3.4375rem]" onClick={() => setF(inicial)}>Limpar</button>
       </div>
 
       {erro && <p role="alert" className="rounded-[10px] bg-aviso p-3 font-bold text-aviso-txt">{erro}</p>}

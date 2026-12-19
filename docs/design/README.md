@@ -47,7 +47,7 @@ Paleta e fundo vêm do perfil de aparência que o administrador aplica: `data-pa
 | Texto | 19 px; no tamanho padrão nada abaixo de 16 px (painel: mínimo 14 px). Cada pessoa ajusta com A− / A+ no menu (70% a 150%, gravado no usuário): usar `rem`, não `px`, em letra |
 | Título da tela | 36 px, negrito |
 | Título de bloco | 26 px |
-| Botão e campo | altura 55 px (mínimo absoluto 44) |
+| Botão e campo | altura 55 px no tamanho padrão (mínimo 44), em `rem`: acompanham o A− / A+ |
 | Botão principal da tela | 60 a 64 px |
 | Espaço entre blocos / dentro do bloco | 24 px / 16 px |
 | Cantos | campo e botão 10 px; cartão 14 px |

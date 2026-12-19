@@ -1,6 +1,6 @@
 import { api, TAMANHOS, type Usuario } from '../api'
 
-const botao = 'min-h-[44px] min-w-[55px] cursor-pointer rounded-[10px] border-2 border-menu-txt px-3 font-bold disabled:cursor-default disabled:opacity-40'
+const botao = 'min-h-[2.75rem] min-w-[3.4375rem] cursor-pointer rounded-[10px] border-2 border-menu-txt px-3 font-bold disabled:cursor-default disabled:opacity-40'
 
 export default function TamanhoLetra({ usuario, aoMudar }: { usuario: Usuario; aoMudar: (u: Usuario) => void }) {
   const atual = TAMANHOS.indexOf(usuario.tamanhoLetra)
