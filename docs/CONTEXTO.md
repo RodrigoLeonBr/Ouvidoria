@@ -27,7 +27,7 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 - Senha própria por pessoa; sessão em cookie, revalidada no banco a cada requisição (`sessao_versao`).
 - Gravações exigem o cabeçalho `X-Ouvidoria`, porque outros apps da máquina contam como mesmo site.
 
-- Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Implementado em 19/12/2026 (branch `design`): tema, menu lateral, tela Aparência. Ficam para as fases 3b/4: registro em blocos, "O que fazer agora", cartões na lista, Início, painel.
+- Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Implementado em 19/12/2026 (na `main`): tema, menu lateral, tela Aparência. Ficam para as fases 3b/4: registro em blocos, "O que fazer agora", cartões na lista, Início, painel.
 
 ## Aprendizados
 
