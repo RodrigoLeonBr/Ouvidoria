@@ -109,3 +109,30 @@ test('carta de encaminhamento: dados do cidadão, assunto e relato', () => {
 test('texto fora do modelo não é interpretado', () => {
   assert.strictEqual(interpretar('um texto qualquer'), null);
 });
+
+const { importar } = require('../src/services/importacao/gravar');
+const { Manifestacao, Encaminhamento, Contador, Unidade } = require('../src/models');
+
+test('importa uma vez, acusa diferença na segunda e ajusta o contador', async () => {
+  const u = await criarUsuario();
+  const unidade = await Unidade.findOne({ where: { chave: chave('UPA São José') } });
+  const itens = () => [converter(LINHA, new Map([[unidade.chave, unidade.id]]), '2026-12-19')];
+  const docs = new Map([['90001', { reg: '90001', nome: 'Outro Nome', bairro: 'Centro', relato: 'Relato inventado' }]]);
+
+  const ensaio = await importar(itens(), docs, u.id, { gravar: false });
+  assert.strictEqual(ensaio.novos, 1);
+  assert.strictEqual(await Manifestacao.count(), 0);
+
+  await importar(itens(), docs, u.id, { gravar: true });
+  const m = await Manifestacao.findOne({ where: { reg: '90001' } });
+  // a planilha manda; o .doc só preenche o que falta
+  assert.deepStrictEqual([m.nome, m.bairro, m.relato], ['Fulana Exemplo', 'Centro', 'Relato inventado']);
+  assert.strictEqual(await Encaminhamento.count(), 1);
+  assert.strictEqual((await Contador.findByPk('reg')).valor, 90001);
+
+  const mudada = itens();
+  mudada[0].dados.motivo = 'Outro motivo';
+  const segunda = await importar(mudada, docs, u.id, { gravar: true });
+  assert.deepStrictEqual([segunda.novos, segunda.diferentes], [0, [{ reg: '90001', campos: ['motivo'] }]]);
+  assert.strictEqual((await Manifestacao.findOne({ where: { reg: '90001' } })).motivo, 'Demora');
+});
