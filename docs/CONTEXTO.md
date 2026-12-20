@@ -12,7 +12,7 @@ O servidor de arquivos da Ouvidoria da Saúde está fora. Os registros viviam em
 |---|---|
 | 1. Base: login, usuários, unidades | concluída e verificada no navegador |
 | 2. Registro, REG, encaminhamento, resposta, cópia, carta | concluída e verificada no navegador ([plano](superpowers/plans/2026-12-13-fase2-registro.md)) |
-| 3. Importação da planilha e dos `.doc` | não iniciada |
+| 3. Importação da planilha e dos `.doc` | concluída em 20/12/2026: 2.295 registros, 228 com carta; ver abaixo |
 | 4. Prazos e painel | não iniciada |
 | 5. Produção | não iniciada; `DEPLOY.md` ainda não testado |
 
@@ -44,6 +44,10 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 ## Dados da planilha (contagens de 13/12/2026)
 
 2.307 linhas com REG, de 43383 a 45685, sem repetição; há sufixos (`43419-B`, `45060-2`, `45263b`). As linhas 45674 a 45685 são pré-numeração: o último preenchido é 45673. Prazo usado: 15 dias. 33 grafias de unidade. 228 REGs têm `.doc`.
+
+## Importação (fase 3)
+
+`ANTIWORD=/mingw64/bin/antiword npm run importar -- "tabela registro_2026.xlsx" "11 - novembro" --usuario <login> [--gravar]`. Sem `--gravar` só relata. Rodar de novo não duplica nem sobrescreve; lista diferenças. Gravados 2.295 registros (os 12 números pré-impressos, 45674 a 45685, ficam de fora); contador em 45673, próximo 45674. Não há cartas de resposta nos `.doc`. Data do registro = data do encaminhamento; datas impossíveis ficam em branco (4 registros sem data nem encaminhamento). "Unidade citada" entra como escrita na planilha. Backup anterior: `../ouvidoria-antes-da-importacao.sql`.
 
 ## Onde ler
 

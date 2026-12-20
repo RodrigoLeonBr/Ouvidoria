@@ -93,7 +93,8 @@ Script de linha de comando, repetível sem duplicar (chave = `reg`).
 - Planilha: abas mensais; ignorar `Plan1`, `Plan2` e linhas só com número (45674–45685 são pré-numeração). Próximo REG: **45674**, se a planilha não avançar até a virada.
 - Status: Fechado → concluido; Encaminhado e Reencaminhado → encaminhado; Em análise → em_analise; vazio → registrado.
 - Unidades: unificar grafias pela tabela de apelidos (33 grafias).
-- `.doc` (228 REGs, todos presentes na planilha): extrair com `antiword` dados do cidadão, assunto, relato e, nas cartas de resposta ("providenciou a seguinte resposta"), a resposta. Arquivos `ok` são cópias ou quase cópias (nas amostras, só muda a assinatura); usar um por REG.
+- `.doc` (228 REGs, todos presentes na planilha): extrair com `antiword` dados do cidadão, assunto, relato e relato. Medido em 19/12/2026: não há cartas de resposta nos `.doc` (todas são de encaminhamento); resposta não se importa. Arquivos `ok` são cópias ou quase cópias (nas amostras, só muda a assinatura); usar um por REG.
+- Planilha não tem data do registro: usa-se a data do encaminhamento. Data impossível (antes de 2025 ou no futuro) fica em branco e sai no relatório.
 - Relatório ao final: importados, ignorados, `.doc` não interpretados.
 
 ## Erros e segurança
