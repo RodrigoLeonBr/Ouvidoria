@@ -143,3 +143,74 @@ test('importa uma vez, acusa diferença na segunda e ajusta o contador', async (
   assert.deepStrictEqual([segunda.novos, segunda.diferentes], [0, [{ reg: '90001', campos: ['motivo'] }]]);
   assert.strictEqual((await Manifestacao.findOne({ where: { reg: '90001' } })).motivo, 'Demora');
 });
+
+// --- fase 3b: pasta inteira, cartas de resposta, completar existentes ---
+const fs = require('node:fs');
+const { interpretarResposta, lerDocs, chaveReg } = require('../src/services/importacao/doc');
+
+const RESPOSTA = (extra = '') => `ouvidoria – SECRETARIA DE SAÚDE
+Americana, 3 de março de 2026.
+|Cidadão: Fulana Exemplo |REG – 90001 |
+Conforme a manifestação registrada na Ouvidoria no dia 02/03/2026 e encaminhada à Coordenação das UBSs, que providenciou a seguinte resposta:
+Consulta agendada para o dia 10.
+Retorno em 30 dias.
+${extra}Atenciosamente.
+Beltrana
+-----------------------
+SECRETARIA DE
+SAÚDE`;
+
+test('resposta: texto depois do marcador, sem aviso ao cidadão nem assinatura', () => {
+  assert.deepStrictEqual(interpretarResposta(RESPOSTA('Cidadã avisada por telefone em 03/03/2026.\n')),
+    { resposta: 'Consulta agendada para o dia 10.\nRetorno em 30 dias.', marcadores: 1 });
+});
+
+test('resposta com dois marcadores junta os textos; sem marcador não é resposta', () => {
+  const dupla = RESPOSTA().replace('Atenciosamente.',
+    'Conforme a manifestação registrada na Ouvidoria no dia 02/03/2026 e encaminhada à Coordenação da UPA, que providenciou a seguinte resposta:\nSegunda unidade respondeu.\nAtenciosamente.');
+  assert.deepStrictEqual(interpretarResposta(dupla),
+    { resposta: 'Consulta agendada para o dia 10.\nRetorno em 30 dias.\n\nSegunda unidade respondeu.', marcadores: 2 });
+  assert.strictEqual(interpretarResposta('um texto qualquer'), null);
+});
+
+test('chave do REG ignora pontuação e caixa', () => {
+  assert.strictEqual(chaveReg('45060-2'), chaveReg('450602'));
+  assert.strictEqual(chaveReg('43419-B'), chaveReg('43419b'));
+});
+
+test('lê subpastas, separa resposta de encaminhamento e prefere a cópia ok', () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'ouvidoria-docs-'));
+  const criar = (pasta, nome, texto) => {
+    fs.mkdirSync(path.join(raiz, pasta), { recursive: true });
+    fs.writeFileSync(path.join(raiz, pasta, nome), texto);
+  };
+  criar('03 - março', 'reg - 90001.doc', CARTA.replace('Fulana', 'Sem Ok'));
+  criar('03 - março', 'reg - 90001 ok.doc', CARTA);
+  criar('03 - março', '~$g - 90001.doc', 'lixo');
+  criar('cadastro de respostas/03 - respostas março', 'reg - 90001.doc', RESPOSTA());
+  criar('cadastro de respostas/03 - respostas março', 'reg - 90009.doc', 'texto fora do modelo');
+  const { porReg, respostas, falhas } = lerDocs(raiz, (f) => fs.readFileSync(f, 'utf8'));
+  assert.strictEqual(porReg.get('90001').nome, 'Fulana Exemplo');
+  assert.strictEqual(respostas.get('90001').marcadores, 1);
+  assert.deepStrictEqual(falhas, ['reg - 90009.doc']);
+});
+
+test('completar preenche só campo vazio e a resposta; 2ª rodada não muda nada', async () => {
+  const u = await criarUsuario();
+  const unidade = await Unidade.findOne({ where: { chave: chave('UPA São José') } });
+  const itens = () => [converter(LINHA, new Map([[unidade.chave, unidade.id]]), '2026-12-19')];
+  await importar(itens(), new Map(), u.id, { gravar: true }); // como na fase 3: sem cartas
+  await Manifestacao.update({ motivo: 'Motivo do ouvidor' }, { where: { reg: '90001' } });
+
+  const docs = new Map([['90001', { reg: '90001', nome: 'Outro Nome', bairro: 'Centro', motivo: 'Do doc' }]]);
+  const respostas = new Map([['90001', { resposta: 'Consulta agendada.', marcadores: 2 }]]);
+  const r = await importar(itens(), docs, u.id, { gravar: true, completar: true, respostas });
+  assert.deepStrictEqual(r.completados, { bairro: 1 });
+  assert.deepStrictEqual([r.respostas, r.duplas], [1, ['90001']]);
+  const m = await Manifestacao.findOne({ where: { reg: '90001' } });
+  assert.deepStrictEqual([m.nome, m.bairro, m.motivo, m.versao], ['Fulana Exemplo', 'Centro', 'Motivo do ouvidor', 1]);
+  assert.strictEqual((await Encaminhamento.findOne({ where: { manifestacaoId: m.id } })).resposta, 'Consulta agendada.');
+
+  const outra = await importar(itens(), docs, u.id, { gravar: true, completar: true, respostas });
+  assert.deepStrictEqual([outra.completados, outra.respostas], [{}, 0]);
+});
