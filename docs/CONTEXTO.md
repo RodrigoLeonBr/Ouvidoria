@@ -49,6 +49,8 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 
 `ANTIWORD=/mingw64/bin/antiword npm run importar -- "tabela registro_2026.xlsx" "11 - novembro" --usuario <login> [--gravar]`. Sem `--gravar` só relata. Rodar de novo não duplica nem sobrescreve; lista diferenças. Gravados 2.295 registros (os 12 números pré-impressos, 45674 a 45685, ficam de fora); contador em 45673, próximo 45674. Não há cartas de resposta nos `.doc`. Data do registro = data do encaminhamento; datas impossíveis ficam em branco (4 registros sem data nem encaminhamento). "Unidade citada" entra como escrita na planilha. Backup anterior: `../ouvidoria-antes-da-importacao.sql`.
 
+**Fase 3b (20/12/2026): cartas de `velho/2026`.** `npm run importar -- "tabela registro_2026.xlsx" "velho/2026" --usuario <login> --completar [--gravar]` (com `ANTIWORD` como acima). Desce em todas as subpastas; `cadastro de respostas` = cartas de resposta, o resto = encaminhamento; o REG vem do nome do arquivo (`45060-2` e `450602` são o mesmo). Com `--completar`, registro existente só recebe campo vazio (nunca sobrescreve, sem histórico, `versao` igual) e a resposta vai em `encaminhamento.resposta`. Gravado: 2.294 registros com relato, 2.119 respostas. Ficaram de fora: 9 cartas de outro modelo (sem interpretar, listadas no relatório), 4 REGs com resposta mas sem encaminhamento (datas impossíveis na planilha), 5 REGs com resposta de duas unidades (textos juntos; revisar: 43682, 44839, 45019, 45020, 45040). `velho/` guarda 2020 a 2025 também (uma planilha por ano), não importados; está no `.gitignore`. Backup: `../ouvidoria-antes-da-fase3b.sql`.
+
 ## Onde ler
 
 - [Especificação](superpowers/specs/2026-12-13-ouvidoria-design.md), fonte de verdade
