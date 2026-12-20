@@ -1,0 +1,70 @@
+const { test, before, after, beforeEach } = require('node:test');
+const assert = require('node:assert');
+const os = require('node:os');
+const path = require('node:path');
+const ExcelJS = require('exceljs');
+const { iniciar, criarUsuario, limpar } = require('./helpers');
+const { converter, lerLinhas } = require('../src/services/importacao/planilha');
+const { chave } = require('../src/services/unidades');
+
+let s;
+before(async () => { s = await iniciar(); });
+after(() => s.parar());
+beforeEach(limpar);
+
+const UNIDADES = new Map([[chave('UPA São José'), 7]]);
+const data = (t) => new Date(`${t}T00:00:00Z`);
+// inventada: REG, protocolo, status, unidade, envio, classificação, identificado, sexo, meio, prazo, conclusão, motivo, medicamento, citada, especialidade, nome
+const LINHA = ['90001', '111', 'Fechado', 'UPA SÃO JOSÉ', data('2026-03-02'), 'Denùncia', 'identificado', 'f', 'e-mail',
+  'Fechado', data('2026-03-10'), 'Demora', null, 'HM', null, 'Fulana Exemplo'];
+
+test('linha fechada vira registro concluído com listas normalizadas', () => {
+  const r = converter(LINHA, UNIDADES, '2026-12-19');
+  assert.deepStrictEqual(
+    [r.dados.reg, r.dados.status, r.dados.classificacao, r.dados.identificacao, r.dados.sexo, r.dados.meio],
+    ['90001', 'concluido', 'Denúncia', 'Identificado', 'Feminino', 'E-mail'],
+  );
+  assert.deepStrictEqual([r.dados.dataRegistro, r.dados.dataConclusao, r.dados.unidadeCitada], ['2026-03-02', '2026-03-10', 'HM']);
+  assert.deepStrictEqual(r.encaminhamento, { unidadeId: 7, dataEnvio: '2026-03-02', prazo: '2026-03-17', dataResposta: '2026-03-10' });
+  assert.deepStrictEqual(r.avisos, []);
+});
+
+test('linha aberta usa o prazo da planilha e não tem resposta', () => {
+  const l = [...LINHA];
+  l[2] = 'Reencaminhado'; l[9] = data('2026-04-01'); l[10] = null;
+  const r = converter(l, UNIDADES, '2026-12-19');
+  assert.deepStrictEqual([r.dados.status, r.encaminhamento.prazo, r.encaminhamento.dataResposta], ['encaminhado', '2026-04-01', null]);
+});
+
+test('data impossível fica em branco e avisa; número sem dados é ignorado', () => {
+  const l = [...LINHA];
+  l[4] = data('1900-01-01'); l[10] = data('2028-01-01');
+  const r = converter(l, UNIDADES, '2026-12-19');
+  assert.deepStrictEqual([r.dados.dataRegistro, r.dados.dataConclusao, r.encaminhamento], [null, null, null]);
+  assert.strictEqual(r.avisos.length, 2);
+  assert.strictEqual(converter(['90002', ...Array(15).fill(null)], UNIDADES, '2026-12-19'), null);
+});
+
+test('unidade fora do cadastro é devolvida pelo nome', () => {
+  const l = [...LINHA];
+  l[3] = 'Unidade Inventada';
+  assert.strictEqual(converter(l, UNIDADES, '2026-12-19').unidadeDesconhecida, 'Unidade Inventada');
+});
+
+async function planilha(linhas) {
+  const wb = new ExcelJS.Workbook();
+  const aba = wb.addWorksheet('Março');
+  aba.addRow(['REG', 'PROTOCOLO', 'Status', 'UNIDADE']);
+  linhas.forEach((l) => aba.addRow(l));
+  wb.addWorksheet('Plan1');
+  const arquivo = path.join(os.tmpdir(), `ouvidoria-teste-${process.pid}.xlsx`);
+  await wb.xlsx.writeFile(arquivo);
+  return arquivo;
+}
+
+test('lê as abas com cabeçalho REG e ignora as vazias', async () => {
+  const linhas = await lerLinhas(await planilha([LINHA]));
+  assert.strictEqual(linhas.length, 1);
+  assert.strictEqual(linhas[0][0], '90001');
+  assert.strictEqual(linhas[0].length, 16);
+});
