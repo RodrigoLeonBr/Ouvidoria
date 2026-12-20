@@ -4,13 +4,14 @@ const path = require('node:path');
 
 const ANTIWORD = process.env.ANTIWORD || 'antiword';
 
-function interpretar(texto) {
+// regPadrao: REG do nome do arquivo, quando o texto da carta não o traz certo
+function interpretar(texto, regPadrao = null) {
   const linhas = texto.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
   const tudo = linhas.join('\n');
   // cada campo vai até a próxima barra da tabela
   const campo = (rotulo, max = 160) => tudo.match(new RegExp(`\\|\\s*${rotulo}\\s*([^|\\n]*)`, 'i'))?.[1].trim().slice(0, max) || null;
-  const reg = tudo.match(/REG\s*[-–]\s*(\d{5}(?:-?\w)?)\b/i)?.[1];
-  const inicio = linhas.findIndex((l) => /^Assunto\s*:/i.test(l));
+  const reg = tudo.match(/REG\s*[-–]\s*(\d{5}(?:-?\w)?)\b/i)?.[1] ?? regPadrao;
+  const inicio = linhas.findIndex((l) => /^Assunto\b/i.test(l));
   if (!reg || inicio < 0) return null;
 
   let fim = linhas.findIndex((l, i) => i > inicio && l.startsWith('-----'));
@@ -28,7 +29,7 @@ function interpretar(texto) {
     email: campo('E-?mail:'),
     telefone: campo('Tel\\s*\\.', 40),
     celular: campo('Cel\\s*\\.', 40),
-    assunto: linhas[inicio].replace(/^Assunto\s*:\s*/i, '').slice(0, 160) || null,
+    assunto: linhas[inicio].replace(/^Assunto\s*:?\s*/i, '').slice(0, 160) || null,
     relato: corpo.join('\n') || null,
   };
 }
@@ -71,14 +72,14 @@ function lerDocs(pasta, ler = lerAntiword) {
   for (const e of arquivos) {
     const arquivo = path.join(e.parentPath, e.name);
     const texto = ler(arquivo);
+    const reg = e.name.replace(/\.doc$/i, '').replace(/\s+ok$/i, '').replace(/^reg\s*-\s*/i, '');
     if (/cadastro de respostas/i.test(e.parentPath)) {
-      const reg = e.name.replace(/\.doc$/i, '').replace(/\s+ok$/i, '').replace(/^reg\s*-\s*/i, '');
       const r = interpretarResposta(texto);
       if (r) respostas.set(chaveReg(reg), r);
       else falhas.push(e.name); // o nome do arquivo tem só o REG
     } else {
-      const campos = interpretar(texto);
-      if (campos) porReg.set(chaveReg(campos.reg), campos);
+      const campos = interpretar(texto, reg);
+      if (campos) porReg.set(chaveReg(reg), campos);
       else falhas.push(e.name);
     }
   }
