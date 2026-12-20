@@ -68,3 +68,44 @@ test('lê as abas com cabeçalho REG e ignora as vazias', async () => {
   assert.strictEqual(linhas[0][0], '90001');
   assert.strictEqual(linhas[0].length, 16);
 });
+
+const { interpretar } = require('../src/services/importacao/doc');
+
+const CARTA = `ouvidoria – SECRETARIA DE SAÚDE
+Americana, 2 de março de 2026.
+|Cidadão: Fulana Exemplo |REG – 90001 1112223 |
+|Endereço: Rua Inventada, 10 |Bairro: Centro |
+|E-mail: fulana@exemplo.test | |
+|CEP: 13465-000 |Tel. 19 3000-0000 |Cel . 19 90000-0000 |
+Secretaria Municipal de Saúde
+Coordenação UBS
+Responsável: Alguém
+Reclamação :
+Assunto: Demora na consulta
+Recebemos a manifestação por e-mail, a qual transcrevemos na íntegra:
+Primeira linha do relato.
+Segunda linha do relato.
+Pede providência.
+Beltrana
+-----------------------
+SECRETARIA DE
+SAÚDE`;
+
+test('carta de encaminhamento: dados do cidadão, assunto e relato', () => {
+  assert.deepStrictEqual(interpretar(CARTA), {
+    reg: '90001',
+    nome: 'Fulana Exemplo',
+    endereco: 'Rua Inventada, 10',
+    bairro: 'Centro',
+    cep: '13465-000',
+    email: 'fulana@exemplo.test',
+    telefone: '19 3000-0000',
+    celular: '19 90000-0000',
+    assunto: 'Demora na consulta',
+    relato: 'Primeira linha do relato.\nSegunda linha do relato.\nPede providência.',
+  });
+});
+
+test('texto fora do modelo não é interpretado', () => {
+  assert.strictEqual(interpretar('um texto qualquer'), null);
+});
