@@ -10,7 +10,8 @@
     "dev:web": "npm --prefix frontend run dev",
     "migrar": "sequelize-cli db:migrate",
     "test": "sequelize-cli db:migrate:undo:all --env test && sequelize-cli db:migrate --env test && node --test --test-concurrency=1 \"tests/**/*.test.js\"",
-    "criar-admin": "node scripts/criar-admin.js"
+    "criar-admin": "node scripts/criar-admin.js",
+    "importar": "node scripts/importar.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

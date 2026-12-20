@@ -40,7 +40,8 @@ async function lerLinhas(arquivo) {
 }
 
 function converter(l, unidades, dia) {
-  if (l.slice(1).every((v) => v === null)) return null; // número pré-impresso
+  // número pré-impresso: só o REG e, às vezes, o prazo (coluna 9)
+  if (l.every((v, i) => i === 0 || i === 9 || v === null)) return null;
   const avisos = [];
   const texto = (i, max = 160) => (l[i] === null ? null : String(l[i]).slice(0, max));
   const escolha = (i, mapa, campo) => {

@@ -43,6 +43,9 @@ test('data impossível fica em branco e avisa; número sem dados é ignorado', (
   assert.deepStrictEqual([r.dados.dataRegistro, r.dados.dataConclusao, r.encaminhamento], [null, null, null]);
   assert.strictEqual(r.avisos.length, 2);
   assert.strictEqual(converter(['90002', ...Array(15).fill(null)], UNIDADES, '2026-12-19'), null);
+  const preImpressa = ['90003', ...Array(15).fill(null)];
+  preImpressa[9] = data('2026-04-01'); // o prazo já vem preenchido
+  assert.strictEqual(converter(preImpressa, UNIDADES, '2026-12-19'), null);
 });
 
 test('unidade fora do cadastro é devolvida pelo nome', () => {
@@ -104,6 +107,10 @@ test('carta de encaminhamento: dados do cidadão, assunto e relato', () => {
     assunto: 'Demora na consulta',
     relato: 'Primeira linha do relato.\nSegunda linha do relato.\nPede providência.',
   });
+});
+
+test('o rótulo do REG vale em qualquer caixa', () => {
+  assert.strictEqual(interpretar(CARTA.replace('REG –', 'Reg  -')).reg, '90001');
 });
 
 test('texto fora do modelo não é interpretado', () => {

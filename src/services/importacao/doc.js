@@ -9,7 +9,7 @@ function interpretar(texto) {
   const tudo = linhas.join('\n');
   // cada campo vai até a próxima barra da tabela
   const campo = (rotulo, max = 160) => tudo.match(new RegExp(`\\|\\s*${rotulo}\\s*([^|\\n]*)`, 'i'))?.[1].trim().slice(0, max) || null;
-  const reg = tudo.match(/REG\s*[-–]\s*(\d{5}(?:-?\w)?)\b/)?.[1];
+  const reg = tudo.match(/REG\s*[-–]\s*(\d{5}(?:-?\w)?)\b/i)?.[1];
   const inicio = linhas.findIndex((l) => /^Assunto\s*:/i.test(l));
   if (!reg || inicio < 0) return null;
 
