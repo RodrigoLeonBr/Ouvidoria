@@ -6,6 +6,8 @@ export type Usuario = {
   ativo: boolean
   trocarSenha: boolean
   tamanhoLetra: number
+  termoPendente?: boolean
+  termo?: { versao: string | null; aceitoEm: string | null; situacao: string }
 }
 
 // Em % do padrão (19 px). A mesma lista vale em src/routes/auth.js.
@@ -19,7 +21,11 @@ export async function api<T>(caminho: string, metodo = 'GET', corpo?: unknown): 
   })
   if (res.status === 204) return undefined as T
   const dados = await res.json().catch(() => ({ erro: 'Servidor indisponível' }))
-  if (!res.ok) throw new Error(dados.erro)
+  if (!res.ok) {
+    // o termo venceu no meio do trabalho: o App relê a conta e mostra a tela do termo
+    if (res.status === 403 && dados.codigo === 'termo') window.dispatchEvent(new Event('termo-pendente'))
+    throw new Error(dados.erro)
+  }
   return dados as T
 }
 

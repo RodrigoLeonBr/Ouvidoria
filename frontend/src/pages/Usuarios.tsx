@@ -9,6 +9,10 @@ const iniciais = (nome: string) => {
   return (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase()
 }
 
+const TERMO: Record<string, string> = {
+  'em dia': 'Termo em dia', nunca: 'Termo não aceito', 'versão antiga': 'Termo desatualizado', vencido: 'Termo vencido',
+}
+
 export default function Usuarios({ eu }: { eu: Usuario }) {
   const [lista, setLista] = useState<Usuario[]>([])
   const [senha, setSenha] = useState<ComSenha>()
@@ -82,6 +86,14 @@ export default function Usuarios({ eu }: { eu: Usuario }) {
               <span className="text-fraco">{u.login} · {PERFIS[u.perfil]}</span>
             </div>
             <span className={`rounded-full px-4 py-1 font-bold ${u.ativo ? 'bg-suave text-suave-txt' : 'bg-neutro text-texto'}`}>{u.ativo ? 'Ativo' : 'Inativo'}</span>
+            {u.termo && (
+              <span
+                title={u.termo.aceitoEm ? `Último aceite: ${new Date(u.termo.aceitoEm).toLocaleDateString('pt-BR')} (versão ${u.termo.versao})` : 'Nunca aceitou'}
+                className={`rounded-full px-4 py-1 font-bold ${u.termo.situacao === 'em dia' ? 'bg-suave text-suave-txt' : 'bg-aviso text-aviso-txt'}`}
+              >
+                {TERMO[u.termo.situacao]}
+              </span>
+            )}
             <div className="ml-auto flex flex-wrap gap-2">
               <button className="botao-leve" onClick={() => redefinir(u)}>Redefinir senha</button>
               {u.id !== eu.id && (
