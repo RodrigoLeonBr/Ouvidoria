@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { copiar } from '../copiar'
 
-type Props = { obter: () => string; rotulo?: string; de?: string; className?: string }
+type Props = { obter: () => string; rotulo?: string; de?: string; className?: string; aoCopiar?: () => void }
 
-export default function BotaoCopiar({ obter, rotulo = 'Copiar', de, className = 'botao-leve' }: Props) {
+export default function BotaoCopiar({ obter, rotulo = 'Copiar', de, className = 'botao-leve', aoCopiar }: Props) {
   const [estado, setEstado] = useState('')
 
   async function clicar() {
@@ -12,6 +12,7 @@ export default function BotaoCopiar({ obter, rotulo = 'Copiar', de, className = 
     try {
       await copiar(texto)
       setEstado('Copiado')
+      try { aoCopiar?.() } catch { /* o aviso ao servidor não mascara a cópia */ }
     } catch {
       setEstado('Falhou')
     }

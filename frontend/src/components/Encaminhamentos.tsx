@@ -50,7 +50,7 @@ export default function Encaminhamentos({ m, bloqueado, limpar, executar }: Prop
               {!e.dataResposta && (
                 <button type="button" className="botao-leve" disabled={bloqueado} onClick={() => remover(e)}>Remover</button>
               )}
-              <BotaoCopiar obter={() => limpar(e.resposta ?? '')} de={`resposta de ${e.unidade.nome}`} />
+              <BotaoCopiar aoCopiar={() => { api(`/manifestacoes/${m.id}/copiou`, 'POST').catch(() => {}) }} obter={() => limpar(e.resposta ?? '')} de={`resposta de ${e.unidade.nome}`} />
             </div>
           )}
         </form>

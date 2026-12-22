@@ -53,6 +53,8 @@ export default function Registro() {
   const form = useRef<HTMLFormElement>(null)
   const liberado = useRef(false)
   const [m, setM] = useState<Manifestacao | null>(null)
+  // avisa o servidor que a pessoa copiou dado da ficha (trilha de acesso)
+  const copiou = () => { if (m) api(`/manifestacoes/${m.id}/copiou`, 'POST').catch(() => {}) }
   const [textos, setTextos] = useState<{ completo: string; carta: string | null }>({ completo: '', carta: null })
   const [sugestoes, setSugestoes] = useState<Record<string, string[]>>({})
   const [identificacao, setIdentificacao] = useState('')
@@ -151,7 +153,7 @@ export default function Registro() {
           ) : (
             <input id={idCampo} name={c.nome} type={c.tipo === 'date' ? 'date' : 'text'} defaultValue={valor} list={c.tipo === 'sugestao' ? `lista-${c.nome}` : undefined} autoComplete="off" />
           )}
-          {copiavel && <BotaoCopiar className={COLADO} de={c.rotulo} obter={() => (c.tipo === 'date' ? br(digitado(c.nome)) : limpar(digitado(c.nome)))} />}
+          {copiavel && <BotaoCopiar aoCopiar={copiou} className={COLADO} de={c.rotulo} obter={() => (c.tipo === 'date' ? br(digitado(c.nome)) : limpar(digitado(c.nome)))} />}
         </div>
         {c.tipo === 'sugestao' && (
           <datalist id={`lista-${c.nome}`}>{sugestoes[c.nome]?.map((v) => <option key={v} value={v} />)}</datalist>
@@ -173,7 +175,7 @@ export default function Registro() {
             {m?.status === 'encaminhado' && <button type="button" className="botao-leve" disabled={sujo} onClick={() => acao('analise')}>Em análise</button>}
             {registrado && m.status !== 'concluido' && <button type="button" className="botao-leve" disabled={sujo} onClick={() => acao('concluir')}>Concluir</button>}
             {m?.status === 'concluido' && <button type="button" className="botao-leve" disabled={sujo} onClick={() => acao('reabrir')}>Reabrir</button>}
-            {m && <BotaoCopiar rotulo="Copiar tudo" obter={() => textos.completo} />}
+            {m && <BotaoCopiar aoCopiar={copiou} rotulo="Copiar tudo" obter={() => textos.completo} />}
             {m?.status === 'rascunho' && <button type="button" className="botao" disabled={sujo} onClick={() => acao('registrar')}>Registrar (gerar REG)</button>}
             {!m && <button form="registro" className="botao">Salvar rascunho</button>}
           </span>
@@ -210,7 +212,7 @@ export default function Registro() {
         <div className="cartao">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[1.625rem] font-bold"><label htmlFor="campo-relato">Relato</label></h2>
-            <BotaoCopiar de="Relato" obter={() => limpar(digitado('relato'))} />
+            <BotaoCopiar aoCopiar={copiou} de="Relato" obter={() => limpar(digitado('relato'))} />
           </div>
           <textarea id="campo-relato" name="relato" rows={8} defaultValue={String(m?.relato ?? '')} />
           <button className="botao self-start">{m ? 'Salvar alterações' : 'Salvar rascunho'}</button>
@@ -223,7 +225,7 @@ export default function Registro() {
             <textarea aria-label="Resposta para o OuvidorSUS" name="respostaFinal" rows={10} defaultValue={String(m?.respostaFinal ?? '')} />
             <div className="flex flex-wrap gap-3">
               <button type="button" className="botao-leve" disabled={!textos.carta} onClick={usarCarta}>Gerar carta</button>
-              <BotaoCopiar de="resposta final" obter={() => limpar(digitado('respostaFinal'))} />
+              <BotaoCopiar aoCopiar={copiou} de="resposta final" obter={() => limpar(digitado('respostaFinal'))} />
               <button type="button" className="botao-leve" disabled={sujo || !m?.respostaFinal} onClick={() => window.print()}>Imprimir carta</button>
               <button className="botao">{m ? 'Salvar alterações' : 'Salvar rascunho'}</button>
             </div>

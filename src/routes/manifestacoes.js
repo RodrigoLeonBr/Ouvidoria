@@ -102,8 +102,15 @@ rotas.get('/sugestoes', async (req, res) => {
 
 rotas.get('/:id/textos', async (req, res) => {
   const m = (await servico.completa(req.params.id)).toJSON();
-  await acesso.registrar(req.usuario.id, m.id, 'copiar', req.ip);
+  // a tela pré-carrega os textos ao abrir a ficha: é leitura (ver); a cópia de fato vem em POST /:id/copiou
+  await acesso.registrar(req.usuario.id, m.id, 'ver', req.ip);
   res.json({ completo: textoCompleto(m), carta: montarCarta(m, hoje()) });
+});
+
+rotas.post('/:id/copiou', async (req, res) => {
+  const m = await servico.completa(req.params.id);
+  await acesso.registrar(req.usuario.id, m.id, 'copiar', req.ip);
+  res.status(204).end();
 });
 
 rotas.get('/:id', async (req, res) => {

@@ -26,7 +26,14 @@ test('abrir grava ver, copiar grava copiar, lista não grava, repetição em 10 
   await c('GET', `/api/manifestacoes/${m.id}`);
   assert.strictEqual(await AcessoRegistro.count({ where: { acao: 'ver' } }), 1);
 
+  // pré-carga dos textos (ao abrir a ficha) é só leitura: grava ver, nunca copiar
   await c('GET', `/api/manifestacoes/${m.id}/textos`);
+  assert.strictEqual(await AcessoRegistro.count({ where: { acao: 'copiar' } }), 0);
+  assert.strictEqual(await AcessoRegistro.count({ where: { acao: 'ver' } }), 1);
+
+  const copiou = await c('POST', `/api/manifestacoes/${m.id}/copiou`);
+  assert.strictEqual(copiou.status, 204);
+  await c('POST', `/api/manifestacoes/${m.id}/copiou`);
   assert.strictEqual(await AcessoRegistro.count({ where: { acao: 'copiar' } }), 1);
 
   await AcessoRegistro.update({ em: new Date(Date.now() - 11 * 60 * 1000) }, { where: { acao: 'ver' } });
@@ -37,6 +44,8 @@ test('abrir grava ver, copiar grava copiar, lista não grava, repetição em 10 
 test('registro inexistente não grava nada', async () => {
   const c = await logado('ana');
   assert.strictEqual((await c('GET', '/api/manifestacoes/999999')).status, 404);
+  assert.strictEqual((await c('GET', '/api/manifestacoes/999999/textos')).status, 404);
+  assert.strictEqual((await c('POST', '/api/manifestacoes/999999/copiou')).status, 404);
   assert.strictEqual(await AcessoRegistro.count(), 0);
 });
 
