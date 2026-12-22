@@ -2,10 +2,11 @@ const { Router } = require('express');
 const { z } = require('zod');
 const { Usuario } = require('../models');
 const auth = require('../services/auth');
+const senhaForte = require('../services/senha');
 const { Erro, validar, publico, abrirSessao, exigirSessao, tokenDoCookie } = require('../http');
 
 const rotas = Router();
-const senhaNova = z.string().min(10).max(72);
+const senhaNova = z.string().min(12, 'A senha deve ter 12 ou mais caracteres').max(72, 'A senha deve ter até 72 caracteres');
 
 rotas.post('/entrar', async (req, res) => {
   const { login, senha } = validar(z.object({ login: z.string().min(1), senha: z.string().min(1) }), req.body);
@@ -28,6 +29,8 @@ rotas.get('/eu', exigirSessao, (req, res) => res.json(publico(req.usuario)));
 rotas.post('/senha', exigirSessao, async (req, res) => {
   const { atual, nova } = validar(z.object({ atual: z.string(), nova: senhaNova }), req.body);
   const u = req.usuario;
+  const motivo = senhaForte.problema(nova, { login: u.login, nome: u.nome });
+  if (motivo) throw new Erro(400, motivo);
   if (!(await auth.conferirSenha(atual, u.senhaHash))) throw new Erro(400, 'Senha atual incorreta');
   if (atual === nova) throw new Erro(400, 'A senha nova deve ser diferente');
   await u.update({
