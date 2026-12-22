@@ -51,6 +51,7 @@ async function criarUsuario({ termo = true, ...dados } = {}) {
 }
 
 async function limpar() {
+  await sequelize.query('DELETE FROM acesso_registro');
   await sequelize.query('DELETE FROM manifestacao');
   await sequelize.query("UPDATE contador SET valor = 45673 WHERE nome = 'reg'");
   await sequelize.query('DELETE FROM aceite_termo');

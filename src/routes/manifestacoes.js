@@ -8,6 +8,7 @@ const { Manifestacao, Encaminhamento, Unidade } = require('../models');
 const { montarCarta, textoCompleto } = require('../services/carta');
 const { hoje } = require('../services/datas');
 const { nomeParaLista } = require('../services/anonimizar');
+const acesso = require('../services/acesso');
 
 const rotas = Router();
 
@@ -95,10 +96,15 @@ rotas.get('/sugestoes', async (req, res) => {
 
 rotas.get('/:id/textos', async (req, res) => {
   const m = (await servico.completa(req.params.id)).toJSON();
+  await acesso.registrar(req.usuario.id, m.id, 'copiar', req.ip);
   res.json({ completo: textoCompleto(m), carta: montarCarta(m, hoje()) });
 });
 
-rotas.get('/:id', async (req, res) => res.json(await servico.completa(req.params.id)));
+rotas.get('/:id', async (req, res) => {
+  const m = await servico.completa(req.params.id);
+  await acesso.registrar(req.usuario.id, m.id, 'ver', req.ip);
+  res.json(m);
+});
 
 rotas.put('/:id', async (req, res) => {
   const dados = validar(z.object({ ...campos, versao }), req.body);

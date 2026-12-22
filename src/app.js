@@ -27,6 +27,7 @@ app.use('/api/unidades', exigirSessao, exigirSenhaTrocada, exigirTermo, require(
 app.use('/api/usuarios', exigirSessao, exigirSenhaTrocada, exigirTermo, exigirAdmin, require('./routes/usuarios'));
 app.use('/api/manifestacoes', exigirSessao, exigirSenhaTrocada, exigirTermo, require('./routes/manifestacoes'));
 app.use('/api/painel', exigirSessao, exigirSenhaTrocada, exigirTermo, require('./routes/painel'));
+app.use('/api/acessos', exigirSessao, exigirSenhaTrocada, exigirTermo, exigirAdmin, require('./routes/acessos'));
 app.use(tratarErro);
 
 module.exports = app;

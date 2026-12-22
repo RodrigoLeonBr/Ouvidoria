@@ -107,6 +107,18 @@ const AceiteTermo = sequelize.define('aceite_termo', {
   ip: DataTypes.STRING(45),
 }, { timestamps: false });
 
+const AcessoRegistro = sequelize.define('acesso_registro', {
+  usuarioId: { type: DataTypes.INTEGER, allowNull: false },
+  manifestacaoId: { type: DataTypes.INTEGER, allowNull: false },
+  acao: { type: DataTypes.ENUM('ver', 'copiar'), allowNull: false },
+  em: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+  ip: DataTypes.STRING(45),
+}, { timestamps: false });
+
+AcessoRegistro.belongsTo(Usuario, { as: 'usuario', foreignKey: 'usuarioId' });
+AcessoRegistro.belongsTo(Manifestacao, { as: 'manifestacao', foreignKey: 'manifestacaoId' });
+
 module.exports = {
   sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador, Aparencia, AceiteTermo,
+  AcessoRegistro,
 };
