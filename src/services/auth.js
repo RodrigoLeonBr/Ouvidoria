@@ -8,10 +8,15 @@ const conferirSenha = (senha, hash) => bcrypt.compare(senha, hash);
 const hashFalso = bcrypt.hash('senha-que-ninguem-tem', 12);
 const senhaTemporaria = () => crypto.randomBytes(9).toString('base64url');
 
-const emitirToken = (u) => jwt.sign(
-  { sub: String(u.id), v: u.sessaoVersao },
+// Sessão deslizante: o token vale INATIVIDADE_MIN minutos e é reemitido a cada requisição.
+// `ini` é o início da sessão e nunca muda: depois de TETO_S, entra de novo.
+const minutosInatividade = () => Number(process.env.INATIVIDADE_MIN || 30);
+const TETO_S = 8 * 60 * 60;
+
+const emitirToken = (u, ini = Math.floor(Date.now() / 1000)) => jwt.sign(
+  { sub: String(u.id), v: u.sessaoVersao, ini },
   process.env.JWT_SECRET,
-  { expiresIn: '8h' },
+  { expiresIn: `${minutosInatividade()}m` },
 );
 const lerToken = (token) => jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
 
@@ -34,5 +39,5 @@ const zerarTentativas = () => falhas.clear();
 
 module.exports = {
   hashSenha, conferirSenha, hashFalso, senhaTemporaria, emitirToken, lerToken,
-  bloqueado, registrarFalha, limparFalhas, zerarTentativas, totalFalhas,
+  minutosInatividade, TETO_S, bloqueado, registrarFalha, limparFalhas, zerarTentativas, totalFalhas,
 };

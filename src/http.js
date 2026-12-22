@@ -1,5 +1,5 @@
 const { Usuario } = require('./models');
-const { lerToken, emitirToken } = require('./services/auth');
+const { lerToken, emitirToken, minutosInatividade, TETO_S } = require('./services/auth');
 
 class Erro extends Error {
   constructor(status, mensagem) {
@@ -20,13 +20,15 @@ const publico = (u) => ({
   tamanhoLetra: u.tamanhoLetra,
 });
 
-function abrirSessao(res, usuario) {
-  res.cookie('sessao', emitirToken(usuario), {
+function abrirSessao(res, usuario, ini) {
+  // exigirSessao já reemitiu o cookie; /auth/senha emite outro (versão nova): fica só o último.
+  res.removeHeader('Set-Cookie');
+  res.cookie('sessao', emitirToken(usuario, ini), {
     httpOnly: true,
     sameSite: 'strict',
     // seguro por padrão em produção; COOKIE_SECURE=false só se realmente sem HTTPS
     secure: (process.env.COOKIE_SECURE ?? String(process.env.NODE_ENV === 'production')) === 'true',
-    maxAge: 8 * 60 * 60 * 1000,
+    maxAge: minutosInatividade() * 60 * 1000,
   });
 }
 
@@ -51,6 +53,9 @@ async function exigirSessao(req, res, next) {
   }
   const usuario = await Usuario.findByPk(dados.sub);
   if (!usuario?.ativo || usuario.sessaoVersao !== dados.v) throw new Erro(401, 'Entre novamente');
+  const ini = dados.ini ?? dados.iat;
+  if (Date.now() / 1000 - ini > TETO_S) throw new Erro(401, 'Entre novamente');
+  abrirSessao(res, usuario, ini);
   req.usuario = usuario;
   next();
 }
