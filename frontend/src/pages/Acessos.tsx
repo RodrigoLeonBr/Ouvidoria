@@ -13,6 +13,7 @@ export default function Acessos() {
 
   useEffect(() => { api<Usuario[]>('/usuarios').then(setPessoas).catch(() => {}) }, [])
   useEffect(() => {
+    setErro('')
     const qs = new URLSearchParams({ ...filtro, pagina: String(pagina) })
     api<{ total: number; itens: Item[] }>(`/acessos?${qs}`).then(setDados).catch((x) => setErro(x.message))
   }, [filtro, pagina])
@@ -51,7 +52,7 @@ export default function Acessos() {
               <strong className="w-32 tabular-nums">{a.reg ?? 'rascunho'}</strong>
               <span className="min-w-0 flex-[1_1_12rem] break-words">{a.usuario}</span>
               <span>{ACOES[a.acao]}</span>
-              <span className="text-fraco tabular-nums">{new Date(a.em).toLocaleString('pt-BR')}</span>
+              <span className="text-fraco tabular-nums">{new Date(a.em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</span>
             </li>
           ))}
         </ul>

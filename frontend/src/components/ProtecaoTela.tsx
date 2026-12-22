@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { api } from '../api'
 
 const PARADO_MS = 3 * 60 * 1000
@@ -8,6 +8,16 @@ const EVENTOS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']
 // Cobre a tela depois de 3 min sem uso. Enquanto a pessoa trabalha, avisa o servidor de tempos em tempos
 // (a sessão cai com 30 min sem requisição, mesmo com alguém digitando um registro longo).
 export default function ProtecaoTela({ coberta, aoMudar }: { coberta: boolean; aoMudar: (c: boolean) => void }) {
+  // guarda quem tinha o foco antes de cobrir (na renderização, antes do botão da tela protegida tomar o foco)
+  const antes = useRef<Element | null>(null)
+  if (coberta && !antes.current) antes.current = document.activeElement
+  useEffect(() => {
+    if (coberta || !antes.current) return
+    const el = antes.current as HTMLElement
+    antes.current = null
+    if (document.contains(el)) el.focus()
+  }, [coberta])
+
   useEffect(() => {
     let timer = 0
     let ultimoPing = Date.now()

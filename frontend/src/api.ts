@@ -18,13 +18,13 @@ export async function api<T>(caminho: string, metodo = 'GET', corpo?: unknown): 
     method: metodo,
     headers: { 'Content-Type': 'application/json', 'X-Ouvidoria': '1' },
     body: corpo ? JSON.stringify(corpo) : undefined,
-  })
+  }).catch(() => { throw new Error('Servidor indisponível. Verifique a conexão e tente de novo.') })
   if (res.status === 204) return undefined as T
   const dados = await res.json().catch(() => ({ erro: 'Servidor indisponível' }))
   if (!res.ok) {
     // o termo venceu no meio do trabalho: o App relê a conta e mostra a tela do termo
     if (res.status === 403 && dados.codigo === 'termo') window.dispatchEvent(new Event('termo-pendente'))
-    throw new Error(dados.erro)
+    throw Object.assign(new Error(dados.erro), { status: res.status })
   }
   return dados as T
 }

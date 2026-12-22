@@ -87,12 +87,15 @@ export default function Usuarios({ eu }: { eu: Usuario }) {
             </div>
             <span className={`rounded-full px-4 py-1 font-bold ${u.ativo ? 'bg-suave text-suave-txt' : 'bg-neutro text-texto'}`}>{u.ativo ? 'Ativo' : 'Inativo'}</span>
             {u.termo && (
+              <>
               <span
-                title={u.termo.aceitoEm ? `Último aceite: ${new Date(u.termo.aceitoEm).toLocaleDateString('pt-BR')} (versão ${u.termo.versao})` : 'Nunca aceitou'}
+                title={u.termo.aceitoEm ? `Último aceite: ${new Date(u.termo.aceitoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (versão ${u.termo.versao})` : 'Nunca aceitou'}
                 className={`rounded-full px-4 py-1 font-bold ${u.termo.situacao === 'em dia' ? 'bg-suave text-suave-txt' : 'bg-aviso text-aviso-txt'}`}
               >
                 {TERMO[u.termo.situacao]}
               </span>
+              {u.termo.aceitoEm && <span className="text-fraco">aceito em {new Date(u.termo.aceitoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</span>}
+              </>
             )}
             <div className="ml-auto flex flex-wrap gap-2">
               <button className="botao-leve" onClick={() => redefinir(u)}>Redefinir senha</button>

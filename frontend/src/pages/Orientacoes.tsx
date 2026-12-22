@@ -27,7 +27,7 @@ export default function Orientacoes() {
         <p>Encarregado (DPO): <strong>{contatos.encarregado}</strong></p>
         <p>Contato: <strong>{contatos.contato}</strong></p>
         {aceite && (
-          <p className="text-fraco">Seu último aceite do termo: {new Date(aceite.aceitoEm).toLocaleDateString('pt-BR')} (versão {aceite.versao}).</p>
+          <p className="text-fraco">Seu último aceite do termo: {new Date(aceite.aceitoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (versão {aceite.versao}).</p>
         )}
       </div>
       <div className="cartao"><Secoes secoes={dados.orientacoes} /></div>
