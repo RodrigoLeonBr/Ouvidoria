@@ -36,10 +36,13 @@ function problema(senha, { login = '', nome = '' } = {}) {
   }
   const meuLogin = soAlfaNum(login);
   const partes = sem(nome).split(/[^a-z]+/).filter((p) => p.length >= 4);
-  if ((meuLogin.length >= 3 && t.includes(meuLogin)) || partes.some((p) => t.includes(p))) {
+  const palavras = sem(senha).split(/[^a-z0-9]+/).filter(Boolean);
+  // frase: só palavra inteira conta como nome (evita 'prosa' x 'rosa'); palavra solta: contém
+  const temNome = palavras.length > 1 ? partes.some((p) => palavras.includes(p)) : partes.some((p) => t.includes(p));
+  if ((meuLogin.length >= 3 && t.includes(meuLogin)) || temNome) {
     return 'A senha não pode conter o seu login nem o seu nome.';
   }
-  if (/(.)\1{5,}/.test(t) || comSequencia(t)) {
+  if (/(.)\1{5,}/.test(String(senha)) || /(.)\1{5,}/.test(t) || comSequencia(t)) {
     return 'Evite letras ou números repetidos ou em sequência (aaaaaa, 123456, abcdef).';
   }
   return null;

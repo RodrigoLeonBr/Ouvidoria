@@ -19,6 +19,15 @@ test('aceita frases longas', () => {
   }
 });
 
+test('nome so vale como palavra inteira em frases; simbolos repetidos recusados', () => {
+  assert.strictEqual(problema('Adoro ler prosa antiga', { login: 'rosa.maria', nome: 'Rosa Maria' }), null);
+  assert.strictEqual(problema('Eu adoro limao com prosa', { login: 'ana.lima', nome: 'Ana Lima' }), null);
+  assert.ok(problema('maria.souza#2026', eu));
+  assert.ok(problema('lima-e-maria-1', { login: 'ana', nome: 'Ana Maria Lima' }));
+  assert.ok(problema('mariaaparecida99', eu));
+  assert.ok(problema('!!!!!!!!!!!!', eu));
+});
+
 let s;
 before(async () => { s = await iniciar(); });
 after(() => s.parar());
