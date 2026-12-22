@@ -94,3 +94,23 @@ test('administrador vê a situação do aceite de cada pessoa', async () => {
   assert.strictEqual(lista.find((u) => u.login === 'adm').termo.situacao, 'em dia');
   assert.strictEqual(lista.find((u) => u.login === 'novo').termo.situacao, 'nunca');
 });
+
+test('administrador sem aceite é barrado em todas as rotas protegidas, e o aceite libera', async () => {
+  const rotas = ['/api/manifestacoes', '/api/usuarios', '/api/unidades', '/api/painel?ano=2026', '/api/aparencia'];
+  const { c } = await logado({ login: 'adm', perfil: 'administrador', termo: false });
+  for (const r of rotas) {
+    const res = await c('GET', r);
+    assert.strictEqual(res.status, 403, r);
+    assert.strictEqual(res.corpo.codigo, 'termo', r);
+  }
+  assert.strictEqual((await c('POST', '/api/termo/aceitar', { versao: VERSAO, confirmo: true })).status, 204);
+  for (const r of rotas) assert.strictEqual((await c('GET', r)).status, 200, r);
+});
+
+test('entrar informa termoPendente conforme o aceite', async () => {
+  await criarUsuario({ login: 'sem', termo: false });
+  await criarUsuario({ login: 'com' });
+  const c = s.cliente();
+  assert.strictEqual((await c('POST', '/api/auth/entrar', { login: 'sem', senha: SENHA })).corpo.termoPendente, true);
+  assert.strictEqual((await s.cliente()('POST', '/api/auth/entrar', { login: 'com', senha: SENHA })).corpo.termoPendente, false);
+});
