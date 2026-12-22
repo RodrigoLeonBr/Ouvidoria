@@ -50,7 +50,8 @@ export default function ProtecaoTela({ coberta, aoMudar }: { coberta: boolean; a
       aria-label="Tela protegida"
       className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-6 text-center"
       onClick={descobrir}
-      onKeyDown={descobrir}
+      // preventDefault: sem isso o Enter ainda ativa, no keypress, o botão que recebeu o foco de volta ("Ocultar tela") e cobre de novo
+      onKeyDown={(e) => { e.preventDefault(); descobrir() }}
     >
       <div className="flex max-w-md flex-col items-center gap-4">
         <h2 className="text-3xl font-bold">Tela protegida</h2>
