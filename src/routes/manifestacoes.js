@@ -7,6 +7,7 @@ const { Op } = require('sequelize');
 const { Manifestacao, Encaminhamento, Unidade } = require('../models');
 const { montarCarta, textoCompleto } = require('../services/carta');
 const { hoje } = require('../services/datas');
+const { nomeParaLista } = require('../services/anonimizar');
 
 const rotas = Router();
 
@@ -75,7 +76,7 @@ rotas.get('/', async (req, res) => {
     limit: 50,
     offset: (f.pagina - 1) * 50,
   });
-  res.json({ total: count, itens: rows });
+  res.json({ total: count, itens: rows.map((r) => ({ ...r.toJSON(), nome: nomeParaLista(r) })) });
 });
 
 rotas.get('/contadores', async (req, res) => {

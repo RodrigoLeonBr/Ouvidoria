@@ -8,9 +8,11 @@ let s;
 let c;
 let usuario;
 let unidade;
+const rotulos = new Map();
 before(async () => { s = await iniciar(); unidade = await Unidade.findOne(); });
 after(() => s.parar());
 beforeEach(async () => {
+  rotulos.clear();
   await limpar();
   usuario = await criarUsuario();
   c = s.cliente();
@@ -25,13 +27,14 @@ async function registro(nome, { status = 'encaminhado', registrado = 0, prazo, c
     dataConclusao: concluido === undefined ? null : somarDias(hoje(), -concluido),
     ...resto,
   });
+  rotulos.set(m.id, nome);
   if (prazo !== undefined) {
     await Encaminhamento.create({ manifestacaoId: m.id, unidadeId: unidade.id, dataEnvio: hoje(), prazo: somarDias(hoje(), prazo) });
   }
   return m;
 }
 
-const nomes = async (situacao) => (await c('GET', `/api/manifestacoes?situacao=${situacao}`)).corpo.itens.map((m) => m.nome).sort();
+const nomes = async (situacao) => (await c('GET', `/api/manifestacoes?situacao=${situacao}`)).corpo.itens.map((m) => rotulos.get(m.id)).sort();
 
 test('conta e filtra cada situação, sem rascunho, concluído nem legado', async () => {
   await registro('atrasado', { prazo: -1 });

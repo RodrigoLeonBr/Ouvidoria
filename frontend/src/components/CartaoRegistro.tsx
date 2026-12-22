@@ -3,8 +3,7 @@ import { br, type Resumo } from '../api'
 import { situacao } from '../prazo'
 
 export default function CartaoRegistro({ m }: { m: Resumo }) {
-  const oculto = m.identificacao === 'Anônimo' || m.identificacao === 'Sigilo'
-  const pessoa = (oculto ? m.identificacao : m.nome) || 'Sem nome'
+  const pessoa = (m.identificacao === 'Anônimo' ? 'Anônimo' : m.nome) || 'Sem nome'
   const detalhes = [m.classificacao, m.encaminhamentos.map((e) => e.unidade.nome).join(', ')].filter(Boolean).join(' · ')
   const { texto, cor } = situacao(m)
   return (
