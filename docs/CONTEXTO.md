@@ -15,6 +15,7 @@ O servidor de arquivos da Ouvidoria da Saúde está fora. Os registros viviam em
 | 3. Importação da planilha e dos `.doc` | concluída em 20/12/2026: 2.295 registros, 228 com carta; ver abaixo |
 | 4. Prazos e painel | não iniciada |
 | 5. Produção | não iniciada; `DEPLOY.md` ainda não testado |
+| LGPD: termo, senha, sessão, anonimização, trilha | concluída em 22/12/2026 ([plano](superpowers/plans/2026-12-22-lgpd-acesso.md)) |
 
 Git na `main`, remoto `origin` em https://github.com/RodrigoLeonBr/Ouvidoria (repositório público: nunca versionar dado de cidadão nem segredo).
 
@@ -28,6 +29,9 @@ Pendente com o dono: criar o próprio administrador (`npm run criar-admin -- <lo
 - Gravações exigem o cabeçalho `X-Ouvidoria`, porque outros apps da máquina contam como mesmo site.
 
 - Visual (19/12/2026): opção A do protótipo, paleta azul, perfis de aparência claro/escuro definidos pelo administrador. Implementado em 19/12/2026 (na `main`): tema, menu lateral, tela Aparência. Depois, no mesmo dia: registro em blocos, lista, usuários e unidades em cartões, letra A−/A+ por usuário, Início, Painel e Trocar senha no menu. Ficam: "O que fazer agora", cancelar registro, carta da Ouvidoria, cargo/assinatura, exportar CSV, aviso de protocolo repetido e dos 30 dias, gráfico de tempo médio por tipo. O Painel ainda não foi conferido com o painel atual (depende da importação).
+- **LGPD (22/12/2026):** termo versionado com aceite anual (`aceite_termo`), trilha de quem abriu cada registro (`acesso_registro`, só o administrador lê; também registra quem altera/encaminha, pois essas rotas devolvem a ficha), nomes anonimizados nas listas (iniciais; `XXXX` em Sigilo), tela protegida após 3 min parado, sessão de 30 min deslizantes (teto 8 h), senha de 12+ caracteres com regras. Spec: `superpowers/specs/2026-12-22-lgpd-acesso-design.md`. Texto do termo é minuta: o DPO e o jurídico validam antes da produção.
+- **Pendências do DPO:** prazo de retenção da trilha de acesso, ROPA/RIPD, política de descarte, direitos dos titulares (tramitam pelo OuvidorSUS).
+- **Apache do `E:\docker`** monta `E:\xampp\htdocs` inteiro; `.htaccess` no projeto e na raiz do htdocs dão 403 em `.env`, planilha e dumps. Conferir com `curl` ao criar dump novo.
 
 ## Aprendizados
 
