@@ -39,8 +39,10 @@ function exigirCabecalho(req, res, next) {
   next();
 }
 
+const tokenDoCookie = (req) => /(?:^|;\s*)sessao=([^;]+)/.exec(req.headers.cookie || '')?.[1];
+
 async function exigirSessao(req, res, next) {
-  const token = /(?:^|;\s*)sessao=([^;]+)/.exec(req.headers.cookie || '')?.[1];
+  const token = tokenDoCookie(req);
   let dados;
   try {
     dados = lerToken(token);
@@ -72,5 +74,5 @@ function tratarErro(erro, req, res, next) {
 }
 
 module.exports = {
-  Erro, validar, publico, abrirSessao, exigirCabecalho, exigirSessao, exigirSenhaTrocada, exigirAdmin, tratarErro,
+  Erro, validar, publico, abrirSessao, exigirCabecalho, exigirSessao, exigirSenhaTrocada, exigirAdmin, tratarErro, tokenDoCookie,
 };

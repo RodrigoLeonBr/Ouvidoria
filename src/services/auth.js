@@ -4,6 +4,8 @@ const jwt = require('jsonwebtoken');
 
 const hashSenha = (senha) => bcrypt.hash(senha, 12);
 const conferirSenha = (senha, hash) => bcrypt.compare(senha, hash);
+// Hash de uma senha que ninguém tem: gasta o mesmo tempo do bcrypt quando o login não existe.
+const hashFalso = bcrypt.hash('senha-que-ninguem-tem', 12);
 const senhaTemporaria = () => crypto.randomBytes(9).toString('base64url');
 
 const emitirToken = (u) => jwt.sign(
@@ -21,14 +23,16 @@ const bloqueado = (id) => {
   return !!f && f.total >= 5 && Date.now() - f.desde < JANELA;
 };
 const registrarFalha = (id) => {
+  for (const [chave, f] of falhas) if (Date.now() - f.desde >= JANELA) falhas.delete(chave);
   const f = falhas.get(id);
-  if (!f || Date.now() - f.desde >= JANELA) falhas.set(id, { total: 1, desde: Date.now() });
+  if (!f) falhas.set(id, { total: 1, desde: Date.now() });
   else f.total += 1;
 };
+const totalFalhas = () => falhas.size;
 const limparFalhas = (id) => falhas.delete(id);
 const zerarTentativas = () => falhas.clear();
 
 module.exports = {
-  hashSenha, conferirSenha, senhaTemporaria, emitirToken, lerToken,
-  bloqueado, registrarFalha, limparFalhas, zerarTentativas,
+  hashSenha, conferirSenha, hashFalso, senhaTemporaria, emitirToken, lerToken,
+  bloqueado, registrarFalha, limparFalhas, zerarTentativas, totalFalhas,
 };

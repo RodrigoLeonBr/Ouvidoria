@@ -2,7 +2,7 @@ const { Router } = require('express');
 const { z } = require('zod');
 const { Usuario } = require('../models');
 const auth = require('../services/auth');
-const { Erro, validar, publico, abrirSessao, exigirSessao } = require('../http');
+const { Erro, validar, publico, abrirSessao, exigirSessao, tokenDoCookie } = require('../http');
 
 const rotas = Router();
 const senhaNova = z.string().min(10).max(72);
@@ -12,7 +12,9 @@ rotas.post('/entrar', async (req, res) => {
   const id = `${login.toLowerCase()}|${req.ip}`;
   if (auth.bloqueado(id)) throw new Erro(429, 'Muitas tentativas. Aguarde 15 minutos.');
   const usuario = await Usuario.findOne({ where: { login } });
-  if (!usuario?.ativo || !(await auth.conferirSenha(senha, usuario.senhaHash))) {
+  // Sempre confere uma senha: o tempo não revela se o login existe.
+  const certa = await auth.conferirSenha(senha, usuario?.senhaHash ?? await auth.hashFalso);
+  if (!usuario?.ativo || !certa) {
     auth.registrarFalha(id);
     throw new Erro(401, 'Login ou senha inválidos');
   }
@@ -42,7 +44,13 @@ rotas.patch('/preferencias', exigirSessao, async (req, res) => {
   res.json(publico(req.usuario));
 });
 
-rotas.post('/sair', (req, res) => {
+rotas.post('/sair', async (req, res) => {
+  try {
+    const dados = auth.lerToken(tokenDoCookie(req));
+    const u = await Usuario.findByPk(dados.sub);
+    // encerra a sessão em todos os dispositivos: o cookie copiado antes deixa de valer
+    if (u && u.sessaoVersao === dados.v) await u.update({ sessaoVersao: u.sessaoVersao + 1 });
+  } catch { /* sem sessão válida: só apaga o cookie */ }
   res.clearCookie('sessao');
   res.status(204).end();
 });
