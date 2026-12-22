@@ -44,7 +44,7 @@ export default function Registros() {
         className="cartao"
       >
         <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-[1_1_16rem]">REG, protocolo ou nome<input name="q" type="search" /></label>
+          <label className="min-w-0 flex-[1_1_16rem]">REG, protocolo ou nome<input name="q" type="search" autoComplete="off" /></label>
           <button className="botao">Procurar</button>
           {filtrado && <button type="reset" className="botao-leve min-h-[3.4375rem]">Limpar</button>}
         </div>

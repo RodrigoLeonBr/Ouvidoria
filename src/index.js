@@ -1,6 +1,9 @@
 const app = require('./app');
+const { validarAmbiente } = require('./config/ambiente');
 
-if (!process.env.JWT_SECRET) throw new Error('Defina JWT_SECRET no .env');
+validarAmbiente();
 
 const porta = Number(process.env.PORT || 3012);
-app.listen(porta, () => console.log(`API em http://localhost:${porta}`));
+// Só a própria máquina por padrão; o container de produção define HOST=0.0.0.0.
+const host = process.env.HOST || '127.0.0.1';
+app.listen(porta, host, () => console.log(`API em http://localhost:${porta}`));
