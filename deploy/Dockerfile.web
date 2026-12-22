@@ -1,0 +1,8 @@
+# Web (nginx) para servidor fraco: só copia o dist que já foi compilado dentro da imagem da API.
+# Construir ouvidoria-deploy-api:latest ANTES (o deploy/save.ps1 faz na ordem).
+FROM ouvidoria-deploy-api:latest AS api
+
+FROM nginx:1.27-alpine
+COPY --from=api /usr/src/app/frontend/dist /usr/share/nginx/html
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 8085

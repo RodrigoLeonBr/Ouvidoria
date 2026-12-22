@@ -5,6 +5,7 @@
 *.xlsx
 *.csv
 *.sql.gz
+*.enc
 *.dump
 11 - novembro/
 velho/
@@ -16,3 +17,4 @@ logs/
 backups/
 .env
 *.tar
+deploy/pacote/

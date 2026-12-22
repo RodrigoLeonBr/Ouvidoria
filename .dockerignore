@@ -1,0 +1,13 @@
+# Lista de permissão: o contexto do build só recebe código.
+# Planilha, .doc, dumps, .env e a pasta de novembro têm dado de saúde de cidadãos e NUNCA entram na imagem.
+*
+!package.json
+!package-lock.json
+!.sequelizerc
+!src
+!scripts/criar-admin.js
+!scripts/cripto.js
+!deploy/nginx.conf
+!frontend
+frontend/node_modules
+frontend/dist
