@@ -45,12 +45,10 @@ rotas.patch('/preferencias', exigirSessao, async (req, res) => {
 });
 
 rotas.post('/sair', async (req, res) => {
-  try {
-    const dados = auth.lerToken(tokenDoCookie(req));
-    const u = await Usuario.findByPk(dados.sub);
-    // encerra a sessão em todos os dispositivos: o cookie copiado antes deixa de valer
-    if (u && u.sessaoVersao === dados.v) await u.update({ sessaoVersao: u.sessaoVersao + 1 });
-  } catch { /* sem sessão válida: só apaga o cookie */ }
+  let dados;
+  try { dados = auth.lerToken(tokenDoCookie(req)); } catch { /* sem sessão: só apaga o cookie */ }
+  // encerra a sessão em todos os dispositivos; atômico: dispensa a leitura e a corrida entre /sair simultâneos
+  if (dados) await Usuario.increment('sessaoVersao', { where: { id: dados.sub, sessaoVersao: dados.v } });
   res.clearCookie('sessao');
   res.status(204).end();
 });
