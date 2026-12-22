@@ -8,6 +8,7 @@
 
 `.env` de produção: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME=ouvidoria`, `JWT_SECRET` (aleatório e diferente do de desenvolvimento), `WEB_PORT=8085`.
 
+- Atrás de proxy: `TRUST_PROXY=1` (senão o bloqueio de login vê o IP do proxy). Com `NODE_ENV=production` o cookie sai só por HTTPS (`COOKIE_SECURE` sobrescreve). O proxy/nginx do frontend deve enviar CSP, `X-Frame-Options` e HSTS.
 - Usuário do banco só com direitos sobre `ouvidoria`, nunca `root`.
 - Backup diário com `mariadb-dump ouvidoria`, cópia fora da máquina, restauração testada.
 - Dados de saúde: preferir HTTPS também na rede interna.

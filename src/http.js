@@ -24,7 +24,8 @@ function abrirSessao(res, usuario) {
   res.cookie('sessao', emitirToken(usuario), {
     httpOnly: true,
     sameSite: 'strict',
-    secure: process.env.COOKIE_SECURE === 'true',
+    // seguro por padrão em produção; COOKIE_SECURE=false só se realmente sem HTTPS
+    secure: (process.env.COOKIE_SECURE ?? String(process.env.NODE_ENV === 'production')) === 'true',
     maxAge: 8 * 60 * 60 * 1000,
   });
 }

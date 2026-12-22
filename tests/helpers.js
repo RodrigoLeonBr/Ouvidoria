@@ -16,6 +16,7 @@ async function iniciar() {
   const base = `http://127.0.0.1:${servidor.address().port}`;
 
   return {
+    base,
     async parar() { servidor.close(); await sequelize.close(); },
     cliente() {
       let cookie = '';
