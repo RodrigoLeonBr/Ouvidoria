@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const { z } = require('zod');
 const { sequelize, Aparencia } = require('../models');
-const { Erro, validar, exigirSessao, exigirSenhaTrocada, exigirAdmin } = require('../http');
+const { Erro, validar, exigirSessao, exigirSenhaTrocada, exigirTermo, exigirAdmin } = require('../http');
 
 const rotas = Router();
 const dados = z.object({
@@ -15,7 +15,7 @@ rotas.get('/atual', async (req, res) => {
   res.json({ paleta: a?.paleta ?? 'azul', fundo: a?.fundo ?? 'claro' });
 });
 
-rotas.use(exigirSessao, exigirSenhaTrocada, exigirAdmin);
+rotas.use(exigirSessao, exigirSenhaTrocada, exigirTermo, exigirAdmin);
 
 async function buscar(id) {
   const a = await Aparencia.findByPk(id);

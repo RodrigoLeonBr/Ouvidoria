@@ -3,10 +3,13 @@ const { z } = require('zod');
 const { Usuario } = require('../models');
 const auth = require('../services/auth');
 const senhaForte = require('../services/senha');
+const termo = require('../services/termo');
 const { Erro, validar, publico, abrirSessao, exigirSessao, tokenDoCookie } = require('../http');
 
 const rotas = Router();
 const senhaNova = z.string().min(12, 'A senha deve ter 12 ou mais caracteres').max(72, 'A senha deve ter até 72 caracteres');
+
+const completo = async (u) => ({ ...publico(u), termoPendente: await termo.pendente(u.id) });
 
 rotas.post('/entrar', async (req, res) => {
   const { login, senha } = validar(z.object({ login: z.string().min(1), senha: z.string().min(1) }), req.body);
@@ -21,10 +24,10 @@ rotas.post('/entrar', async (req, res) => {
   }
   auth.limparFalhas(id);
   abrirSessao(res, usuario);
-  res.json(publico(usuario));
+  res.json(await completo(usuario));
 });
 
-rotas.get('/eu', exigirSessao, (req, res) => res.json(publico(req.usuario)));
+rotas.get('/eu', exigirSessao, async (req, res) => res.json(await completo(req.usuario)));
 
 rotas.post('/senha', exigirSessao, async (req, res) => {
   const { atual, nova } = validar(z.object({ atual: z.string(), nova: senhaNova }), req.body);
@@ -37,14 +40,14 @@ rotas.post('/senha', exigirSessao, async (req, res) => {
     senhaHash: await auth.hashSenha(nova), trocarSenha: false, sessaoVersao: u.sessaoVersao + 1,
   });
   abrirSessao(res, u);
-  res.json(publico(u));
+  res.json(await completo(u));
 });
 
 // Preferências da própria pessoa; a lista de tamanhos é a mesma de frontend/src/api.ts.
 rotas.patch('/preferencias', exigirSessao, async (req, res) => {
   const dados = validar(z.object({ tamanhoLetra: z.literal([70, 80, 90, 100, 115, 130, 150]) }), req.body);
   await req.usuario.update(dados);
-  res.json(publico(req.usuario));
+  res.json(await completo(req.usuario));
 });
 
 rotas.post('/sair', async (req, res) => {

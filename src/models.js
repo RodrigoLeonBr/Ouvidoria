@@ -100,6 +100,13 @@ const Aparencia = sequelize.define('aparencia', {
   emUso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
 });
 
+const AceiteTermo = sequelize.define('aceite_termo', {
+  usuarioId: { type: DataTypes.INTEGER, allowNull: false },
+  versao: { type: DataTypes.STRING(20), allowNull: false },
+  aceitoEm: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
+  ip: DataTypes.STRING(45),
+}, { timestamps: false });
+
 module.exports = {
-  sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador, Aparencia,
+  sequelize, Usuario, Unidade, UnidadeApelido, Manifestacao, Encaminhamento, Historico, Contador, Aparencia, AceiteTermo,
 };

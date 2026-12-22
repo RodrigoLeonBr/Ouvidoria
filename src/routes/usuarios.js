@@ -1,7 +1,8 @@
 const { Router } = require('express');
 const { z } = require('zod');
-const { Usuario } = require('../models');
+const { Usuario, AceiteTermo } = require('../models');
 const auth = require('../services/auth');
+const termo = require('../services/termo');
 const { Erro, validar, publico } = require('../http');
 
 const rotas = Router();
@@ -23,7 +24,15 @@ async function novaSenha() {
 }
 
 rotas.get('/', async (req, res) => {
-  res.json((await Usuario.findAll({ order: [['nome', 'ASC']] })).map(publico));
+  const usuarios = await Usuario.findAll({ order: [['nome', 'ASC']] });
+  // ponytail: poucas pessoas, poucos aceites; lê tudo e fica com o último de cada uma.
+  const ultimos = new Map();
+  const aceites = await AceiteTermo.findAll({ order: [['aceitoEm', 'DESC'], ['id', 'DESC']], raw: true });
+  for (const a of aceites) if (!ultimos.has(a.usuarioId)) ultimos.set(a.usuarioId, a);
+  res.json(usuarios.map((u) => {
+    const a = ultimos.get(u.id);
+    return { ...publico(u), termo: { versao: a?.versao ?? null, aceitoEm: a?.aceitoEm ?? null, situacao: termo.situacao(a) } };
+  }));
 });
 
 rotas.post('/', async (req, res) => {

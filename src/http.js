@@ -1,10 +1,12 @@
 const { Usuario } = require('./models');
+const termo = require('./services/termo');
 const { lerToken, emitirToken, minutosInatividade, TETO_S } = require('./services/auth');
 
 class Erro extends Error {
-  constructor(status, mensagem) {
+  constructor(status, mensagem, codigo) {
     super(mensagem);
     this.status = status;
+    this.codigo = codigo;
   }
 }
 
@@ -65,6 +67,11 @@ function exigirSenhaTrocada(req, res, next) {
   next();
 }
 
+async function exigirTermo(req, res, next) {
+  if (await termo.pendente(req.usuario.id)) throw new Erro(403, 'Leia e aceite o termo de uso para continuar', 'termo');
+  next();
+}
+
 function exigirAdmin(req, res, next) {
   if (req.usuario.perfil !== 'administrador') throw new Erro(403, 'Acesso restrito ao administrador');
   next();
@@ -75,9 +82,9 @@ function tratarErro(erro, req, res, next) {
   const status = erro.status || 500;
   // Só o nome e a mensagem: nunca o corpo da requisição (LGPD).
   if (status === 500) console.error(erro.name, erro.message);
-  return res.status(status).json({ erro: status === 500 ? 'Erro interno' : erro.message });
+  return res.status(status).json({ erro: status === 500 ? 'Erro interno' : erro.message, ...(erro.codigo && { codigo: erro.codigo }) });
 }
 
 module.exports = {
-  Erro, validar, publico, abrirSessao, exigirCabecalho, exigirSessao, exigirSenhaTrocada, exigirAdmin, tratarErro, tokenDoCookie,
+  Erro, validar, publico, abrirSessao, exigirCabecalho, exigirSessao, exigirSenhaTrocada, exigirTermo, exigirAdmin, tratarErro, tokenDoCookie,
 };

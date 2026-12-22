@@ -1,5 +1,5 @@
 process.env.NODE_ENV = 'test';
-const { sequelize, Usuario } = require('../src/models');
+const { sequelize, Usuario, AceiteTermo } = require('../src/models');
 const app = require('../src/app');
 
 // Os testes apagam usuários: nunca rodar fora do banco de teste.
@@ -7,6 +7,7 @@ if (sequelize.config.database !== 'ouvidoria_test') {
   throw new Error('Testes fora do banco ouvidoria_test: carregue ./helpers antes de ../src/models');
 }
 const auth = require('../src/services/auth');
+const { VERSAO } = require('../src/termo/conteudo');
 
 const SENHA = 'senha-de-teste-1';
 
@@ -35,8 +36,9 @@ async function iniciar() {
   };
 }
 
-async function criarUsuario(dados = {}) {
-  return Usuario.create({
+// termo: false cria a pessoa sem aceite (para testar o bloqueio)
+async function criarUsuario({ termo = true, ...dados } = {}) {
+  const u = await Usuario.create({
     nome: 'Pessoa Teste',
     login: 'teste',
     perfil: 'ouvidor',
@@ -44,11 +46,14 @@ async function criarUsuario(dados = {}) {
     senhaHash: await auth.hashSenha(SENHA),
     ...dados,
   });
+  if (termo) await AceiteTermo.create({ usuarioId: u.id, versao: VERSAO, ip: '127.0.0.1' });
+  return u;
 }
 
 async function limpar() {
   await sequelize.query('DELETE FROM manifestacao');
   await sequelize.query("UPDATE contador SET valor = 45673 WHERE nome = 'reg'");
+  await sequelize.query('DELETE FROM aceite_termo');
   await Usuario.destroy({ where: {} });
   auth.zerarTentativas();
 }
