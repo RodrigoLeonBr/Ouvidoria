@@ -1,0 +1,3 @@
+# Este projeto nao e servido pelo Apache (Vite na 8085, API na 3012).
+# Bloqueia o acesso a .env, planilhas e dumps quando o htdocs inteiro e publicado.
+Require all denied
