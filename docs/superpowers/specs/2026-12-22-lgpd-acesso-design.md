@@ -1,4 +1,4 @@
-# Termo de uso, senha forte e sessão: acesso seguro (LGPD)
+# Acesso seguro (LGPD): termo de uso, senha, sessão, nomes na tela, trilha de acesso e correções de segurança
 
 Data: 22/12/2026. Complementa a [especificação principal](2026-12-13-ouvidoria-design.md).
 
@@ -12,7 +12,9 @@ O sistema guarda dados de saúde de cidadãos. Quem recebe acesso deve, antes de
 - Texto em **arquivo no código** (`src/termo/conteudo.js`). Mudar o texto = revisão e commit; subir `VERSAO` força novo aceite. Administrador não edita o texto.
 - Histórico em **tabela própria** (`aceite_termo`), não em colunas de `usuario`.
 - Contatos do controlador e do encarregado vêm do **`.env`**; trocá-los não exige novo aceite.
-- Fora deste ciclo: log de leitura de registros, retenção e descarte, ROPA/RIPD, direitos dos titulares (tramitam pelo OuvidorSUS). Registrar como pendência para o DPO.
+- **Nome na tela é anonimizado** nas listas (Início e Registros); a ficha aberta mostra tudo, mas cada abertura fica registrada (trilha de acesso).
+- **Tela esquecida aberta** é tratada por cobertura de privacidade após 3 min parado.
+- Fora deste ciclo: retenção e descarte, ROPA/RIPD, direitos dos titulares (tramitam pelo OuvidorSUS). Registrar como pendência para o DPO.
 
 ## Fluxo
 
@@ -80,6 +82,55 @@ Seguir `docs/design/README.md` e `tema.css` (cores só do tema).
 - **`pages/Usuarios.tsx`**: selo de situação do aceite por pessoa.
 - **`api.ts`**: resposta 403 com `codigo: 'termo'` volta para a tela do termo; 401 já volta ao login.
 
+## Nome na tela: anonimização das listas
+
+A lista (`GET /api/manifestacoes`, usada em Início e Registros) é anonimizada **no servidor**: o nome completo de quem é Sigilo ou Anônimo nunca chega ao navegador nessas telas.
+
+`src/services/anonimizar.js` exporta `nomeParaLista(m)`:
+- `Sigilo` → `'XXXX'`.
+- `Anônimo` → `null` (a tela mostra "Anônimo").
+- `Identificado` → iniciais de cada parte do nome, em maiúscula, com ponto e ignorando partículas (`de`, `da`, `do`, `das`, `dos`, `e`): "Maria da Silva Souza" → `M. S. S.`; "Ana" → `A.`.
+- Nome vazio → `null` ("Sem nome").
+
+A busca por nome (`q`) continua funcionando no servidor; o resultado mostra só as iniciais. A ficha aberta (`GET /api/manifestacoes/:id`) segue completa, pois o trabalho exige, e passa a gerar trilha de acesso. `CartaoRegistro` mostra `m.nome`, e "Anônimo" quando for o caso; o `aria-label` do botão usa o mesmo texto anonimizado. Painel só tem totais, sem nomes.
+
+## Tela esquecida aberta: cobertura de privacidade
+
+`frontend/src/components/ProtecaoTela.tsx`:
+- Após 3 minutos sem mouse, teclado, toque ou rolagem, cobre a tela inteira com camada **opaca** (não só desfoque): "Tela protegida por inatividade. Clique ou tecle para continuar." O conteúdo de baixo recebe `inert`, e formulários não salvos permanecem como estão.
+- Qualquer clique ou tecla na camada descobre a tela. Não pede senha: a sessão em si cai aos 30 min (seção anterior).
+- Botão "Ocultar tela" no menu faz o mesmo na hora.
+- Não cobre ao perder o foco da janela: o trabalho consiste em colar o texto no OuvidorSUS em outra aba.
+
+## Trilha de acesso aos registros
+
+Migração `009-acesso-registro.js`: tabela `acesso_registro` (`id`, `usuario_id`, `manifestacao_id`, `acao` `ENUM('ver','copiar')`, `em` `DATE`, `ip` `STRING(45)`). Só inserção.
+- `GET /api/manifestacoes/:id` grava `ver`; `GET /api/manifestacoes/:id/textos` grava `copiar`. Listas não gravam.
+- Sem ruído: mesma pessoa, mesmo registro e mesma ação em menos de 10 minutos não gera nova linha.
+- `GET /api/acessos?usuario=&de=&ate=&pagina=` (administrador): REG, usuário, ação e data. **Nunca** devolve nome do cidadão.
+- Tela **Acessos** no menu do administrador (lista paginada com filtros), seguindo o guia de design.
+- Não há expurgo automático; prazo de retenção do log fica para o DPO (pendência abaixo).
+
+## Outras falhas encontradas e correções
+
+Achadas na revisão de 22/12/2026.
+
+| # | Gravidade | Falha | Correção |
+|---|---|---|---|
+| 1 | **Crítica** | O Apache da porta 80 (`app-web`, `E:\docker`) monta `E:\xampp\htdocs` inteiro. Confirmado: `http://localhost/Ouvidoria/.env` (segredo JWT e senha do banco), `…/tabela registro_2026.xlsx` (dados de saúde, 1,9 MB) e `…/../ouvidoria-antes-da-importacao.sql` respondem 200. Hoje só a própria máquina alcança (bind 127.0.0.1), mas qualquer processo local e qualquer mudança futura de bind expõem tudo. | Negar `/Ouvidoria` no Apache (o projeto não é servido por ele: Vite na 8085, API na 3012), por `Require all denied` na configuração de `E:\docker` ou por `.htaccess`. Os arquivos **não são movidos** (são a origem da importação). Conferir depois com `curl` que dá 403. |
+| 2 | **Alta** | API (`app.listen(porta)`) e Vite (`host: true`) escutam em `0.0.0.0`, acessíveis pela rede, com dados reais no banco de desenvolvimento. | API escuta em `HOST` (padrão `127.0.0.1`; o container de produção define `0.0.0.0`). Vite sem `host: true`. |
+| 3 | Alta | Nome completo vai na lista mesmo para Sigilo e Anônimo; só a tela o escondia. | Anonimização no servidor (seção própria). |
+| 4 | Média | `POST /auth/sair` só apaga o cookie; o token continua válido até expirar. | Se houver sessão válida, incrementa `sessaoVersao` (encerra a sessão em todos os dispositivos). |
+| 5 | Média | `/auth/entrar` não roda bcrypt quando o login não existe ou está inativo, e a diferença de tempo revela logins válidos. | Comparar contra um hash fixo falso nesses casos, sempre gastando o mesmo tempo. |
+| 6 | Média | `JWT_SECRET` só é exigido não vazio. | `src/index.js` recusa subir com menos de 32 caracteres. |
+| 7 | Média | Campo de busca (`q`) sem `autoComplete="off"`: o navegador pode guardar nomes digitados. | `autoComplete="off"` no campo. |
+| 8 | Baixa | Contador de falhas de login cresce sem poda. | Podar entradas vencidas ao registrar nova falha. |
+| 9 | Baixa | Ao sair, dados ficam em memória na página aberta. | Depois de `/auth/sair`, recarregar a página (`window.location.replace('/')`). |
+| 10 | Baixa | Painel com poucos casos por unidade e mês pode reidentificar pessoa. | Sem mudança: o painel só é visto por usuários autorizados; avaliar com o DPO. |
+| 11 | Operacional | Dumps e planilhas com dados de saúde ficam em claro no disco. | Registrar no `DEPLOY.md`: disco cifrado (BitLocker), backups cifrados, cópia fora da máquina, descarte do que não for mais necessário. |
+
+Itens 1 e 11 são de ambiente e processo, não de código da aplicação; ficam em `DEPLOY.md` e `CONTEXTO.md`.
+
 ## Conteúdo (minuta; validação do DPO e do jurídico antes da produção)
 
 **Termo de uso e confidencialidade**
@@ -89,7 +140,8 @@ Seguir `docs/design/README.md` e `tema.css` (cores só do tema).
 4. Proibido: compartilhar login ou senha; foto, print, WhatsApp ou e-mail pessoal com dado de cidadão; levar dado para fora do fluxo (cópia para o OuvidorSUS é o único destino previsto); usar em máquina não confiável; deixar a tela aberta.
 5. Anônimo e sigilo: nunca identificar a pessoa em texto copiado ou impresso; revisar o relato antes de copiar.
 6. Senha e acesso: pessoal e intransferível; trocar se houver suspeita; sair ao terminar.
-7. O que o sistema registra, apenas o que é verdade: autoria e histórico das alterações de registros, e os aceites do termo. Leituras não são registradas hoje.
+7. O que o sistema registra, apenas o que é verdade: autoria e histórico das alterações de registros, os aceites do termo e **quem abriu cada ficha e quando** (trilha de acesso, vista pelo administrador e pelo encarregado). Consulta sem necessidade de serviço é rastreável.
+7a. Texto copiado fica na área de transferência: cole só no destino previsto e não o guarde em outro lugar.
 8. Incidentes: avisar o encarregado na hora (senha vazada, acesso indevido, envio ao destino errado, perda de equipamento).
 9. Responsabilidade: sigilo continua após deixar o setor; descumprimento sujeita a sanções administrativas, civis e penais conforme a lei.
 10. Vigência: o aceite vale 12 meses ou até nova versão do termo.
@@ -106,7 +158,12 @@ Seguir `docs/design/README.md` e `tema.css` (cores só do tema).
 - Senha fraca recusada (curta, comum, contém login, sequência); senha forte aceita.
 - Sessão: token com `ini` de mais de 8 h dá 401; requisição válida reemite cookie; token com `exp` vencido dá 401.
 - Contatos vazios aparecem como "não informado".
+- `nomeParaLista`: iniciais com partículas ignoradas, nome de uma palavra, vazio, Sigilo (`XXXX`), Anônimo (`null`). A lista nunca devolve o nome completo de Sigilo ou Anônimo, e a de Identificado só traz iniciais; a ficha (`/:id`) segue completa.
+- Trilha: abrir ficha grava `ver`, copiar grava `copiar`, lista não grava, repetição em menos de 10 minutos não duplica, só o administrador acessa `/api/acessos` e a resposta não tem nome do cidadão.
+- Sair invalida o token antigo (cookie copiado antes do `sair` dá 401).
+- Login inexistente, inativo e senha errada respondem igual (mensagem e status); `index.js` recusa `JWT_SECRET` curto.
+- Frontend (verificação no navegador): cobertura aparece após 3 min parado e some com clique; conteúdo não é legível por baixo; Início mostra iniciais e `XXXX`.
 
 ## Documentação a atualizar
 
-`docs/CONTEXTO.md` (decisões e pendências do DPO), `docs/DEPLOY.md` e `.env.example` (variáveis `LGPD_*` e `INATIVIDADE_MIN`).
+`docs/CONTEXTO.md` (decisões, exposição do Apache e pendências do DPO: retenção da trilha, ROPA/RIPD), `docs/DEPLOY.md` (`HOST`, disco e backups cifrados) e `.env.example` (variáveis `LGPD_*`, `INATIVIDADE_MIN` e `HOST`).
